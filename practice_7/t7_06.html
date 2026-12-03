@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ru" data-theory-default="full" data-theory="full" data-home="../index.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>Описание и аннотации. Практика 7. Python</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="../site-config.js"></script>
+  <script src="theme.js"></script>
+  <script src="data/practice.js"></script>
+  <script src="data/t7_06.js"></script>
+  <script src="checker.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+<div class="site">
+  <aside class="sidebar">
+    <p class="sidebar-title">Python · Практика 7</p>
+    <nav aria-label="Страницы практики">
+      <ul class="menu">
+        <li><a href="t7_00.html"><span class="menu-title"><span class="menu-code">00</span><span class="menu-name">Обзор практики</span></span></a></li>
+        <li class="menu-sub"><a href="t7_01.html"><span class="menu-title"><span class="menu-code">01</span><span class="menu-name">Определение и вызов</span></span></a></li>
+        <li class="menu-sub"><a href="t7_02.html"><span class="menu-title"><span class="menu-code">02</span><span class="menu-name">Параметры и аргументы</span></span></a></li>
+        <li class="menu-sub"><a href="t7_03.html"><span class="menu-title"><span class="menu-code">03</span><span class="menu-name">Возвращаемое значение</span></span></a></li>
+        <li class="menu-sub"><a href="t7_04.html"><span class="menu-title"><span class="menu-code">04</span><span class="menu-name">Области видимости имен</span></span></a></li>
+        <li class="menu-sub"><a href="t7_05.html"><span class="menu-title"><span class="menu-code">05</span><span class="menu-name">Декомпозиция</span></span></a></li>
+        <li class="menu-sub"><a class="current" aria-current="page" href="t7_06.html"><span class="menu-title"><span class="menu-code">06</span><span class="menu-name">Описание и аннотации</span></span></a><ul class="menu-anchors" aria-label="Разделы и упражнения страницы"><li class="anc-group">Разделы</li><li><a href="#s1" data-section="s1"><span class="anc-num">1.</span> <span class="anc-text">Строка документации</span></a></li><li><a href="#s2" data-section="s2"><span class="anc-num">2.</span> <span class="anc-text">Аннотации типов</span></a></li><li class="anc-group">Упражнения</li><li><a class="anc-ex" href="#ex-1" data-ex-link="ex-1"><svg class="anc-ex-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="nb-cover nb-stroke" d="M1.2 8.6v12.2c3.8-.9 7.3-.4 10.8 1.4 3.5-1.8 7-2.3 10.8-1.4V8.6z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M3.4 5.3c3-.8 6-.3 8.6 1.5v12.3c-2.6-1.7-5.6-2.2-8.6-1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M12 6.8c2.6-1.8 5.6-2.3 8.6-1.5v12.4c-3-.8-6-.3-8.6 1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-line" d="M5.3 8.6h1.5M7.9 8.8h2.1M5.3 11h4.7M5.3 13.4h1.6M7.9 13.6h2.1" stroke-width="1.1" stroke-linecap="round" fill="none"/><path class="nb-pencil nb-stroke" d="M14.7 14.2l4.4-7.7 1.8 1-4.4 7.7z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-eraser nb-stroke" d="M19.1 6.5l.8-1.3a1.05 1.05 0 0 1 1.8 1l-.8 1.3z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-tip nb-stroke" d="M14.7 14.2l-.3 2.2 2.1-1.2z" stroke-width="1" stroke-linejoin="round"/></svg><span class="anc-ex-text"><span class="anc-ex-num">7.6.1</span> <span class="anc-ex-title" data-variant="basic">GC-перекос с описанием</span><span class="anc-ex-title" data-variant="medium">Маскировка по качеству</span><span class="anc-ex-title" data-variant="advanced">Окно с наибольшим числом G и C</span></span></a></li><li><a class="anc-star" href="#ex-star" data-ex-link="ex-star"><span class="anc-star-ic" aria-hidden="true">★</span><span class="anc-ex-text"><span class="anc-ex-num">7.6</span> <span class="anc-ex-title" data-variant="basic">Доля буквы</span><span class="anc-ex-title" data-variant="medium">Восстановление сжатой записи</span><span class="anc-ex-title" data-variant="advanced">Глубина укладки РНК</span></span></a></li></ul></li>
+        <li class="menu-sub"><a href="t7_07.html"><span class="menu-title"><span class="menu-code">07</span><span class="menu-name">Модуль и функция-ключ</span></span></a></li>
+      </ul>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="page-header">
+      <span class="page-number" aria-hidden="true">06</span>
+      <p class="page-path"><span>Практика 7</span><span class="page-path-sep" aria-hidden="true">›</span><span>Функции и декомпозиция</span></p>
+      <h1>Описание и аннотации</h1>
+      <p class="page-meta"><span class="page-time" title="Время на страницу"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>20 минут</span><span class="page-author" title="Автор"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1-4 4-5.8 7.5-5.8s6.5 1.8 7.5 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ерофеев&nbsp;А.&nbsp;И.</span></p>
+    </header>
+    <div class="page-body">
+    <main class="content">
+
+      <p class="goal-line"><span class="i i-target" aria-hidden="true"></span>Описывать функцию строкой документации и аннотациями типов и читать такие описания в выводе <code>help()</code>.</p>
+
+      <section class="subsection" id="s1">
+        <h2>1. Строка документации</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>Что делает встроенная функция, подсказывает <code>help()</code>: вызов <code>help(len)</code> печатает ее описание. Для своей функции такое описание пишет ее автор.</p>
+        <p class="definition"><span class="term">Строка документации</span> (docstring)&nbsp;— строка в тройных кавычках, которая стоит первой строкой тела функции и описывает, что функция делает.</p>
+        <p>Строка документации не комментарий: Python сохраняет ее вместе с функцией, и <code>help()</code> показывает ее под заголовком. На результат функции она не влияет.</p>
+        <p class="rule">Правила оформления описаны в PEP 257. Строку документации пишут в тройных двойных кавычках. Первая строка коротко говорит, что функция делает или возвращает: это команда с точкой в конце, «Return the GC fraction of seq.», а не описание «Returns…». Пересказывать код не нужно.</p>
+        <p>Если одной строки мало, после первой строки оставляют пустую и дальше описывают параметры, результат и особые случаи:</p>
+        <div class="code-block"><span class="code-label">Многострочное описание</span><pre><code><span class="ln"><span class="tok-kw">def</span> gc_content(seq):</span>
+<span class="ln">    <span class="tok-str">"""Return the GC fraction of seq.</span></span>
+<span class="ln"><span class="tok-str"></span></span>
+<span class="ln"><span class="tok-str">    Return 0.0 for an empty seq.</span></span>
+<span class="ln"><span class="tok-str">    """</span></span></code></pre></div>
+        <p>Закрывающие кавычки многострочного описания стоят на отдельной строке, с тем же отступом, что и текст; под ними продолжается тело функции. В курсе строки документации пишутся по-английски, как в стандартной библиотеке.</p>
+        <p class="th-full">Строку документации пишут для того, кто будет вызывать функцию и не станет читать ее тело. Поэтому в ней говорят, что функция принимает и что возвращает, а не как она устроена. Хорошо написанная первая строка заодно проверяет функцию: если ее цель не удается назвать одним предложением, функция делает слишком много.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 1. Описание в <code>help()</code></h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">docstring.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> gc_content(seq):</span>
+<span class="ln">    <span class="tok-str">"""Return the GC fraction of seq."""</span></span>
+<span class="ln">    <span class="tok-kw">if</span> <span class="tok-builtin">len</span>(seq) <span class="tok-op">==</span> <span class="tok-num">0</span>:</span>
+<span class="ln">        <span class="tok-kw">return</span> <span class="tok-num">0.0</span></span>
+<span class="ln">    <span class="tok-kw">return</span> (seq.count(<span class="tok-str">"G"</span>) <span class="tok-op">+</span> seq.count(<span class="tok-str">"C"</span>)) <span class="tok-op">/</span> <span class="tok-builtin">len</span>(seq)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-builtin">help</span>(gc_content)</span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>Help on function gc_content in module __main__:
+
+gc_content(seq)
+    Return the GC fraction of seq.</pre></div>
+          </div>
+          <div class="analysis"><p>Строка 2 стала строкой документации. Вызов <code>help()</code> печатает заголовок функции и под ним описание. Тройные кавычки в выводе не показаны: это границы строки. Если запустить файл в терминале, <code>help()</code> может открыть описание в режиме просмотра: из него выходят клавишей <code>q</code>.</p></div>
+          <script type="application/json" class="steps-data">{"file": "docstring.py", "code": ["<span class=\"tok-kw\">def<\/span> gc_content(seq):", "    <span class=\"tok-str\">\"\"\"Return the GC fraction of seq.\"\"\"<\/span>", "    <span class=\"tok-kw\">if<\/span> <span class=\"tok-builtin\">len<\/span>(seq) <span class=\"tok-op\">==<\/span> <span class=\"tok-num\">0<\/span>:", "        <span class=\"tok-kw\">return<\/span> <span class=\"tok-num\">0.0<\/span>", "    <span class=\"tok-kw\">return<\/span> (seq.count(<span class=\"tok-str\">\"G\"<\/span>) <span class=\"tok-op\">+<\/span> seq.count(<span class=\"tok-str\">\"C\"<\/span>)) <span class=\"tok-op\">/<\/span> <span class=\"tok-builtin\">len<\/span>(seq)", "", "", "<span class=\"tok-builtin\">help<\/span>(gc_content)"], "columns": [], "steps": [{"line": 1, "html": "<span class=\"tok-kw\">def<\/span> gc_content(seq):", "vars": [], "out": "", "row": null, "note": "Строка 1: Python запоминает функцию gc_content(); ее тело выполнится при вызове."}, {"line": 8, "html": "<span class=\"tok-builtin\">help<\/span>(gc_content)", "vars": [], "out": "Help on function gc_content in module __main__:\n\ngc_content(seq)\n    Return the GC fraction of seq.\n\n", "row": null, "note": "Строка 8: help() печатает заголовок функции и ее строку документации."}, {"line": 0, "html": "", "vars": [], "out": "Help on function gc_content in module __main__:\n\ngc_content(seq)\n    Return the GC fraction of seq.\n\n", "row": null, "note": "Программа закончилась."}]}</script>
+        </article>
+        <div class="mistake">
+          <p class="mistake-caption">Типичная ошибка: описание вместо команды</p>
+          <div class="code-block code-wrong"><span class="code-label">Неверно: Returns и нет точки</span><pre><code><span class="ln"><span class="tok-kw">def</span> gc_content(seq):</span>
+<span class="ln">    <span class="tok-str">"""Returns the GC fraction"""</span></span>
+<span class="ln">    <span class="tok-kw">return</span> <span class="tok-num">0.5</span></span></code></pre></div>
+          <div class="code-block code-right"><span class="code-label">Верно</span><pre><code><span class="ln"><span class="tok-kw">def</span> gc_content(seq):</span>
+<span class="ln">    <span class="tok-str">"""Return the GC fraction of seq."""</span></span>
+<span class="ln">    <span class="tok-kw">return</span> <span class="tok-num">0.5</span></span></code></pre></div>
+          <p>По PEP 257 первая строка звучит как команда: «Return», а не «Returns», и заканчивается точкой.</p>
+        </div>
+        <div class="mistake th-full">
+          <p class="mistake-caption">Типичная ошибка: комментарий вместо строки документации</p>
+          <div class="code-block code-wrong"><span class="code-label">Неверно: комментарий</span><pre><code><span class="ln"><span class="tok-kw">def</span> gc_content(seq):</span>
+<span class="ln">    <span class="tok-com"># Return the GC fraction of seq.</span></span>
+<span class="ln">    <span class="tok-kw">return</span> <span class="tok-num">0.5</span></span></code></pre></div>
+          <div class="code-block code-right"><span class="code-label">Верно</span><pre><code><span class="ln"><span class="tok-kw">def</span> gc_content(seq):</span>
+<span class="ln">    <span class="tok-str">"""Return the GC fraction of seq."""</span></span>
+<span class="ln">    <span class="tok-kw">return</span> <span class="tok-num">0.5</span></span></code></pre></div>
+          <p>Комментарий Python отбрасывает, и <code>help()</code> его не покажет. Описание функции пишут строкой в тройных кавычках.</p>
+        </div>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Перенесите закрывающие кавычки на отдельную строку, перед ними оставьте пустую строку и строку <code>Return 0.0 for an empty seq.</code> и запустите: новая строка появится в выводе <code>help()</code> под первой.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">docstring.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> gc_content(seq):</span>
+<span class="ln">    <span class="tok-str">"""Return the GC fraction of seq."""</span></span>
+<span class="ln">    <span class="tok-kw">if</span> <span class="tok-builtin">len</span>(seq) <span class="tok-op">==</span> <span class="tok-num">0</span>:</span>
+<span class="ln">        <span class="tok-kw">return</span> <span class="tok-num">0.0</span></span>
+<span class="ln">    <span class="tok-kw">return</span> (seq.count(<span class="tok-str">"G"</span>) <span class="tok-op">+</span> seq.count(<span class="tok-str">"C"</span>)) <span class="tok-op">/</span> <span class="tok-builtin">len</span>(seq)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-builtin">help</span>(gc_content)</span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>Help on function gc_content in module __main__:
+
+gc_content(seq)
+    Return the GC fraction of seq.</pre></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="subsection" id="s2">
+        <h2>2. Аннотации типов</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>По заголовку <code>def gc_content(seq)</code> не видно, что такое <code>seq</code>: строка, список строк или что-то еще. Тип подсказывают прямо в заголовке.</p>
+        <p class="definition"><span class="term">Аннотация типа</span> (type annotation)&nbsp;— подсказка о типе в заголовке функции: тип параметра записывают после двоеточия, тип результата после стрелки <code>-&gt;</code>.</p>
+        <p>Заголовок <code>def gc_content(seq: str) -&gt; float:</code> читается так: функция принимает строку и возвращает вещественное число. Значение по умолчанию у параметра с аннотацией пишут после типа, и вокруг знака <code>=</code> здесь ставят пробелы: <code>times: int = 2</code>. Аннотации видны в выводе <code>help()</code>.</p>
+        <p class="rule">Интерпретатор аннотации не проверяет: функция с аннотацией <code>seq: str</code> примет число или список и выполнится, если операции в теле для них возможны. Аннотации читают люди, редактор кода и отдельные программы проверки типов.</p>
+        <p class="th-full">Редактор по аннотациям подсказывает методы и подчеркивает вызов с аргументом другого типа еще до запуска. Это подсказка, а не защита: если данные приходят из ввода, их по-прежнему проверяет код, как <code>is_valid_dna()</code> на странице 05.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 2. Аннотации в заголовке</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">annotations.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> gc_content(seq: <span class="tok-builtin">str</span>) <span class="tok-op">-&gt;</span> <span class="tok-builtin">float</span>:</span>
+<span class="ln">    <span class="tok-str">"""Return the GC fraction of seq."""</span></span>
+<span class="ln">    <span class="tok-kw">if</span> <span class="tok-builtin">len</span>(seq) <span class="tok-op">==</span> <span class="tok-num">0</span>:</span>
+<span class="ln">        <span class="tok-kw">return</span> <span class="tok-num">0.0</span></span>
+<span class="ln">    <span class="tok-kw">return</span> (seq.count(<span class="tok-str">"G"</span>) <span class="tok-op">+</span> seq.count(<span class="tok-str">"C"</span>)) <span class="tok-op">/</span> <span class="tok-builtin">len</span>(seq)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-builtin">print</span>(gc_content(<span class="tok-str">"GGCATT"</span>))  <span class="tok-out"># → 0.5</span></span>
+<span class="ln"><span class="tok-builtin">help</span>(gc_content)</span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>0.5
+Help on function gc_content in module __main__:
+
+gc_content(seq: str) -&gt; float
+    Return the GC fraction of seq.</pre></div>
+          </div>
+          <div class="analysis"><p>Тело функции то же, что в примере 1, изменился только заголовок. На результат аннотации не влияют: функция возвращает 0.5, как и без них. В выводе <code>help()</code> заголовок показан вместе с типами.</p></div>
+          <script type="application/json" class="steps-data">{"file": "annotations.py", "code": ["<span class=\"tok-kw\">def<\/span> gc_content(seq: <span class=\"tok-builtin\">str<\/span>) -&gt; <span class=\"tok-builtin\">float<\/span>:", "    <span class=\"tok-str\">\"\"\"Return the GC fraction of seq.\"\"\"<\/span>", "    <span class=\"tok-kw\">if<\/span> <span class=\"tok-builtin\">len<\/span>(seq) <span class=\"tok-op\">==<\/span> <span class=\"tok-num\">0<\/span>:", "        <span class=\"tok-kw\">return<\/span> <span class=\"tok-num\">0.0<\/span>", "    <span class=\"tok-kw\">return<\/span> (seq.count(<span class=\"tok-str\">\"G\"<\/span>) <span class=\"tok-op\">+<\/span> seq.count(<span class=\"tok-str\">\"C\"<\/span>)) <span class=\"tok-op\">/<\/span> <span class=\"tok-builtin\">len<\/span>(seq)", "", "", "<span class=\"tok-builtin\">print<\/span>(gc_content(<span class=\"tok-str\">\"GGCATT\"<\/span>))  ", "<span class=\"tok-builtin\">help<\/span>(gc_content)"], "columns": [], "steps": [{"line": 1, "html": "<span class=\"tok-kw\">def<\/span> gc_content(seq: <span class=\"tok-builtin\">str<\/span>) -&gt; <span class=\"tok-builtin\">float<\/span>:", "vars": [], "out": "", "row": null, "note": "Строка 1: Python запоминает функцию gc_content(); ее тело выполнится при вызове."}, {"line": 8, "html": "<span class=\"tok-builtin\">print<\/span>(gc_content(<span class=\"tok-str\">\"GGCATT\"<\/span>))  ", "vars": [["seq (в gc_content)", "\"GGCATT\"", true]], "out": "", "row": null, "note": "Строка 8: вызывается gc_content(\"GGCATT\"). Параметр seq получает значение \"GGCATT\"."}, {"line": 3, "html": "    <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-num\">6<\/span><\/span> <span class=\"tok-op\">==<\/span> <span class=\"tok-num\">0<\/span>:", "vars": [["seq (в gc_content)", "\"GGCATT\"", false]], "out": "", "row": null, "note": "Строка 3: условие 6 == 0 ложно, тело пропускается."}, {"line": 5, "html": "    <span class=\"tok-kw\">return<\/span> (<span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>.count(<span class=\"tok-str\">\"G\"<\/span>) <span class=\"tok-op\">+<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>.count(<span class=\"tok-str\">\"C\"<\/span>)) <span class=\"tok-op\">/<\/span> <span class=\"tv\"><span class=\"tok-num\">6<\/span><\/span>", "vars": [["seq (в gc_content)", "\"GGCATT\"", false]], "out": "", "row": null, "note": "Строка 5: функция gc_content() возвращает 0.5. Выполнение возвращается в строку 8."}, {"line": 8, "html": "<span class=\"tok-builtin\">print<\/span>(gc_content(<span class=\"tok-str\">\"GGCATT\"<\/span>))  ", "vars": [], "out": "0.5\n", "row": null, "note": "Строка 8: печатается 0.5."}, {"line": 9, "html": "<span class=\"tok-builtin\">help<\/span>(gc_content)", "vars": [], "out": "0.5\nHelp on function gc_content in module __main__:\n\ngc_content(seq: str) -> float\n    Return the GC fraction of seq.\n\n", "row": null, "note": "Строка 9: help() печатает заголовок функции и ее строку документации."}, {"line": 0, "html": "", "vars": [["seq (в gc_content)", "—", false]], "out": "0.5\nHelp on function gc_content in module __main__:\n\ngc_content(seq: str) -> float\n    Return the GC fraction of seq.\n\n", "row": null, "note": "Программа закончилась."}]}</script>
+        </article>
+        <article class="example">
+          <h3>Пример 3. Аннотации не проверяются</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">nocheck.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> repeat(seq: <span class="tok-builtin">str</span>, times: <span class="tok-builtin">int</span> <span class="tok-op">=</span> <span class="tok-num">2</span>) <span class="tok-op">-&gt;</span> <span class="tok-builtin">str</span>:</span>
+<span class="ln">    <span class="tok-str">"""Return seq repeated the given number of times."""</span></span>
+<span class="ln">    <span class="tok-kw">return</span> seq <span class="tok-op">*</span> times</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-builtin">print</span>(repeat(<span class="tok-str">"AT"</span>))  <span class="tok-out"># → ATAT</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(repeat(<span class="tok-num">3</span>, <span class="tok-num">2</span>))  <span class="tok-out"># → 6</span></span></code></pre></div>
+            <div class="output-block predict"><span class="output-label">Вывод</span><pre>ATAT
+6</pre></div>
+          </div>
+          <div class="analysis"><p>Вызов в строке 7 передает число 3 там, где аннотация обещает строку. Ошибки нет: выражение <code>3 * 2</code> допустимо, и функция возвращает 6.</p></div>
+          <script type="application/json" class="steps-data">{"file": "nocheck.py", "code": ["<span class=\"tok-kw\">def<\/span> repeat(seq: <span class=\"tok-builtin\">str<\/span>, times: <span class=\"tok-builtin\">int<\/span> <span class=\"tok-op\">=<\/span> <span class=\"tok-num\">2<\/span>) -&gt; <span class=\"tok-builtin\">str<\/span>:", "    <span class=\"tok-str\">\"\"\"Return seq repeated the given number of times.\"\"\"<\/span>", "    <span class=\"tok-kw\">return<\/span> seq <span class=\"tok-op\">*<\/span> times", "", "", "<span class=\"tok-builtin\">print<\/span>(repeat(<span class=\"tok-str\">\"AT\"<\/span>))  ", "<span class=\"tok-builtin\">print<\/span>(repeat(<span class=\"tok-num\">3<\/span>, <span class=\"tok-num\">2<\/span>))  "], "columns": [], "steps": [{"line": 1, "html": "<span class=\"tok-kw\">def<\/span> repeat(seq: <span class=\"tok-builtin\">str<\/span>, times: <span class=\"tok-builtin\">int<\/span> <span class=\"tok-op\">=<\/span> <span class=\"tok-num\">2<\/span>) -&gt; <span class=\"tok-builtin\">str<\/span>:", "vars": [], "out": "", "row": null, "note": "Строка 1: Python запоминает функцию repeat(); ее тело выполнится при вызове."}, {"line": 6, "html": "<span class=\"tok-builtin\">print<\/span>(repeat(<span class=\"tok-str\">\"AT\"<\/span>))  ", "vars": [["seq (в repeat)", "\"AT\"", true], ["times (в repeat)", "2", true]], "out": "", "row": null, "note": "Строка 6: вызывается repeat(\"AT\"). Параметры: seq = \"AT\", times = 2 (по умолчанию)."}, {"line": 3, "html": "    <span class=\"tok-kw\">return<\/span> <span class=\"tv\"><span class=\"tok-str\">\"AT\"<\/span><\/span> <span class=\"tok-op\">*<\/span> <span class=\"tv\"><span class=\"tok-num\">2<\/span><\/span>", "vars": [["seq (в repeat)", "\"AT\"", false], ["times (в repeat)", "2", false]], "out": "", "row": null, "note": "Строка 3: функция repeat() возвращает \"ATAT\". Выполнение возвращается в строку 6."}, {"line": 6, "html": "<span class=\"tok-builtin\">print<\/span>(repeat(<span class=\"tok-str\">\"AT\"<\/span>))  ", "vars": [], "out": "ATAT\n", "row": null, "note": "Строка 6: печатается ATAT."}, {"line": 7, "html": "<span class=\"tok-builtin\">print<\/span>(repeat(<span class=\"tok-num\">3<\/span>, <span class=\"tok-num\">2<\/span>))  ", "vars": [["seq (в repeat)", "3", true], ["times (в repeat)", "2", true]], "out": "ATAT\n", "row": null, "note": "Строка 7: вызывается repeat(3, 2). Параметры: seq = 3, times = 2."}, {"line": 3, "html": "    <span class=\"tok-kw\">return<\/span> <span class=\"tv\"><span class=\"tok-num\">3<\/span><\/span> <span class=\"tok-op\">*<\/span> <span class=\"tv\"><span class=\"tok-num\">2<\/span><\/span>", "vars": [["seq (в repeat)", "3", false], ["times (в repeat)", "2", false]], "out": "ATAT\n", "row": null, "note": "Строка 3: функция repeat() возвращает 6. Выполнение возвращается в строку 7."}, {"line": 7, "html": "<span class=\"tok-builtin\">print<\/span>(repeat(<span class=\"tok-num\">3<\/span>, <span class=\"tok-num\">2<\/span>))  ", "vars": [], "out": "ATAT\n6\n", "row": null, "note": "Строка 7: печатается 6."}, {"line": 0, "html": "", "vars": [["seq (в repeat)", "—", false], ["times (в repeat)", "—", false]], "out": "ATAT\n6\n", "row": null, "note": "Программа закончилась."}]}</script>
+        </article>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Замените в строке 7 вызов на <code>repeat("GC", times=3)</code> и запустите: вторая строка вывода станет <code>GCGCGC</code>.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">nocheck.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> repeat(seq: <span class="tok-builtin">str</span>, times: <span class="tok-builtin">int</span> <span class="tok-op">=</span> <span class="tok-num">2</span>) <span class="tok-op">-&gt;</span> <span class="tok-builtin">str</span>:</span>
+<span class="ln">    <span class="tok-str">"""Return seq repeated the given number of times."""</span></span>
+<span class="ln">    <span class="tok-kw">return</span> seq <span class="tok-op">*</span> times</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-builtin">print</span>(repeat(<span class="tok-str">"AT"</span>))  <span class="tok-out"># → ATAT</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(repeat(<span class="tok-num">3</span>, <span class="tok-num">2</span>))  <span class="tok-out"># → 6</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>ATAT
+6</pre></div>
+          </div>
+        </div>
+
+        <div class="step step-task">Задача</div>
+        <div class="level-tabs ex-variants" id="ex-1" data-exercise="ex-1">
+          <div class="tabs-list" role="tablist" aria-label="Уровень упражнения">
+            <button class="tab" type="button" role="tab" id="ex-1-tab-basic" aria-controls="ex-1-basic" data-level="basic" data-task="t7_06_1_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-medium" aria-controls="ex-1-medium" data-level="medium" data-task="t7_06_1_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-advanced" aria-controls="ex-1-advanced" data-level="advanced" data-task="t7_06_1_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-1-basic" role="tabpanel" aria-labelledby="ex-1-tab-basic">
+            <div class="panel-head"><p class="panel-note">Повторить разобранное в примере.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="basic"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-basic-task" data-level="exercise" data-variant="basic">
+              <h3>Упражнение 7.6.1. GC-перекос с описанием</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>GC-перекос показывает, каких букв в последовательности больше, G или C: <span class="formula">(G − C) / (G + C)</span>, где G и C обозначают числа этих букв. Определите функцию <code>gc_skew(seq: str) -&gt; float</code>, которая возвращает GC-перекос, а для последовательности без букв G и C возвращает <code>0.0</code>. У функции должны быть аннотации типов параметров и результата и строка документации в тройных двойных кавычках первой строкой тела; первая строка описания начинается с глагола-команды, например <code>Return</code>, и заканчивается точкой. Программа читает последовательность и печатает перекос, округленный функцией <code>round()</code> до двух знаков.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: последовательность из букв A, C, G, T длиной от 1 до 1000.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно вещественное число в том виде, в каком его печатает Python: <code>0.5</code>, а не <code>0.50</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">GGCATT</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">0.33</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В <code>GGCATT</code> две буквы G и одна C: (2 − 1) / (2 + 1) = 0,333…, после округления <code>0.33</code>.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>GGCATT</pre></td><td><pre>0.33</pre></td></tr>
+                <tr><td><pre>ATAT</pre></td><td><pre>0.0</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>GC-перекос встречался в практике 1. Здесь расчет оформлен функцией с описанием: по заголовку видно, что она принимает строку и возвращает вещественное число, а строка документации говорит, что это за число.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>GC-перекос</strong> — величина <span class="formula">(G − C) / (G + C)</span>, где G и C обозначают числа этих букв в последовательности.</li>
+                  <li><strong>Строка документации (docstring)</strong> — строка в тройных кавычках первой строкой тела функции; ее показывает <code>help()</code>.</li>
+                  <li><strong>Аннотация типа</strong> — подсказка о типе: <code>seq: str</code> у параметра и <code>-> float</code> у результата; интерпретатор типы не проверяет.</li>
+                  <li><strong>Ранний возврат</strong> — <code>return</code> в начале или в середине тела: строки после него не выполняются.</li>
+                  <li><strong>Функция <code>round(x, n)</code></strong> — округляет число до n знаков после точки.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Заголовок с аннотациями: <code>def gc_skew(seq: str) -&gt; float:</code>.</li><li>Строка документации стоит сразу под заголовком, с отступом тела.</li><li>Знаменатель может быть нулем: проверьте его до деления.</li><li>Сверьтесь с примером: для ввода <code>GGCATT</code> программа печатает <code>0.33</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_06_1_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-medium" role="tabpanel" aria-labelledby="ex-1-tab-medium">
+            <div class="panel-head"><p class="panel-note">Применить самостоятельно.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="medium"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-medium-task" data-level="exercise" data-variant="medium">
+              <h3>Упражнение 7.6.1. Маскировка по качеству</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Прибор оценивает надежность каждой прочитанной буквы целым числом, качеством: чем оно больше, тем надежнее буква. Определите функцию <code>mask_low()</code> с таким заголовком:</p><div class="code-block"><span class="code-label">Заголовок функции</span><pre><code><span class="ln"><span class="tok-kw">def</span> mask_low(seq: <span class="tok-builtin">str</span>, quality: <span class="tok-builtin">list</span>, threshold: <span class="tok-builtin">int</span> <span class="tok-op">=</span> <span class="tok-num">20</span>) <span class="tok-op">-&gt;</span> <span class="tok-builtin">str</span>:</span>
+<span class="ln">    …</span></code></pre></div><p>Функция возвращает последовательность, в которой буквы с качеством меньше <code>threshold</code> заменены буквой N. У функции должны быть аннотации типов параметров и результата и строка документации в тройных двойных кавычках первой строкой тела; первая строка описания начинается с глагола-команды, например <code>Return</code>, и заканчивается точкой. Программа читает последовательность и качества ее букв и печатает результат дважды: с порогом по умолчанию и с порогом 30.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>В первой строке последовательность из букв A, C, G, T длиной от 1 до 1000. Во второй строке через пробел столько же целых чисел от 0 до 60: качества букв по порядку.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Две строки той же длины, что последовательность.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">GATTACA<br>30 10 25 20 40 5 19</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">GNTTANN<br>GNNNANN</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Качество меньше 20 у второй, шестой и седьмой букв: 10, 5 и 19. С порогом 30 заменяются еще третья и четвертая буквы с качеством 25 и 20; буква с качеством ровно 30 остается.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>GATTACA
+30 10 25 20 40 5 19</pre></td><td><pre>GNTTANN
+GNNNANN</pre></td></tr>
+                <tr><td><pre>A
+20</pre></td><td><pre>A
+N</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Буквы с низким качеством заменяют буквой N, чтобы они не участвовали в анализе. Качество 20 означает одну ошибочную букву на 100, качество 30&nbsp;— одну на 1000; это принятые пороги отбора по шкале Phred (<a href="https://doi.org/10.1101/gr.8.3.186">Ewing, Green, 1998</a>). Порог 20 принят по умолчанию, другой порог передают именованным аргументом. В заголовке с аннотацией вокруг знака <code>=</code> ставят пробелы: <code>threshold: int = 20</code>.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Качество буквы</strong> — целое число, которым прибор оценивает надежность прочитанной буквы: чем оно больше, тем надежнее буква.</li>
+                  <li><strong>Буква N</strong> — нуклеотид, который прибор не смог определить.</li>
+                  <li><strong>Аннотация типа</strong> — подсказка о типе: <code>seq: str</code> у параметра и <code>-> float</code> у результата; интерпретатор типы не проверяет.</li>
+                  <li><strong>Строка документации (docstring)</strong> — строка в тройных кавычках первой строкой тела функции; ее показывает <code>help()</code>.</li>
+                  <li><strong>Значение по умолчанию</strong> — значение параметра, записанное в заголовке после знака <code>=</code>; оно действует, если аргумент не передан.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Буквы и их качества удобно обходить парами с помощью <code>zip()</code>.</li><li>Заменяется буква, качество которой строго меньше порога.</li><li>Сверьтесь с примером: для ввода <code>GATTACA</code>, <code>30 10 25 20 40 5 19</code> программа печатает <code>GNTTANN</code>, <code>GNNNANN</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_06_1_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-advanced" role="tabpanel" aria-labelledby="ex-1-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Нужно придумать, как применить изученное.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="advanced"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-advanced-task" data-level="exercise" data-variant="advanced">
+              <h3>Упражнение 7.6.1. Окно с наибольшим числом G и C</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Окном называют участок последовательности длиной <code>size</code> букв. Окна начинаются в позициях 0, <code>step</code>, 2&nbsp;·&nbsp;<code>step</code> и так далее; учитываются только окна, которые помещаются в последовательности целиком. Определите функцию <code>gc_windows()</code> с таким заголовком:</p><div class="code-block"><span class="code-label">Заголовок функции</span><pre><code><span class="ln"><span class="tok-kw">def</span> gc_windows(seq: <span class="tok-builtin">str</span>, size: <span class="tok-builtin">int</span> <span class="tok-op">=</span> <span class="tok-num">5</span>, step: <span class="tok-builtin">int</span> <span class="tok-op">=</span> <span class="tok-num">1</span>) <span class="tok-op">-&gt;</span> <span class="tok-builtin">list</span>:</span>
+<span class="ln">    …</span></code></pre></div><p>Функция возвращает список: число букв G и C в каждом окне по порядку. Строка документации стоит в тройных двойных кавычках первой строкой тела; первая строка описания начинается с глагола-команды, например <code>Return</code>, и заканчивается точкой. У этой функции описание многострочное: за первой строкой идет пустая строка и пояснение, как выбираются окна. Программа читает последовательность, размер окна и шаг и печатает через пробел номер позиции (счет с единицы), с которой начинается окно с наибольшим числом букв G и C, и это число. Если таких окон несколько, выводится самое левое. Если ни одно окно не помещается, выведите слово <code>нет</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>В первой строке последовательность из букв A, C, G, T длиной от 1 до 1000. Во второй строке два целых числа через пробел: <code>size</code> и <code>step</code>, каждое от 1 до 1000.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Два целых числа через пробел или слово <code>нет</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">ATGGCCAT<br>4 2</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">3 4</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Окна длины 4 с шагом 2 начинаются в позициях 1, 3 и 5 (счет с единицы): <code>ATGG</code>, <code>GGCC</code>, <code>CCAT</code>. Больше всего букв G и C во втором окне: четыре.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>ATGGCCAT
+4 2</pre></td><td><pre>3 4</pre></td></tr>
+                <tr><td><pre>ACG
+5 1</pre></td><td><pre>нет</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>GC-состав вдоль длинной последовательности меняется, и участки, богатые G и C, ищут скользящим окном. Функция возвращает числа по окнам, а позицию лучшего окна программа восстанавливает по его номеру в списке и шагу.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Окно</strong> — участок последовательности заданной длины; окна берут с заданным шагом, пока участок помещается целиком.</li>
+                  <li><strong>Аннотация типа</strong> — подсказка о типе: <code>seq: str</code> у параметра и <code>-> float</code> у результата; интерпретатор типы не проверяет.</li>
+                  <li><strong>Строка документации (docstring)</strong> — строка в тройных кавычках первой строкой тела функции; ее показывает <code>help()</code>.</li>
+                  <li><strong>Значение по умолчанию</strong> — значение параметра, записанное в заголовке после знака <code>=</code>; оно действует, если аргумент не передан.</li>
+                  <li><strong>Срез <code>seq[i:i + k]</code></strong> — подстрока длины k, которая начинается в позиции i.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Номер окна в списке и шаг дают его начало: <code>index * step</code>, для вывода к нему прибавляют 1.</li><li>Наибольшее число дает <code>max()</code>, а первое его место в списке метод <code>index()</code>.</li><li>Пустой список означает, что окно длиннее последовательности.</li><li>Сверьтесь с примером: для ввода <code>ATGGCCAT</code>, <code>4 2</code> программа печатает <code>3 4</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_06_1_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="step step-star">Задача со звездочкой</div>
+        <p class="star-intro">Необязательная задача, в зачет не входит. За решение дается дополнительный опыт в игровом режиме.</p>
+        <div class="level-tabs star-variants" id="ex-star" data-star="ex-star">
+          <div class="tabs-list" role="tablist" aria-label="Уровень задачи со звездочкой">
+            <button class="tab" type="button" role="tab" id="ex-star-tab-basic" aria-controls="ex-star-basic" data-level="basic" data-task="t7_06_star_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-medium" aria-controls="ex-star-medium" data-level="medium" data-task="t7_06_star_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-advanced" aria-controls="ex-star-advanced" data-level="advanced" data-task="t7_06_star_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-star-basic" role="tabpanel" aria-labelledby="ex-star-tab-basic">
+            <div class="panel-head"><p class="panel-note">Сложнее базового упражнения.</p></div>
+            <article class="task task-star" id="ex-star-basic-task" data-level="star" data-variant="basic">
+              <h3>Задача со звездочкой 7.6. Доля буквы</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Определите функцию <code>base_share()</code> с таким заголовком:</p><div class="code-block"><span class="code-label">Заголовок функции</span><pre><code><span class="ln"><span class="tok-kw">def</span> base_share(seq: <span class="tok-builtin">str</span>, base: <span class="tok-builtin">str</span> <span class="tok-op">=</span> <span class="tok-str">"N"</span>) <span class="tok-op">-&gt;</span> <span class="tok-builtin">float</span>:</span>
+<span class="ln">    …</span></code></pre></div><p>Функция возвращает долю буквы <code>base</code> в последовательности. У функции должны быть аннотации типов параметров и результата и строка документации в тройных двойных кавычках первой строкой тела; первая строка описания начинается с глагола-команды, например <code>Return</code>, и заканчивается точкой. Программа читает последовательность и печатает две доли, округленные функцией <code>round()</code> до трех знаков: долю буквы N (вызов без второго аргумента) и долю буквы A.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: последовательность из букв A, C, G, T, N длиной от 1 до 1000.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Две строки: вещественные числа в том виде, в каком их печатает Python: <code>0.5</code>, а не <code>0.500</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">GATNACA</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">0.143<br>0.429</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В <code>GATNACA</code> семь букв: одна N и три A. 1 / 7 округляется до <code>0.143</code>, 3 / 7 до <code>0.429</code>.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>GATNACA</pre></td><td><pre>0.143
+0.429</pre></td></tr>
+                <tr><td><pre>ACGT</pre></td><td><pre>0.0
+0.25</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Долю неопределенных букв N проверяют чаще всего, поэтому буква N записана значением по умолчанию. Аннотация со значением по умолчанию пишется так: имя, двоеточие, тип, знак равенства с пробелами и значение.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Буква N</strong> — нуклеотид, который прибор не смог определить.</li>
+                  <li><strong>Аннотация типа</strong> — подсказка о типе: <code>seq: str</code> у параметра и <code>-> float</code> у результата; интерпретатор типы не проверяет.</li>
+                  <li><strong>Строка документации (docstring)</strong> — строка в тройных кавычках первой строкой тела функции; ее показывает <code>help()</code>.</li>
+                  <li><strong>Значение по умолчанию</strong> — значение параметра, записанное в заголовке после знака <code>=</code>; оно действует, если аргумент не передан.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Число вхождений буквы дает метод <code>count()</code>.</li><li>Сверьтесь с примером: для ввода <code>GATNACA</code> программа печатает <code>0.143</code>, <code>0.429</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_06_star_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-medium" role="tabpanel" aria-labelledby="ex-star-tab-medium">
+            <div class="panel-head"><p class="panel-note">Сложнее среднего упражнения.</p></div>
+            <article class="task task-star" id="ex-star-medium-task" data-level="star" data-variant="medium">
+              <h3>Задача со звездочкой 7.6. Восстановление сжатой записи</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>В сжатой записи за каждой буквой стоит число ее повторов подряд: <code>A3C2G1</code> означает <code>AAACCG</code>. Число может состоять из нескольких цифр. Определите функцию <code>expand(code: str) -&gt; str</code>, которая возвращает полную последовательность без сжатия. У функции должны быть аннотации типов параметров и результата и строка документации в тройных двойных кавычках первой строкой тела; первая строка описания начинается с глагола-команды, например <code>Return</code>, и заканчивается точкой. Программа читает сжатую запись и печатает последовательность.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: сжатая запись из букв A, C, G, T, N и чисел от 1 до 100; запись начинается с буквы и заканчивается цифрой, длина полной последовательности не больше 10 000.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одна строка: полная последовательность.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">A3C2G1</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">AAACCG</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Три буквы A, две буквы C и одна буква G.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>A3C2G1</pre></td><td><pre>AAACCG</pre></td></tr>
+                <tr><td><pre>N12</pre></td><td><pre>NNNNNNNNNNNN</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Длинные повторы одной буквы записывают коротко: буква и число. В практике 4 последовательность сжимали, здесь ее восстанавливают. Последняя пара «буква и число» обрабатывается после цикла: за ней нет следующей буквы, которая подала бы сигнал.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Сжатая запись повторов</strong> — запись, в которой за буквой стоит число ее повторов подряд: A3C2 означает AAACC.</li>
+                  <li><strong>Аннотация типа</strong> — подсказка о типе: <code>seq: str</code> у параметра и <code>-> float</code> у результата; интерпретатор типы не проверяет.</li>
+                  <li><strong>Строка документации (docstring)</strong> — строка в тройных кавычках первой строкой тела функции; ее показывает <code>help()</code>.</li>
+                  <li><strong>Инструкция <code>return</code></strong> — завершает функцию и отправляет значение в строку вызова.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Цифры числа приходят по одной: накапливайте их в строке, пока не встретится следующая буква.</li><li>Метод <code>isdigit()</code> отличает цифру от буквы.</li><li>После цикла остается необработанной последняя буква с ее числом.</li><li>Сверьтесь с примером: для ввода <code>A3C2G1</code> программа печатает <code>AAACCG</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_06_star_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-advanced" role="tabpanel" aria-labelledby="ex-star-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Сложнее продвинутого упражнения.</p></div>
+            <article class="task task-star" id="ex-star-advanced-task" data-level="star" data-variant="advanced">
+              <h3>Задача со звездочкой 7.6. Глубина укладки РНК</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Цепь РНК складывается: нуклеотиды из разных мест цепи соединяются парами. Укладку записывают строкой той же длины, что цепь: открывающая и закрывающая скобки отмечают два нуклеотида одной пары, точка отмечает свободный нуклеотид. Запись правильная, если скобки разбиваются на пары: каждая скобка входит ровно в одну пару, и в каждой паре открывающая стоит левее закрывающей. Глубиной называют наибольшее число пар, вложенных друг в друга. Определите функцию <code>max_depth(structure: str) -&gt; int</code>, которая возвращает глубину правильной записи и <code>-1</code> для неправильной. Строка документации стоит в тройных двойных кавычках первой строкой тела; первая строка описания начинается с глагола-команды, например <code>Return</code>, и заканчивается точкой. Описание многострочное: за первой строкой идет пустая строка и пояснение про значение <code>-1</code>. Программа печатает глубину или слово <code>ошибка</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка из знаков <code>(</code>, <code>)</code> и <code>.</code> длиной от 1 до 1000.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое неотрицательное число или слово <code>ошибка</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">((..)).(.)</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">2</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В записи <code>((..)).(.)</code> сначала открыты две пары одна в другой, глубина 2; третья пара стоит отдельно и глубину не увеличивает.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>((..)).(.)</pre></td><td><pre>2</pre></td></tr>
+                <tr><td><pre>())(</pre></td><td><pre>ошибка</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Запись укладки проверяют счетчиком открытых пар: открывающая скобка увеличивает его, закрывающая уменьшает. Счетчик не должен становиться отрицательным, а в конце должен вернуться к нулю. Наибольшее значение счетчика и есть глубина.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>РНК</strong> — молекула-копия участка ДНК; в ее записи вместо буквы T стоит U.</li>
+                  <li><strong>Точечно-скобочная запись</strong> — запись укладки цепи РНК: пара скобок обозначает два нуклеотида, связанных друг с другом, точка обозначает свободный нуклеотид.</li>
+                  <li><strong>Аннотация типа</strong> — подсказка о типе: <code>seq: str</code> у параметра и <code>-> float</code> у результата; интерпретатор типы не проверяет.</li>
+                  <li><strong>Строка документации (docstring)</strong> — строка в тройных кавычках первой строкой тела функции; ее показывает <code>help()</code>.</li>
+                  <li><strong>Ранний возврат</strong> — <code>return</code> в начале или в середине тела: строки после него не выполняются.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Закрывающая скобка без открытой пары видна сразу: счетчик становится отрицательным.</li><li>Незакрытая пара видна только в конце строки.</li><li>Сверьтесь с примером: для ввода <code>((..)).(.)</code> программа печатает <code>2</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_06_star_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="then">
+        <h2 class="block-title"><span class="i i-upload" aria-hidden="true"></span>Сдача работы</h2>
+        <ol class="submit-steps">
+          <li>В папке <code>projects_7</code> создайте папку <code>t7_06</code> и сохраните в нее решения упражнений этой страницы для своего уровня: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t7_06_1_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t7_06_1_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t7_06_1_advanced.py</code>.</span></li>
+          <li>Задача со звездочкой необязательная и в зачет не входит. Если вы ее решили, сохраните решение в ту же папку: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t7_06_star_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t7_06_star_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t7_06_star_advanced.py</code>.</span></li>
+          <li>Загрузите папку <code>t7_06</code> в свой репозиторий внутрь папки <code>projects_7</code> и отправьте изменения до срока. Итоговая проверка добавляет закрытые тесты, которых нет на странице: программа должна правильно работать на любых допустимых входных данных, а не только на примерах.</li>
+        </ol>
+        <p class="submit-choose">Нажмите «Выбрать уровень» в верхней панели и выберите уровень, согласованный с преподавателем: здесь останутся только имена файлов вашего уровня и появится структура папок.</p>
+        <p class="submit-tree-title">Итоговая структура папок должна выглядеть так (вместо <code>prokhorova_vp</code> имя вашей личной папки):</p>
+<pre class="tree" data-level="basic">prokhorova_vp/
+└── projects_7/
+    └── t7_06/
+        └── t7_06_1_basic.py</pre>
+<pre class="tree" data-level="medium">prokhorova_vp/
+└── projects_7/
+    └── t7_06/
+        └── t7_06_1_medium.py</pre>
+<pre class="tree" data-level="advanced">prokhorova_vp/
+└── projects_7/
+    └── t7_06/
+        └── t7_06_1_advanced.py</pre>
+      </section>
+      <nav class="pager pager-cards" aria-label="Переход между страницами">
+        <a class="pcard pcard-prev" href="t7_05.html"><span class="pcard-dir">← Назад</span><span class="pcard-title">05 Декомпозиция</span></a>
+        <a class="pcard pcard-next" href="t7_07.html"><span class="pcard-dir">Дальше →</span><span class="pcard-title">07 Модуль и функция-ключ</span></a>
+      </nav>
+    </main>
+    </div>
+    <footer class="site-footer">
+      <p>Материалы учебного курса «Язык программирования Python».</p>
+      <p>Академический университет им.&nbsp;Ж.&nbsp;И.&nbsp;Алферова</p>
+      <p>Санкт-Петербург, 2026</p>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

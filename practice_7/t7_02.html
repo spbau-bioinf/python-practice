@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ru" data-theory-default="full" data-theory="full" data-home="../index.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>Параметры и аргументы. Практика 7. Python</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="../site-config.js"></script>
+  <script src="theme.js"></script>
+  <script src="data/practice.js"></script>
+  <script src="data/t7_02.js"></script>
+  <script src="checker.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+<div class="site">
+  <aside class="sidebar">
+    <p class="sidebar-title">Python · Практика 7</p>
+    <nav aria-label="Страницы практики">
+      <ul class="menu">
+        <li><a href="t7_00.html"><span class="menu-title"><span class="menu-code">00</span><span class="menu-name">Обзор практики</span></span></a></li>
+        <li class="menu-sub"><a href="t7_01.html"><span class="menu-title"><span class="menu-code">01</span><span class="menu-name">Определение и вызов</span></span></a></li>
+        <li class="menu-sub"><a class="current" aria-current="page" href="t7_02.html"><span class="menu-title"><span class="menu-code">02</span><span class="menu-name">Параметры и аргументы</span></span></a><ul class="menu-anchors" aria-label="Разделы и упражнения страницы"><li class="anc-group">Разделы</li><li><a href="#s1" data-section="s1"><span class="anc-num">1.</span> <span class="anc-text">Параметр и аргумент</span></a></li><li><a href="#s2" data-section="s2"><span class="anc-num">2.</span> <span class="anc-text">Значение по умолчанию</span></a></li><li><a href="#s3" data-section="s3"><span class="anc-num">3.</span> <span class="anc-text">Именованные аргументы</span></a></li><li class="anc-group">Упражнения</li><li><a class="anc-ex" href="#ex-1" data-ex-link="ex-1"><svg class="anc-ex-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="nb-cover nb-stroke" d="M1.2 8.6v12.2c3.8-.9 7.3-.4 10.8 1.4 3.5-1.8 7-2.3 10.8-1.4V8.6z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M3.4 5.3c3-.8 6-.3 8.6 1.5v12.3c-2.6-1.7-5.6-2.2-8.6-1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M12 6.8c2.6-1.8 5.6-2.3 8.6-1.5v12.4c-3-.8-6-.3-8.6 1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-line" d="M5.3 8.6h1.5M7.9 8.8h2.1M5.3 11h4.7M5.3 13.4h1.6M7.9 13.6h2.1" stroke-width="1.1" stroke-linecap="round" fill="none"/><path class="nb-pencil nb-stroke" d="M14.7 14.2l4.4-7.7 1.8 1-4.4 7.7z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-eraser nb-stroke" d="M19.1 6.5l.8-1.3a1.05 1.05 0 0 1 1.8 1l-.8 1.3z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-tip nb-stroke" d="M14.7 14.2l-.3 2.2 2.1-1.2z" stroke-width="1" stroke-linejoin="round"/></svg><span class="anc-ex-text"><span class="anc-ex-num">7.2.1</span> <span class="anc-ex-title" data-variant="basic">Процент с округлением</span><span class="anc-ex-title" data-variant="medium">Участок последовательности</span><span class="anc-ex-title" data-variant="advanced">k-меры с шагом</span></span></a></li><li><a class="anc-star" href="#ex-star" data-ex-link="ex-star"><span class="anc-star-ic" aria-hidden="true">★</span><span class="anc-ex-text"><span class="anc-ex-num">7.2</span> <span class="anc-ex-title" data-variant="basic">Повтор мотива</span><span class="anc-ex-title" data-variant="medium">Маскировка участка</span><span class="anc-ex-title" data-variant="advanced">Вхождения мотива</span></span></a></li></ul></li>
+        <li class="menu-sub"><a href="t7_03.html"><span class="menu-title"><span class="menu-code">03</span><span class="menu-name">Возвращаемое значение</span></span></a></li>
+        <li class="menu-sub"><a href="t7_04.html"><span class="menu-title"><span class="menu-code">04</span><span class="menu-name">Области видимости имен</span></span></a></li>
+        <li class="menu-sub"><a href="t7_05.html"><span class="menu-title"><span class="menu-code">05</span><span class="menu-name">Декомпозиция</span></span></a></li>
+        <li class="menu-sub"><a href="t7_06.html"><span class="menu-title"><span class="menu-code">06</span><span class="menu-name">Описание и аннотации</span></span></a></li>
+        <li class="menu-sub"><a href="t7_07.html"><span class="menu-title"><span class="menu-code">07</span><span class="menu-name">Модуль и функция-ключ</span></span></a></li>
+      </ul>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="page-header">
+      <span class="page-number" aria-hidden="true">02</span>
+      <p class="page-path"><span>Практика 7</span><span class="page-path-sep" aria-hidden="true">›</span><span>Функции и декомпозиция</span></p>
+      <h1>Параметры и аргументы</h1>
+      <p class="page-meta"><span class="page-time" title="Время на страницу"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>30 минут</span><span class="page-author" title="Автор"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1-4 4-5.8 7.5-5.8s6.5 1.8 7.5 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ерофеев&nbsp;А.&nbsp;И.</span></p>
+    </header>
+    <div class="page-body">
+    <main class="content">
+
+      <p class="goal-line"><span class="i i-target" aria-hidden="true"></span>Передавать функции позиционные и именованные аргументы и задавать параметрам значения по умолчанию.</p>
+
+      <section class="subsection" id="s1">
+        <h2>1. Параметр и аргумент</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>На странице 01 функция получала одно значение. Данных может быть несколько, и тогда важно, какое значение куда попадает.</p>
+        <p class="definition"><span class="term">Параметр</span> (parameter)&nbsp;— имя в скобках заголовка функции.</p>
+        <p class="definition"><span class="term">Аргумент</span> (argument)&nbsp;— значение, которое передают функции при вызове.</p>
+        <p>При вызове каждый параметр связывается со своим аргументом так же, как имя связывается со значением при присваивании. Вызов <code>print_count("GGCATT", "G")</code> начинается с того, что в функции появляются переменные <code>seq = "GGCATT"</code> и <code>base = "G"</code>.</p>
+        <p class="rule">Аргументы без имени называют позиционными: первый аргумент попадает в первый параметр, второй во второй. Пока у параметров нет значений по умолчанию, число позиционных аргументов должно совпадать с числом параметров, иначе программа останавливается ошибкой <code>TypeError</code>.</p>
+        <p class="th-full">Python не знает, что вы имели в виду: если переставить аргументы одного типа, ошибки не будет, а ответ изменится. В сообщении <code>TypeError</code> недостающий параметр назван по имени, это помогает найти вызов с ошибкой.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 1. Порядок позиционных аргументов</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">count.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> print_count(seq, base):</span>
+<span class="ln">    <span class="tok-builtin">print</span>(seq.count(base))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print_count(<span class="tok-str">"GGCATT"</span>, <span class="tok-str">"G"</span>)</span>
+<span class="ln">print_count(<span class="tok-str">"G"</span>, <span class="tok-str">"GGCATT"</span>)</span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>2
+0</pre></div>
+          </div>
+          <div class="analysis"><p>В строке 5 параметр <code>seq</code> получает последовательность, а <code>base</code> букву: в <code>GGCATT</code> две буквы G. В строке 6 аргументы переставлены: функция ищет строку <code>GGCATT</code> внутри строки <code>G</code> и печатает 0. Сообщения об ошибке нет.</p></div>
+          <script type="application/json" class="steps-data">{"file": "count.py", "code": ["<span class=\"tok-kw\">def<\/span> print_count(seq, base):", "    <span class=\"tok-builtin\">print<\/span>(seq.count(base))", "", "", "print_count(<span class=\"tok-str\">\"GGCATT\"<\/span>, <span class=\"tok-str\">\"G\"<\/span>)", "print_count(<span class=\"tok-str\">\"G\"<\/span>, <span class=\"tok-str\">\"GGCATT\"<\/span>)"], "columns": [], "steps": [{"line": 1, "html": "<span class=\"tok-kw\">def<\/span> print_count(seq, base):", "vars": [], "out": "", "row": null, "note": "Строка 1: Python запоминает функцию print_count(); ее тело выполнится при вызове."}, {"line": 5, "html": "print_count(<span class=\"tok-str\">\"GGCATT\"<\/span>, <span class=\"tok-str\">\"G\"<\/span>)", "vars": [["seq (в print_count)", "\"GGCATT\"", true], ["base (в print_count)", "\"G\"", true]], "out": "", "row": null, "note": "Строка 5: вызывается print_count(\"GGCATT\", \"G\"). Параметры: seq = \"GGCATT\", base = \"G\"."}, {"line": 2, "html": "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>.count(<span class=\"tv\"><span class=\"tok-str\">\"G\"<\/span><\/span>))", "vars": [["seq (в print_count)", "\"GGCATT\"", false], ["base (в print_count)", "\"G\"", false]], "out": "2\n", "row": null, "note": "Строка 2: печатается 2. Тело функции print_count() закончилось. Выполнение возвращается в строку 5."}, {"line": 6, "html": "print_count(<span class=\"tok-str\">\"G\"<\/span>, <span class=\"tok-str\">\"GGCATT\"<\/span>)", "vars": [["seq (в print_count)", "\"G\"", true], ["base (в print_count)", "\"GGCATT\"", true]], "out": "2\n", "row": null, "note": "Строка 6: вызывается print_count(\"G\", \"GGCATT\"). Параметры: seq = \"G\", base = \"GGCATT\"."}, {"line": 2, "html": "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tv\"><span class=\"tok-str\">\"G\"<\/span><\/span>.count(<span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>))", "vars": [["seq (в print_count)", "\"G\"", false], ["base (в print_count)", "\"GGCATT\"", false]], "out": "2\n0\n", "row": null, "note": "Строка 2: печатается 0. Тело функции print_count() закончилось. Выполнение возвращается в строку 6."}, {"line": 0, "html": "", "vars": [["seq (в print_count)", "—", false], ["base (в print_count)", "—", false]], "out": "2\n0\n", "row": null, "note": "Программа закончилась."}]}</script>
+        </article>
+        <article class="example th-full">
+          <h3>Пример 2. Аргумента не хватает</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">missing.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> print_count(seq, base):</span>
+<span class="ln">    <span class="tok-builtin">print</span>(seq.count(base))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print_count(<span class="tok-str">"GGCATT"</span>)</span></code></pre></div>
+            <div class="output-block error-output"><span class="output-label">Сообщение об ошибке</span><pre>TypeError: print_count() missing 1 required positional argument: &#x27;base&#x27;</pre></div>
+          </div>
+          <div class="analysis"><p>У функции два параметра, а аргумент один. Python называет параметр, который остался без значения: <code>base</code>.</p></div>
+        </article>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Замените в строке 6 аргументы на <code>"GATTACA", "A"</code> и запустите: вторая строка вывода должна стать <code>3</code>.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">count.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> print_count(seq, base):</span>
+<span class="ln">    <span class="tok-builtin">print</span>(seq.count(base))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print_count(<span class="tok-str">"GGCATT"</span>, <span class="tok-str">"G"</span>)</span>
+<span class="ln">print_count(<span class="tok-str">"G"</span>, <span class="tok-str">"GGCATT"</span>)</span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>2
+0</pre></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="subsection" id="s2">
+        <h2>2. Значение по умолчанию</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>Если в большинстве вызовов один и тот же аргумент, его записывают в заголовке функции.</p>
+        <p class="definition"><span class="term">Значение по умолчанию</span> (default value)&nbsp;— значение параметра, записанное в заголовке после знака <code>=</code>. Параметр получает его, когда аргумент при вызове не передан.</p>
+        <p>Заголовок <code>def print_count(seq, base="G")</code> разрешает два вида вызова: с одним аргументом, тогда <code>base</code> равен <code>"G"</code>, и с двумя, тогда второй аргумент заменяет значение по умолчанию.</p>
+        <p class="rule">Параметры со значением по умолчанию стоят в заголовке после параметров без него. Заголовок <code>def print_count(base="G", seq)</code> Python не примет: это ошибка <code>SyntaxError</code>.</p>
+        <p class="th-full">По рекомендациям PEP 8 вокруг знака <code>=</code> в значении по умолчанию и в именованном аргументе пробелы не ставят: <code>base="G"</code>, а не <code>base = "G"</code>.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 3. Аргумент можно не передавать</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">default.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> print_count(seq, base<span class="tok-op">=</span><span class="tok-str">"G"</span>):</span>
+<span class="ln">    <span class="tok-builtin">print</span>(seq.count(base))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print_count(<span class="tok-str">"GGCATT"</span>)</span>
+<span class="ln">print_count(<span class="tok-str">"GGCATT"</span>, <span class="tok-str">"T"</span>)</span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>2
+2</pre></div>
+          </div>
+          <div class="analysis"><p>В строке 5 второй аргумент не передан, параметр <code>base</code> получает значение по умолчанию <code>"G"</code>: букв G две. В строке 6 аргумент <code>"T"</code> заменяет значение по умолчанию: букв T тоже две.</p></div>
+          <script type="application/json" class="steps-data">{"file": "default.py", "code": ["<span class=\"tok-kw\">def<\/span> print_count(seq, base<span class=\"tok-op\">=<\/span><span class=\"tok-str\">\"G\"<\/span>):", "    <span class=\"tok-builtin\">print<\/span>(seq.count(base))", "", "", "print_count(<span class=\"tok-str\">\"GGCATT\"<\/span>)", "print_count(<span class=\"tok-str\">\"GGCATT\"<\/span>, <span class=\"tok-str\">\"T\"<\/span>)"], "columns": [], "steps": [{"line": 1, "html": "<span class=\"tok-kw\">def<\/span> print_count(seq, base<span class=\"tok-op\">=<\/span><span class=\"tok-str\">\"G\"<\/span>):", "vars": [], "out": "", "row": null, "note": "Строка 1: Python запоминает функцию print_count(); ее тело выполнится при вызове."}, {"line": 5, "html": "print_count(<span class=\"tok-str\">\"GGCATT\"<\/span>)", "vars": [["seq (в print_count)", "\"GGCATT\"", true], ["base (в print_count)", "\"G\"", true]], "out": "", "row": null, "note": "Строка 5: вызывается print_count(\"GGCATT\"). Параметры: seq = \"GGCATT\", base = \"G\" (по умолчанию)."}, {"line": 2, "html": "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>.count(<span class=\"tv\"><span class=\"tok-str\">\"G\"<\/span><\/span>))", "vars": [["seq (в print_count)", "\"GGCATT\"", false], ["base (в print_count)", "\"G\"", false]], "out": "2\n", "row": null, "note": "Строка 2: печатается 2. Тело функции print_count() закончилось. Выполнение возвращается в строку 5."}, {"line": 6, "html": "print_count(<span class=\"tok-str\">\"GGCATT\"<\/span>, <span class=\"tok-str\">\"T\"<\/span>)", "vars": [["seq (в print_count)", "\"GGCATT\"", true], ["base (в print_count)", "\"T\"", true]], "out": "2\n", "row": null, "note": "Строка 6: вызывается print_count(\"GGCATT\", \"T\"). Параметры: seq = \"GGCATT\", base = \"T\"."}, {"line": 2, "html": "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>.count(<span class=\"tv\"><span class=\"tok-str\">\"T\"<\/span><\/span>))", "vars": [["seq (в print_count)", "\"GGCATT\"", false], ["base (в print_count)", "\"T\"", false]], "out": "2\n2\n", "row": null, "note": "Строка 2: печатается 2. Тело функции print_count() закончилось. Выполнение возвращается в строку 6."}, {"line": 0, "html": "", "vars": [["seq (в print_count)", "—", false], ["base (в print_count)", "—", false]], "out": "2\n2\n", "row": null, "note": "Программа закончилась."}]}</script>
+        </article>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Замените в заголовке значение по умолчанию на <code>"A"</code> и запустите: первая строка вывода должна стать <code>1</code>, вторая не изменится.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">default.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> print_count(seq, base<span class="tok-op">=</span><span class="tok-str">"G"</span>):</span>
+<span class="ln">    <span class="tok-builtin">print</span>(seq.count(base))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print_count(<span class="tok-str">"GGCATT"</span>)</span>
+<span class="ln">print_count(<span class="tok-str">"GGCATT"</span>, <span class="tok-str">"T"</span>)</span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>2
+2</pre></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="subsection" id="s3">
+        <h2>3. Именованные аргументы</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>С именованными аргументами вы уже встречались: <code>print(a, b, sep="-")</code> и <code>sorted(seqs, key=len)</code>. Так же можно вызывать свою функцию.</p>
+        <p class="definition"><span class="term">Именованный аргумент</span> (keyword argument)&nbsp;— аргумент вида <code>имя=значение</code>. Он попадает в параметр с этим именем, а не в параметр по порядку.</p>
+        <p>Порядок именованных аргументов между собой не важен. Пусть функция <code>print_count()</code> печатает долю буквы в процентах и получила третий параметр, число знаков после точки: <code>def print_count(seq, base="G", digits=0)</code>. Именованный аргумент позволяет пропустить параметр со значением по умолчанию: вызов <code>print_count("GGCATT", digits=1)</code> оставляет <code>base</code> равным <code>"G"</code> и задает только <code>digits</code>.</p>
+        <p class="rule">В вызове сначала идут позиционные аргументы, потом именованные. Позиционный аргумент после именованного дает ошибку <code>SyntaxError</code>.</p>
+        <p class="th-full">Именованный аргумент делает вызов понятнее: в записи <code>print_count(seq, "T", 1)</code> неясно, что значит единица, а в записи <code>print_count(seq, "T", digits=1)</code> это видно без заголовка функции.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 4. Четыре вызова одной функции</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">named.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> print_count(seq, base<span class="tok-op">=</span><span class="tok-str">"G"</span>, digits<span class="tok-op">=</span><span class="tok-num">0</span>):</span>
+<span class="ln">    share <span class="tok-op">=</span> seq.count(base) <span class="tok-op">/</span> <span class="tok-builtin">len</span>(seq)</span>
+<span class="ln">    <span class="tok-builtin">print</span>(base, <span class="tok-builtin">round</span>(share <span class="tok-op">*</span> <span class="tok-num">100</span>, digits))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print_count(<span class="tok-str">"GGCATT"</span>)</span>
+<span class="ln">print_count(<span class="tok-str">"GGCATT"</span>, <span class="tok-str">"T"</span>, <span class="tok-num">1</span>)</span>
+<span class="ln">print_count(base<span class="tok-op">=</span><span class="tok-str">"T"</span>, seq<span class="tok-op">=</span><span class="tok-str">"GGCATT"</span>)</span>
+<span class="ln">print_count(<span class="tok-str">"GGCATT"</span>, digits<span class="tok-op">=</span><span class="tok-num">1</span>)</span></code></pre></div>
+            <div class="output-block predict"><span class="output-label">Вывод</span><pre>G 33.0
+T 33.3
+T 33.0
+G 33.3</pre></div>
+          </div>
+          <div class="analysis"><p>Строка 6: оба необязательных параметра берут значения по умолчанию. Строка 7: три позиционных аргумента по порядку. Строка 8: два именованных аргумента в обратном порядке, <code>digits</code> остается равным 0. Строка 9: именованный аргумент пропускает <code>base</code> и задает <code>digits</code>.</p></div>
+          <script type="application/json" class="steps-data">{"file": "named.py", "code": ["<span class=\"tok-kw\">def<\/span> print_count(seq, base<span class=\"tok-op\">=<\/span><span class=\"tok-str\">\"G\"<\/span>, digits<span class=\"tok-op\">=<\/span><span class=\"tok-num\">0<\/span>):", "    share <span class=\"tok-op\">=<\/span> seq.count(base) <span class=\"tok-op\">/<\/span> <span class=\"tok-builtin\">len<\/span>(seq)", "    <span class=\"tok-builtin\">print<\/span>(base, <span class=\"tok-builtin\">round<\/span>(share <span class=\"tok-op\">*<\/span> <span class=\"tok-num\">100<\/span>, digits))", "", "", "print_count(<span class=\"tok-str\">\"GGCATT\"<\/span>)", "print_count(<span class=\"tok-str\">\"GGCATT\"<\/span>, <span class=\"tok-str\">\"T\"<\/span>, <span class=\"tok-num\">1<\/span>)", "print_count(base<span class=\"tok-op\">=<\/span><span class=\"tok-str\">\"T\"<\/span>, seq<span class=\"tok-op\">=<\/span><span class=\"tok-str\">\"GGCATT\"<\/span>)", "print_count(<span class=\"tok-str\">\"GGCATT\"<\/span>, digits<span class=\"tok-op\">=<\/span><span class=\"tok-num\">1<\/span>)"], "columns": [], "steps": [{"line": 1, "html": "<span class=\"tok-kw\">def<\/span> print_count(seq, base<span class=\"tok-op\">=<\/span><span class=\"tok-str\">\"G\"<\/span>, digits<span class=\"tok-op\">=<\/span><span class=\"tok-num\">0<\/span>):", "vars": [], "out": "", "row": null, "note": "Строка 1: Python запоминает функцию print_count(); ее тело выполнится при вызове."}, {"line": 6, "html": "print_count(<span class=\"tok-str\">\"GGCATT\"<\/span>)", "vars": [["seq (в print_count)", "\"GGCATT\"", true], ["base (в print_count)", "\"G\"", true], ["digits (в print_count)", "0", true]], "out": "", "row": null, "note": "Строка 6: вызывается print_count(\"GGCATT\"). Параметры: seq = \"GGCATT\", base = \"G\" (по умолчанию), digits = 0 (по умолчанию)."}, {"line": 2, "html": "    share <span class=\"tok-op\">=<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>.count(<span class=\"tv\"><span class=\"tok-str\">\"G\"<\/span><\/span>) <span class=\"tok-op\">/<\/span> <span class=\"tv\"><span class=\"tok-num\">6<\/span><\/span>", "vars": [["seq (в print_count)", "\"GGCATT\"", false], ["base (в print_count)", "\"G\"", false], ["digits (в print_count)", "0", false], ["share (в print_count)", "0.3333333333333333", true]], "out": "", "row": null, "note": "Строка 2: share = 0.3333333333333333."}, {"line": 3, "html": "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tv\"><span class=\"tok-str\">\"G\"<\/span><\/span>, <span class=\"tv\"><span class=\"tok-num\">33.0<\/span><\/span>)", "vars": [["seq (в print_count)", "\"GGCATT\"", false], ["base (в print_count)", "\"G\"", false], ["digits (в print_count)", "0", false], ["share (в print_count)", "0.3333333333333333", false]], "out": "G 33.0\n", "row": null, "note": "Строка 3: печатается G 33.0. Тело функции print_count() закончилось. Выполнение возвращается в строку 6."}, {"line": 7, "html": "print_count(<span class=\"tok-str\">\"GGCATT\"<\/span>, <span class=\"tok-str\">\"T\"<\/span>, <span class=\"tok-num\">1<\/span>)", "vars": [["seq (в print_count)", "\"GGCATT\"", true], ["base (в print_count)", "\"T\"", true], ["digits (в print_count)", "1", true]], "out": "G 33.0\n", "row": null, "note": "Строка 7: вызывается print_count(\"GGCATT\", \"T\", 1). Параметры: seq = \"GGCATT\", base = \"T\", digits = 1."}, {"line": 2, "html": "    share <span class=\"tok-op\">=<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>.count(<span class=\"tv\"><span class=\"tok-str\">\"T\"<\/span><\/span>) <span class=\"tok-op\">/<\/span> <span class=\"tv\"><span class=\"tok-num\">6<\/span><\/span>", "vars": [["seq (в print_count)", "\"GGCATT\"", false], ["base (в print_count)", "\"T\"", false], ["digits (в print_count)", "1", false], ["share (в print_count)", "0.3333333333333333", true]], "out": "G 33.0\n", "row": null, "note": "Строка 2: share = 0.3333333333333333."}, {"line": 3, "html": "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tv\"><span class=\"tok-str\">\"T\"<\/span><\/span>, <span class=\"tv\"><span class=\"tok-num\">33.3<\/span><\/span>)", "vars": [["seq (в print_count)", "\"GGCATT\"", false], ["base (в print_count)", "\"T\"", false], ["digits (в print_count)", "1", false], ["share (в print_count)", "0.3333333333333333", false]], "out": "G 33.0\nT 33.3\n", "row": null, "note": "Строка 3: печатается T 33.3. Тело функции print_count() закончилось. Выполнение возвращается в строку 7."}, {"line": 8, "html": "print_count(base<span class=\"tok-op\">=<\/span><span class=\"tok-str\">\"T\"<\/span>, seq<span class=\"tok-op\">=<\/span><span class=\"tok-str\">\"GGCATT\"<\/span>)", "vars": [["seq (в print_count)", "\"GGCATT\"", true], ["base (в print_count)", "\"T\"", true], ["digits (в print_count)", "0", true]], "out": "G 33.0\nT 33.3\n", "row": null, "note": "Строка 8: вызывается print_count(base=\"T\", seq=\"GGCATT\"). Параметры: seq = \"GGCATT\", base = \"T\", digits = 0 (по умолчанию)."}, {"line": 2, "html": "    share <span class=\"tok-op\">=<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>.count(<span class=\"tv\"><span class=\"tok-str\">\"T\"<\/span><\/span>) <span class=\"tok-op\">/<\/span> <span class=\"tv\"><span class=\"tok-num\">6<\/span><\/span>", "vars": [["seq (в print_count)", "\"GGCATT\"", false], ["base (в print_count)", "\"T\"", false], ["digits (в print_count)", "0", false], ["share (в print_count)", "0.3333333333333333", true]], "out": "G 33.0\nT 33.3\n", "row": null, "note": "Строка 2: share = 0.3333333333333333."}, {"line": 3, "html": "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tv\"><span class=\"tok-str\">\"T\"<\/span><\/span>, <span class=\"tv\"><span class=\"tok-num\">33.0<\/span><\/span>)", "vars": [["seq (в print_count)", "\"GGCATT\"", false], ["base (в print_count)", "\"T\"", false], ["digits (в print_count)", "0", false], ["share (в print_count)", "0.3333333333333333", false]], "out": "G 33.0\nT 33.3\nT 33.0\n", "row": null, "note": "Строка 3: печатается T 33.0. Тело функции print_count() закончилось. Выполнение возвращается в строку 8."}, {"line": 9, "html": "print_count(<span class=\"tok-str\">\"GGCATT\"<\/span>, digits<span class=\"tok-op\">=<\/span><span class=\"tok-num\">1<\/span>)", "vars": [["seq (в print_count)", "\"GGCATT\"", true], ["base (в print_count)", "\"G\"", true], ["digits (в print_count)", "1", true]], "out": "G 33.0\nT 33.3\nT 33.0\n", "row": null, "note": "Строка 9: вызывается print_count(\"GGCATT\", digits=1). Параметры: seq = \"GGCATT\", base = \"G\" (по умолчанию), digits = 1."}, {"line": 2, "html": "    share <span class=\"tok-op\">=<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>.count(<span class=\"tv\"><span class=\"tok-str\">\"G\"<\/span><\/span>) <span class=\"tok-op\">/<\/span> <span class=\"tv\"><span class=\"tok-num\">6<\/span><\/span>", "vars": [["seq (в print_count)", "\"GGCATT\"", false], ["base (в print_count)", "\"G\"", false], ["digits (в print_count)", "1", false], ["share (в print_count)", "0.3333333333333333", true]], "out": "G 33.0\nT 33.3\nT 33.0\n", "row": null, "note": "Строка 2: share = 0.3333333333333333."}, {"line": 3, "html": "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tv\"><span class=\"tok-str\">\"G\"<\/span><\/span>, <span class=\"tv\"><span class=\"tok-num\">33.3<\/span><\/span>)", "vars": [["seq (в print_count)", "\"GGCATT\"", false], ["base (в print_count)", "\"G\"", false], ["digits (в print_count)", "1", false], ["share (в print_count)", "0.3333333333333333", false]], "out": "G 33.0\nT 33.3\nT 33.0\nG 33.3\n", "row": null, "note": "Строка 3: печатается G 33.3. Тело функции print_count() закончилось. Выполнение возвращается в строку 9."}, {"line": 0, "html": "", "vars": [["seq (в print_count)", "—", false], ["base (в print_count)", "—", false], ["digits (в print_count)", "—", false], ["share (в print_count)", "—", false]], "out": "G 33.0\nT 33.3\nT 33.0\nG 33.3\n", "row": null, "note": "Программа закончилась."}]}</script>
+        </article>
+        <div class="mistake">
+          <p class="mistake-caption">Типичная ошибка: позиционный аргумент после именованного</p>
+          <div class="code-block code-wrong"><span class="code-label">Неверно: порядок аргументов</span><pre><code>print_count(base<span class="tok-op">=</span><span class="tok-str">"T"</span>, <span class="tok-str">"GGCATT"</span>)</code></pre></div>
+          <div class="code-block code-right"><span class="code-label">Верно</span><pre><code>print_count(<span class="tok-str">"GGCATT"</span>, base<span class="tok-op">=</span><span class="tok-str">"T"</span>)</code></pre></div>
+          <p>Python не станет угадывать, к какому параметру относится значение без имени после именованного аргумента. Программа не запустится: <code>SyntaxError</code>.</p>
+        </div>
+        <div class="mistake th-full">
+          <p class="mistake-caption">Типичная ошибка: пропуск параметра позиционным аргументом</p>
+          <div class="code-block code-wrong"><span class="code-label">Неверно: 1 попадает в base</span><pre><code>print_count(<span class="tok-str">"GGCATT"</span>, <span class="tok-num">1</span>)</code></pre></div>
+          <div class="code-block code-right"><span class="code-label">Верно</span><pre><code>print_count(<span class="tok-str">"GGCATT"</span>, digits<span class="tok-op">=</span><span class="tok-num">1</span>)</code></pre></div>
+          <p>Второй позиционный аргумент попадает во второй параметр, <code>base</code>, а не в <code>digits</code>. Функция ищет в строке число 1 и останавливается ошибкой <code>TypeError</code>.</p>
+        </div>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Допишите в конец программы вызов <code>print_count("GGCATT", "C", digits=2)</code> и запустите: должна появиться строка <code>C 16.67</code>.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">named.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> print_count(seq, base<span class="tok-op">=</span><span class="tok-str">"G"</span>, digits<span class="tok-op">=</span><span class="tok-num">0</span>):</span>
+<span class="ln">    share <span class="tok-op">=</span> seq.count(base) <span class="tok-op">/</span> <span class="tok-builtin">len</span>(seq)</span>
+<span class="ln">    <span class="tok-builtin">print</span>(base, <span class="tok-builtin">round</span>(share <span class="tok-op">*</span> <span class="tok-num">100</span>, digits))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print_count(<span class="tok-str">"GGCATT"</span>)</span>
+<span class="ln">print_count(<span class="tok-str">"GGCATT"</span>, <span class="tok-str">"T"</span>, <span class="tok-num">1</span>)</span>
+<span class="ln">print_count(base<span class="tok-op">=</span><span class="tok-str">"T"</span>, seq<span class="tok-op">=</span><span class="tok-str">"GGCATT"</span>)</span>
+<span class="ln">print_count(<span class="tok-str">"GGCATT"</span>, digits<span class="tok-op">=</span><span class="tok-num">1</span>)</span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>G 33.0
+T 33.3
+T 33.0
+G 33.3</pre></div>
+          </div>
+        </div>
+
+        <div class="step step-task">Задача</div>
+        <div class="level-tabs ex-variants" id="ex-1" data-exercise="ex-1">
+          <div class="tabs-list" role="tablist" aria-label="Уровень упражнения">
+            <button class="tab" type="button" role="tab" id="ex-1-tab-basic" aria-controls="ex-1-basic" data-level="basic" data-task="t7_02_1_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-medium" aria-controls="ex-1-medium" data-level="medium" data-task="t7_02_1_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-advanced" aria-controls="ex-1-advanced" data-level="advanced" data-task="t7_02_1_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-1-basic" role="tabpanel" aria-labelledby="ex-1-tab-basic">
+            <div class="panel-head"><p class="panel-note">Повторить разобранное в примере.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="basic"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-basic-task" data-level="exercise" data-variant="basic">
+              <h3>Упражнение 7.2.1. Процент с округлением</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Определите функцию <code>print_percent(part, total, digits=1)</code>, которая печатает, сколько процентов число <code>part</code> составляет от числа <code>total</code>, округлив результат функцией <code>round()</code> до <code>digits</code> знаков после точки. Процент вычисляйте как <code>part / total * 100</code>: при другом порядке действий последний знак может отличаться. Программа читает <code>part</code> и <code>total</code> и вызывает функцию дважды: сначала без третьего аргумента, затем с именованным аргументом <code>digits=3</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Две строки: целые числа <code>part</code> и <code>total</code>, <code>0 ≤ part ≤ total</code>, <code>1 ≤ total ≤ 10 000</code>.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Две строки: процент с точностью до одного знака и до трех знаков после точки, в том виде, в каком число печатает Python.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">2<br>7</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">28.6<br>28.571</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">2 из 7 составляют 28,571428… процента. Первый вызов округляет до одного знака: <code>28.6</code>, второй до трех: <code>28.571</code>.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>2
+7</pre></td><td><pre>28.6
+28.571</pre></td></tr>
+                <tr><td><pre>0
+5</pre></td><td><pre>0.0
+0.0</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Долю букв или последовательностей показывают в процентах, а число знаков зависит от отчета. Обычную точность задает значение по умолчанию, другую передают именованным аргументом.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Параметр</strong> — имя в скобках заголовка функции.</li>
+                  <li><strong>Аргумент</strong> — значение, которое передают функции при вызове.</li>
+                  <li><strong>Значение по умолчанию</strong> — значение параметра, записанное в заголовке после знака <code>=</code>; оно действует, если аргумент не передан.</li>
+                  <li><strong>Именованный аргумент</strong> — аргумент вида <code>имя=значение</code>; он попадает в параметр по имени.</li>
+                  <li><strong>Функция <code>round(x, n)</code></strong> — округляет число до n знаков после точки.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Процент равен <code>part / total * 100</code>.</li><li>Второй аргумент <code>round()</code> берется из параметра <code>digits</code>.</li><li>Первый вызов: <code>print_percent(part, total)</code>. Во втором добавьте <code>digits=3</code>.</li><li>Сверьтесь с примером: для ввода <code>2</code>, <code>7</code> программа печатает <code>28.6</code>, <code>28.571</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_02_1_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-medium" role="tabpanel" aria-labelledby="ex-1-tab-medium">
+            <div class="panel-head"><p class="panel-note">Применить самостоятельно.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="medium"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-medium-task" data-level="exercise" data-variant="medium">
+              <h3>Упражнение 7.2.1. Участок последовательности</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Определите функцию <code>print_window(seq, start, size=3)</code>, которая печатает участок последовательности <code>seq</code> длиной <code>size</code> букв, начиная с позиции <code>start</code> (позиции считаются с нуля). Если до конца строки осталось меньше <code>size</code> букв, печатаются те, что есть. Во второй строке ввода записано одно или два числа. Если число одно, это <code>start</code>: вызовите функцию без третьего аргумента. Если чисел два, второе задает <code>size</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>В первой строке последовательность из букв A, C, G, T длиной от 1 до 1000. Во второй строке одно или два целых числа через пробел: <code>start</code> от 0 до длины последовательности минус 1 и, возможно, <code>size</code> от 1 до 1000.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одна строка: участок последовательности.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">GATTACA<br>2</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">TTA</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Число одно, поэтому длина участка берется по умолчанию: три буквы с позиции 2, то есть <code>TTA</code>.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>GATTACA
+2</pre></td><td><pre>TTA</pre></td></tr>
+                <tr><td><pre>GATTACA
+1 5</pre></td><td><pre>ATTAC</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Участок последовательности задают началом и длиной. Чаще всего смотрят три буквы, один кодон, поэтому длина 3 записана значением по умолчанию.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Параметр</strong> — имя в скобках заголовка функции.</li>
+                  <li><strong>Позиционный аргумент</strong> — аргумент без имени; он попадает в параметр по порядку.</li>
+                  <li><strong>Значение по умолчанию</strong> — значение параметра, записанное в заголовке после знака <code>=</code>; оно действует, если аргумент не передан.</li>
+                  <li><strong>Срез <code>seq[i:i + k]</code></strong> — подстрока длины k, которая начинается в позиции i.</li>
+                  <li><strong>Метод <code>split()</code></strong> — делит строку по пробелам и возвращает список частей.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Разделите вторую строку методом <code>split()</code> и посмотрите, сколько получилось частей.</li><li>Срез до <code>start + size</code> в конце строки сам вернет короткий участок.</li><li>Сверьтесь с примером: для ввода <code>GATTACA</code>, <code>2</code> программа печатает <code>TTA</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_02_1_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-advanced" role="tabpanel" aria-labelledby="ex-1-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Нужно придумать, как применить изученное.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="advanced"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-advanced-task" data-level="exercise" data-variant="advanced">
+              <h3>Упражнение 7.2.1. k-меры с шагом</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Определите функцию <code>print_kmers(seq, k=3, step=1)</code>. Она печатает через пробел подстроки длины <code>k</code>, которые начинаются в позициях 0, <code>step</code>, 2&nbsp;·&nbsp;<code>step</code> и так далее и целиком помещаются в строке. Если таких подстрок нет, функция печатает знак <code>-</code>. Во второй строке ввода записано число настроек: 0, 1 или 2. Дальше идут сами настройки, каждая на своей строке, в виде <code>имя=значение</code>: <code>k</code> и <code>step</code> в любом порядке. Вызовите функцию с этими настройками; настройка, которой нет во вводе, должна получить значение по умолчанию из заголовка.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>В первой строке последовательность из букв A, C, G, T длиной от 1 до 1000. Во второй строке число настроек: 0, 1 или 2. В следующих строках настройки <code>k=число</code> и <code>step=число</code>, по одной в строке; числа целые от 1 до 1000.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одна строка: подстроки через пробел или знак <code>-</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">GATTACA<br>1<br>step=3</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">GAT TAC</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Задан только шаг 3, длина 3 взята по умолчанию. Подстроки начинаются в позициях 0 и 3: <code>GAT</code> и <code>TAC</code>. С позиции 6 три буквы уже не помещаются.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>GATTACA
+1
+step=3</pre></td><td><pre>GAT TAC</pre></td></tr>
+                <tr><td><pre>GATTACA
+0</pre></td><td><pre>GAT ATT TTA TAC ACA</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>С шагом 1 подстроки длины k перекрываются, это k-меры. С шагом 3 и длиной 3 получаются кодоны. Одна функция с двумя параметрами по умолчанию покрывает оба случая.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>k-мер</strong> — подстрока длины k; k-меры берут во всех позициях с шагом 1, поэтому соседние перекрываются.</li>
+                  <li><strong>Значение по умолчанию</strong> — значение параметра, записанное в заголовке после знака <code>=</code>; оно действует, если аргумент не передан.</li>
+                  <li><strong>Именованный аргумент</strong> — аргумент вида <code>имя=значение</code>; он попадает в параметр по имени.</li>
+                  <li><strong>Срез <code>seq[i:i + k]</code></strong> — подстрока длины k, которая начинается в позиции i.</li>
+                  <li><strong>Метод <code>split()</code></strong> — делит строку по пробелам или по знаку, переданному аргументом: <code>"k=3".split("=")</code> дает <code>["k", "3"]</code>.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Разделите настройку по знаку <code>=</code> методом <code>split("=")</code>.</li><li>Соберите настройки в словарь: имя служит ключом, число значением.</li><li>Чтобы передать <code>step</code> и не передавать <code>k</code>, нужен именованный аргумент.</li><li>Сверьтесь с примером: для ввода <code>GATTACA</code>, <code>1</code>, <code>step=3</code> программа печатает <code>GAT TAC</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_02_1_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="step step-star">Задача со звездочкой</div>
+        <p class="star-intro">Необязательная задача, в зачет не входит. За решение дается дополнительный опыт в игровом режиме.</p>
+        <div class="level-tabs star-variants" id="ex-star" data-star="ex-star">
+          <div class="tabs-list" role="tablist" aria-label="Уровень задачи со звездочкой">
+            <button class="tab" type="button" role="tab" id="ex-star-tab-basic" aria-controls="ex-star-basic" data-level="basic" data-task="t7_02_star_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-medium" aria-controls="ex-star-medium" data-level="medium" data-task="t7_02_star_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-advanced" aria-controls="ex-star-advanced" data-level="advanced" data-task="t7_02_star_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-star-basic" role="tabpanel" aria-labelledby="ex-star-tab-basic">
+            <div class="panel-head"><p class="panel-note">Сложнее базового упражнения.</p></div>
+            <article class="task task-star" id="ex-star-basic-task" data-level="star" data-variant="basic">
+              <h3>Задача со звездочкой 7.2. Повтор мотива</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Определите функцию <code>print_repeat(motif, times=2, sep="")</code>, которая печатает мотив <code>motif</code>, повторенный <code>times</code> раз; между повторами стоит разделитель <code>sep</code>. Во вводе одна строка из одной, двух или трех частей через пробел: мотив, число повторов и разделитель. Вызовите функцию с теми аргументами, которые есть во вводе.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: мотив из букв A, C, G, T длиной от 1 до 10; затем, возможно, целое число повторов от 1 до 20; затем, возможно, разделитель из одного знака.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одна строка: повторенный мотив.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">AT 3 -</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">AT-AT-AT</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Число повторов 3 и разделитель <code>-</code> заданы: между тремя копиями <code>AT</code> стоят два дефиса.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>AT 3 -</pre></td><td><pre>AT-AT-AT</pre></td></tr>
+                <tr><td><pre>AT</pre></td><td><pre>ATAT</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Участки с короткими повторами встречаются в ДНК часто. Тестовую строку с повтором собирает функция: число повторов и разделитель у нее необязательные.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Мотив</strong> — короткая подстрока, которую ищут в последовательности.</li>
+                  <li><strong>Значение по умолчанию</strong> — значение параметра, записанное в заголовке после знака <code>=</code>; оно действует, если аргумент не передан.</li>
+                  <li><strong>Позиционный аргумент</strong> — аргумент без имени; он попадает в параметр по порядку.</li>
+                  <li><strong>Метод <code>join()</code></strong> — склеивает строки списка через разделитель: <code>" ".join(parts)</code>.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Список из <code>times</code> копий мотива дает выражение <code>[motif] * times</code>.</li><li>Число частей ввода определяет, сколько аргументов передать.</li><li>Сверьтесь с примером: для ввода <code>AT 3 -</code> программа печатает <code>AT-AT-AT</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_02_star_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-medium" role="tabpanel" aria-labelledby="ex-star-tab-medium">
+            <div class="panel-head"><p class="panel-note">Сложнее среднего упражнения.</p></div>
+            <article class="task task-star" id="ex-star-medium-task" data-level="star" data-variant="medium">
+              <h3>Задача со звездочкой 7.2. Маскировка участка</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Определите функцию <code>print_masked()</code> с таким заголовком:</p><div class="code-block"><span class="code-label">Заголовок функции</span><pre><code><span class="ln"><span class="tok-kw">def</span> print_masked(seq, start<span class="tok-op">=</span><span class="tok-num">0</span>, size<span class="tok-op">=</span><span class="tok-const">None</span>, mask<span class="tok-op">=</span><span class="tok-str">"N"</span>):</span>
+<span class="ln">    …</span></code></pre></div><p>Функция печатает последовательность, в которой <code>size</code> букв, начиная с позиции <code>start</code> (с нуля), заменены знаком <code>mask</code>. Значение <code>size=None</code> означает «до конца строки». Если участок выходит за конец строки, заменяются только существующие буквы. Во второй строке ввода записано число настроек, не больше трех. Дальше идут сами настройки, каждая на своей строке, в виде <code>имя=значение</code>: <code>start</code>, <code>size</code>, <code>mask</code> в любом порядке. Настройка, которой нет во вводе, получает значение по умолчанию.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>В первой строке последовательность из букв A, C, G, T длиной от 1 до 1000. Во второй строке число настроек: 0, 1, 2 или 3. В следующих строках настройки, по одной в строке: <code>start=число</code> (не меньше 0 и не больше длины строки), <code>size=число</code> от 1 до 1000, <code>mask=знак</code>: один знак, кроме <code>=</code> и пробела.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одна строка той же длины, что последовательность.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">GATTACA<br>2<br>start=2<br>size=3</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">GANNNCA</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Заданы начало 2 и длина 3: буквы в позициях 2, 3 и 4 заменены знаком по умолчанию <code>N</code>.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>GATTACA
+2
+start=2
+size=3</pre></td><td><pre>GANNNCA</pre></td></tr>
+                <tr><td><pre>GATTACA
+0</pre></td><td><pre>NNNNNNN</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Участок, которому не доверяют, закрывают буквой N: длина строки сохраняется, а позиции остальных букв не сдвигаются. Какие из трех настроек заданы, заранее неизвестно, поэтому аргументы собирают по одному. Значения по умолчанию в заголовке описывают, как функция ведет себя, когда ее вызывают без этих аргументов. Программа из подсказки держит те же значения в своих переменных и передает все три аргумента, поэтому при ее вызове значения из заголовка не используются.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Буква N</strong> — нуклеотид, который прибор не смог определить.</li>
+                  <li><strong>Значение по умолчанию</strong> — значение параметра, записанное в заголовке после знака <code>=</code>; оно действует, если аргумент не передан.</li>
+                  <li><strong>Именованный аргумент</strong> — аргумент вида <code>имя=значение</code>; он попадает в параметр по имени.</li>
+                  <li><strong>Значение <code>None</code></strong> — особое значение «ничего нет»; его проверяют оператором <code>is</code>: <code>if size is None:</code>.</li>
+                  <li><strong>Срез <code>seq[i:i + k]</code></strong> — подстрока длины k, которая начинается в позиции i.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Чтобы не перебирать восемь сочетаний настроек, заведите три переменные со значениями по умолчанию и замените те, что есть во вводе; затем передайте все три.</li><li>Длина замененного участка равна длине среза, а не <code>size</code>.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно его вывод.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_02_star_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-advanced" role="tabpanel" aria-labelledby="ex-star-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Сложнее продвинутого упражнения.</p></div>
+            <article class="task task-star" id="ex-star-advanced-task" data-level="star" data-variant="advanced">
+              <h3>Задача со звездочкой 7.2. Вхождения мотива</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Определите функцию <code>print_positions()</code> с таким заголовком:</p><div class="code-block"><span class="code-label">Заголовок функции</span><pre><code><span class="ln"><span class="tok-kw">def</span> print_positions(seq, motif, start<span class="tok-op">=</span><span class="tok-num">0</span>, overlap<span class="tok-op">=</span><span class="tok-const">True</span>):</span>
+<span class="ln">    …</span></code></pre></div><p>Функция печатает через пробел номера позиций (счет с единицы), в которых в последовательности <code>seq</code> начинается мотив <code>motif</code>; поиск идет слева направо с позиции <code>start</code> (счет с нуля). При <code>overlap=True</code> вхождения могут перекрываться. При <code>overlap=False</code> после найденного вхождения поиск продолжается с первой буквы за ним. Если вхождений нет, функция печатает знак <code>-</code>. В третьей строке ввода записано значение <code>start</code> или знак <code>-</code>, в четвертой слово <code>да</code>, если перекрытия разрешены, или слово <code>нет</code>. Для знака <code>-</code> и для слова <code>да</code> аргумент не передается: действует значение по умолчанию.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Четыре строки: последовательность из букв A, C, G, T длиной от 1 до 1000; мотив длиной от 1 до 10; целое число <code>start</code> (не меньше 0 и не больше длины последовательности) или знак <code>-</code>; слово <code>да</code> или <code>нет</code>.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одна строка: номера позиций через пробел или знак <code>-</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">GATATATGCATATACTT<br>ATAT<br>-<br>да</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">2 4 10</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Мотив <code>ATAT</code> начинается в позициях 2, 4 и 10. Вхождения в позициях 2 и 4 перекрываются; в четвертой строке стоит <code>да</code>, поэтому перекрытия разрешены.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>GATATATGCATATACTT
+ATAT
+-
+да</pre></td><td><pre>2 4 10</pre></td></tr>
+                <tr><td><pre>GATATATGCATATACTT
+ATAT
+-
+нет</pre></td><td><pre>2 10</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Задача повторяет поиск мотива из Rosalind SUBS и добавляет две настройки. Запрет перекрытий меняет шаг после находки, поэтому удобнее цикл <code>while</code>, в котором шаг после находки выбирают сами.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Мотив</strong> — короткая подстрока, которую ищут в последовательности.</li>
+                  <li><strong>Вхождение с перекрытием</strong> — следующее вхождение может начаться внутри предыдущего: в AAAA подстрока AA входит три раза.</li>
+                  <li><strong>Значение по умолчанию</strong> — значение параметра, записанное в заголовке после знака <code>=</code>; оно действует, если аргумент не передан.</li>
+                  <li><strong>Именованный аргумент</strong> — аргумент вида <code>имя=значение</code>; он попадает в параметр по имени.</li>
+                  <li><strong>Rosalind</strong> — сборник задач по биоинформатике (rosalind.info).</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Позицию удобно вести переменной в цикле <code>while</code>: после находки она сдвигается на 1 или на длину мотива.</li><li>Чтобы передать <code>overlap</code> и не передавать <code>start</code>, нужен именованный аргумент.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно его вывод.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_02_star_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="then">
+        <h2 class="block-title"><span class="i i-upload" aria-hidden="true"></span>Сдача работы</h2>
+        <ol class="submit-steps">
+          <li>В папке <code>projects_7</code> создайте папку <code>t7_02</code> и сохраните в нее решения упражнений этой страницы для своего уровня: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t7_02_1_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t7_02_1_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t7_02_1_advanced.py</code>.</span></li>
+          <li>Задача со звездочкой необязательная и в зачет не входит. Если вы ее решили, сохраните решение в ту же папку: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t7_02_star_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t7_02_star_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t7_02_star_advanced.py</code>.</span></li>
+          <li>Загрузите папку <code>t7_02</code> в свой репозиторий внутрь папки <code>projects_7</code> и отправьте изменения до срока. Итоговая проверка добавляет закрытые тесты, которых нет на странице: программа должна правильно работать на любых допустимых входных данных, а не только на примерах.</li>
+        </ol>
+        <p class="submit-choose">Нажмите «Выбрать уровень» в верхней панели и выберите уровень, согласованный с преподавателем: здесь останутся только имена файлов вашего уровня и появится структура папок.</p>
+        <p class="submit-tree-title">Итоговая структура папок должна выглядеть так (вместо <code>prokhorova_vp</code> имя вашей личной папки):</p>
+<pre class="tree" data-level="basic">prokhorova_vp/
+└── projects_7/
+    └── t7_02/
+        └── t7_02_1_basic.py</pre>
+<pre class="tree" data-level="medium">prokhorova_vp/
+└── projects_7/
+    └── t7_02/
+        └── t7_02_1_medium.py</pre>
+<pre class="tree" data-level="advanced">prokhorova_vp/
+└── projects_7/
+    └── t7_02/
+        └── t7_02_1_advanced.py</pre>
+      </section>
+      <nav class="pager pager-cards" aria-label="Переход между страницами">
+        <a class="pcard pcard-prev" href="t7_01.html"><span class="pcard-dir">← Назад</span><span class="pcard-title">01 Определение и вызов</span></a>
+        <a class="pcard pcard-next" href="t7_03.html"><span class="pcard-dir">Дальше →</span><span class="pcard-title">03 Возвращаемое значение</span></a>
+      </nav>
+    </main>
+    </div>
+    <footer class="site-footer">
+      <p>Материалы учебного курса «Язык программирования Python».</p>
+      <p>Академический университет им.&nbsp;Ж.&nbsp;И.&nbsp;Алферова</p>
+      <p>Санкт-Петербург, 2026</p>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

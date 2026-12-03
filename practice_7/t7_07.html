@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ru" data-theory-default="full" data-theory="full" data-home="../index.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>Модуль и функция-ключ. Практика 7. Python</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="../site-config.js"></script>
+  <script src="theme.js"></script>
+  <script src="data/practice.js"></script>
+  <script src="data/t7_07.js"></script>
+  <script src="checker.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+<div class="site">
+  <aside class="sidebar">
+    <p class="sidebar-title">Python · Практика 7</p>
+    <nav aria-label="Страницы практики">
+      <ul class="menu">
+        <li><a href="t7_00.html"><span class="menu-title"><span class="menu-code">00</span><span class="menu-name">Обзор практики</span></span></a></li>
+        <li class="menu-sub"><a href="t7_01.html"><span class="menu-title"><span class="menu-code">01</span><span class="menu-name">Определение и вызов</span></span></a></li>
+        <li class="menu-sub"><a href="t7_02.html"><span class="menu-title"><span class="menu-code">02</span><span class="menu-name">Параметры и аргументы</span></span></a></li>
+        <li class="menu-sub"><a href="t7_03.html"><span class="menu-title"><span class="menu-code">03</span><span class="menu-name">Возвращаемое значение</span></span></a></li>
+        <li class="menu-sub"><a href="t7_04.html"><span class="menu-title"><span class="menu-code">04</span><span class="menu-name">Области видимости имен</span></span></a></li>
+        <li class="menu-sub"><a href="t7_05.html"><span class="menu-title"><span class="menu-code">05</span><span class="menu-name">Декомпозиция</span></span></a></li>
+        <li class="menu-sub"><a href="t7_06.html"><span class="menu-title"><span class="menu-code">06</span><span class="menu-name">Описание и аннотации</span></span></a></li>
+        <li class="menu-sub"><a class="current" aria-current="page" href="t7_07.html"><span class="menu-title"><span class="menu-code">07</span><span class="menu-name">Модуль и функция-ключ</span></span></a><ul class="menu-anchors" aria-label="Разделы и упражнения страницы"><li class="anc-group">Разделы</li><li><a href="#s1" data-section="s1"><span class="anc-num">1.</span> <span class="anc-text">Модуль с функциями</span></a></li><li><a href="#s2" data-section="s2"><span class="anc-num">2.</span> <span class="anc-text">Функция как аргумент</span></a></li><li><a href="#s3" data-section="s3"><span class="anc-num">3.</span> <span class="anc-text">Ключ из двух значений</span></a></li><li class="anc-group">Упражнения</li><li><a class="anc-ex" href="#ex-1" data-ex-link="ex-1"><svg class="anc-ex-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="nb-cover nb-stroke" d="M1.2 8.6v12.2c3.8-.9 7.3-.4 10.8 1.4 3.5-1.8 7-2.3 10.8-1.4V8.6z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M3.4 5.3c3-.8 6-.3 8.6 1.5v12.3c-2.6-1.7-5.6-2.2-8.6-1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M12 6.8c2.6-1.8 5.6-2.3 8.6-1.5v12.4c-3-.8-6-.3-8.6 1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-line" d="M5.3 8.6h1.5M7.9 8.8h2.1M5.3 11h4.7M5.3 13.4h1.6M7.9 13.6h2.1" stroke-width="1.1" stroke-linecap="round" fill="none"/><path class="nb-pencil nb-stroke" d="M14.7 14.2l4.4-7.7 1.8 1-4.4 7.7z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-eraser nb-stroke" d="M19.1 6.5l.8-1.3a1.05 1.05 0 0 1 1.8 1l-.8 1.3z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-tip nb-stroke" d="M14.7 14.2l-.3 2.2 2.1-1.2z" stroke-width="1" stroke-linejoin="round"/></svg><span class="anc-ex-text"><span class="anc-ex-num">7.7.1</span> <span class="anc-ex-title" data-variant="basic">Наибольшая доля A и T</span><span class="anc-ex-title" data-variant="medium">Порядок по GC-составу и названию</span><span class="anc-ex-title" data-variant="advanced">Ближе к эталону</span></span></a></li><li><a class="anc-star" href="#ex-star" data-ex-link="ex-star"><span class="anc-star-ic" aria-hidden="true">★</span><span class="anc-ex-text"><span class="anc-ex-num">7.7</span> <span class="anc-ex-title" data-variant="basic">Сначала надежные прочтения</span><span class="anc-ex-title" data-variant="medium">Названия с номерами</span><span class="anc-ex-title" data-variant="advanced">Три самых частых k-мера</span></span></a></li></ul></li>
+      </ul>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="page-header">
+      <span class="page-number" aria-hidden="true">07</span>
+      <p class="page-path"><span>Практика 7</span><span class="page-path-sep" aria-hidden="true">›</span><span>Функции и декомпозиция</span></p>
+      <h1>Модуль и функция-ключ</h1>
+      <p class="page-meta"><span class="page-time" title="Время на страницу"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>25 минут</span><span class="page-author" title="Автор"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1-4 4-5.8 7.5-5.8s6.5 1.8 7.5 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ерофеев&nbsp;А.&nbsp;И.</span></p>
+    </header>
+    <div class="page-body">
+    <main class="content">
+
+      <p class="goal-line"><span class="i i-target" aria-hidden="true"></span>Подключать функции из модуля и передавать свою функцию в <code>sorted()</code>, <code>max()</code> и <code>min()</code> именованным аргументом <code>key</code>.</p>
+
+      <section class="subsection overview" id="s1">
+        <h2>1. Модуль с функциями</h2>
+        <span class="overview-badge">Необходимый минимум</span>
+        <p class="overview-note">Подробно эта тема разбирается в теме 11 «Модули, пакеты и интерфейс командной строки».</p>
+        <div class="step step-learn">Теория</div>
+        <p>Функции, которые пригодятся в нескольких программах, сохраняют в отдельном файле. Файл с кодом Python называют модулем; имя модуля совпадает с именем файла без расширения <code>.py</code>. С готовыми модулями вы уже работали: из модуля <code>collections</code> в практике 6 подключался класс <code>Counter</code>.</p>
+        <p>Свой модуль подключается так же. Пусть функции этой практики сохранены в файле <code>seqtools.py</code>, а программа лежит в той же папке. Тогда программа получает функции одним из двух способов:</p>
+        <div class="code-block"><span class="code-label">main.py: имя из модуля</span><pre><code><span class="ln"><span class="tok-kw">from</span> seqtools <span class="tok-kw">import</span> gc_content</span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-builtin">print</span>(gc_content(<span class="tok-str">"GGCATT"</span>))</span></code></pre></div>
+        <div class="code-block"><span class="code-label">main.py: модуль целиком</span><pre><code><span class="ln"><span class="tok-kw">import</span> seqtools</span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-builtin">print</span>(seqtools.gc_content(<span class="tok-str">"GGCATT"</span>))</span></code></pre></div>
+        <p>Инструкция <code>from seqtools import gc_content</code> подключает одно имя, и дальше его пишут без приставки. Инструкция <code>import seqtools</code> подключает модуль целиком, и имя функции пишут через точку. При подключении Python выполняет файл модуля, поэтому в файле с функциями оставляют только определения, без ввода и печати.</p>
+        <p class="rule">Код, который повторяется в двух программах, не копируют, а выносят в функцию и в модуль. Исправление тогда делается в одном месте. Это правило называют «не повторяйся» (don't repeat yourself, DRY).</p>
+        <p class="th-full">Для работы с последовательностями есть готовая библиотека <a href="https://biopython.org/">Biopython</a>. В ней те же задачи решают функции <code>gc_fraction()</code> и <code>reverse_complement()</code>; в отличие от учебных, они учитывают неоднозначные буквы вроде N и строчные буквы. Свою библиотеку в курсе пишут, чтобы понять, как такие функции устроены.</p>
+        <aside class="hint"><p>Блок проверки на сайте запускает один файл, поэтому в упражнениях функции определяются в том же файле, что и основная программа. Модуль <code>seqtools.py</code> можно собрать у себя в редакторе из функций, написанных на страницах 03–06.</p></aside>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 1. Два способа подключения</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">imports.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> math</span>
+<span class="ln"><span class="tok-kw">from</span> collections <span class="tok-kw">import</span> Counter</span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-builtin">print</span>(math.sqrt(<span class="tok-num">16</span>))            <span class="tok-out"># → 4.0</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(Counter(<span class="tok-str">"GATTACA"</span>)[<span class="tok-str">"A"</span>])  <span class="tok-out"># → 3</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>4.0
+3</pre></div>
+          </div>
+          <div class="analysis"><p>Строка 1 подключает модуль <code>math</code> целиком, и функция вызывается через точку: <code>math.sqrt()</code>. Строка 2 подключает из модуля <code>collections</code> одно имя, и <code>Counter</code> пишется без приставки.</p></div>
+        </article>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Замените строку 1 на <code>from math import sqrt</code>, а в строке 4 уберите приставку <code>math.</code> и запустите: вывод не изменится.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">imports.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> math</span>
+<span class="ln"><span class="tok-kw">from</span> collections <span class="tok-kw">import</span> Counter</span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-builtin">print</span>(math.sqrt(<span class="tok-num">16</span>))            <span class="tok-out"># → 4.0</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(Counter(<span class="tok-str">"GATTACA"</span>)[<span class="tok-str">"A"</span>])  <span class="tok-out"># → 3</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>4.0
+3</pre></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="subsection" id="s2">
+        <h2>2. Функция как аргумент</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>В практике 5 в <code>sorted()</code>, <code>max()</code> и <code>min()</code> передавали именованный аргумент <code>key</code> со встроенной функцией: <code>key=len</code>. Ключом может быть и своя функция.</p>
+        <p class="rule">Функцию передают по имени, без скобок: <code>sorted(seqs, key=gc_content)</code>. Вызывает ее сама <code>sorted()</code>: по одному разу для каждого элемента списка. Элементы сравниваются по возвращенным значениям, а в результат попадают сами элементы.</p>
+        <p>Функция-ключ принимает один аргумент, элемент списка, и возвращает значение, по которому элементы можно сравнить: число, строку или кортеж.</p>
+        <p class="th-full">Запись со скобками, <code>key=gc_content()</code>, означает другое: функция вызывается сразу, без аргумента, и программа останавливается ошибкой <code>TypeError</code> еще до сортировки. Имя без скобок обозначает саму функцию, имя со скобками обозначает ее вызов.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example" data-steps-from="5">
+          <h3>Пример 2. Своя функция в <code>sorted()</code> и <code>max()</code></h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">keys.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> gc_content(seq):</span>
+<span class="ln">    <span class="tok-kw">return</span> (seq.count(<span class="tok-str">"G"</span>) <span class="tok-op">+</span> seq.count(<span class="tok-str">"C"</span>)) <span class="tok-op">/</span> <span class="tok-builtin">len</span>(seq)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">seqs <span class="tok-op">=</span> [<span class="tok-str">"ATAT"</span>, <span class="tok-str">"GGCC"</span>, <span class="tok-str">"GATTACA"</span>]</span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-builtin">sorted</span>(seqs, key<span class="tok-op">=</span>gc_content))  <span class="tok-out"># → ['ATAT', 'GATTACA', 'GGCC']</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-builtin">max</span>(seqs, key<span class="tok-op">=</span>gc_content))     <span class="tok-out"># → GGCC</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-builtin">min</span>(seqs, key<span class="tok-op">=</span><span class="tok-builtin">len</span>))            <span class="tok-out"># → ATAT</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>['ATAT', 'GATTACA', 'GGCC']
+GGCC
+ATAT</pre></div>
+          </div>
+          <div class="analysis"><p>Доли G и C у трех последовательностей: 0, 1 и 2 / 7. Строка 6 упорядочивает последовательности по возрастанию доли. Строка 7 возвращает последовательность с наибольшей долей: саму строку, а не число 1.0. Строка 8 для сравнения использует встроенную функцию <code>len</code>. Проверка пустой строки в <code>gc_content()</code> здесь опущена для краткости: пустых строк в списке нет.</p></div>
+          <script type="application/json" class="steps-data">{"file": "keys.py", "code": ["<span class=\"tok-kw\">def<\/span> gc_content(seq):", "    <span class=\"tok-kw\">return<\/span> (seq.count(<span class=\"tok-str\">\"G\"<\/span>) <span class=\"tok-op\">+<\/span> seq.count(<span class=\"tok-str\">\"C\"<\/span>)) <span class=\"tok-op\">/<\/span> <span class=\"tok-builtin\">len<\/span>(seq)", "", "", "seqs <span class=\"tok-op\">=<\/span> [<span class=\"tok-str\">\"ATAT\"<\/span>, <span class=\"tok-str\">\"GGCC\"<\/span>, <span class=\"tok-str\">\"GATTACA\"<\/span>]", "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">sorted<\/span>(seqs, key<span class=\"tok-op\">=<\/span>gc_content))  ", "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">max<\/span>(seqs, key<span class=\"tok-op\">=<\/span>gc_content))     ", "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">min<\/span>(seqs, key<span class=\"tok-op\">=<\/span><span class=\"tok-builtin\">len<\/span>))            "], "columns": [], "steps": [{"line": 5, "html": "seqs <span class=\"tok-op\">=<\/span> [<span class=\"tok-str\">\"ATAT\"<\/span>, <span class=\"tok-str\">\"GGCC\"<\/span>, <span class=\"tok-str\">\"GATTACA\"<\/span>]", "vars": [["seqs", "['ATAT', 'GGCC', 'GATTACA']", true]], "out": "", "row": null, "note": "Строка 5: seqs = ['ATAT', 'GGCC', 'GATTACA']."}, {"line": 6, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">sorted<\/span>(seqs, key<span class=\"tok-op\">=<\/span>gc_content))  ", "vars": [["seqs", "['ATAT', 'GGCC', 'GATTACA']", false], ["seq (в gc_content)", "\"ATAT\"", true]], "out": "", "row": null, "note": "Строка 6: sorted() вызывает gc_content(\"ATAT\"), чтобы получить ключ первого элемента."}, {"line": 2, "html": "    <span class=\"tok-kw\">return<\/span> (<span class=\"tv\"><span class=\"tok-str\">\"ATAT\"<\/span><\/span>.count(<span class=\"tok-str\">\"G\"<\/span>) <span class=\"tok-op\">+<\/span> <span class=\"tv\"><span class=\"tok-str\">\"ATAT\"<\/span><\/span>.count(<span class=\"tok-str\">\"C\"<\/span>)) <span class=\"tok-op\">/<\/span> <span class=\"tv\"><span class=\"tok-num\">4<\/span><\/span>", "vars": [["seqs", "['ATAT', 'GGCC', 'GATTACA']", false], ["seq (в gc_content)", "\"ATAT\"", false]], "out": "", "row": null, "note": "Строка 2: функция gc_content() возвращает 0.0. Выполнение возвращается в строку 6."}, {"line": 6, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">sorted<\/span>(seqs, key<span class=\"tok-op\">=<\/span>gc_content))  ", "vars": [["seqs", "['ATAT', 'GGCC', 'GATTACA']", false], ["seq (в gc_content)", "\"GGCC\"", true]], "out": "", "row": null, "note": "Строка 6: sorted() вызывает gc_content(\"GGCC\") для следующего элемента."}, {"line": 2, "html": "    <span class=\"tok-kw\">return<\/span> (<span class=\"tv\"><span class=\"tok-str\">\"GGCC\"<\/span><\/span>.count(<span class=\"tok-str\">\"G\"<\/span>) <span class=\"tok-op\">+<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGCC\"<\/span><\/span>.count(<span class=\"tok-str\">\"C\"<\/span>)) <span class=\"tok-op\">/<\/span> <span class=\"tv\"><span class=\"tok-num\">4<\/span><\/span>", "vars": [["seqs", "['ATAT', 'GGCC', 'GATTACA']", false], ["seq (в gc_content)", "\"GGCC\"", false]], "out": "", "row": null, "note": "Строка 2: функция gc_content() возвращает 1.0. Выполнение возвращается в строку 6."}, {"line": 6, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">sorted<\/span>(seqs, key<span class=\"tok-op\">=<\/span>gc_content))  ", "vars": [["seqs", "['ATAT', 'GGCC', 'GATTACA']", false], ["seq (в gc_content)", "\"GATTACA\"", true]], "out": "", "row": null, "note": "Строка 6: sorted() вызывает gc_content(\"GATTACA\") для следующего элемента."}, {"line": 2, "html": "    <span class=\"tok-kw\">return<\/span> (<span class=\"tv\"><span class=\"tok-str\">\"GATTACA\"<\/span><\/span>.count(<span class=\"tok-str\">\"G\"<\/span>) <span class=\"tok-op\">+<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GATTACA\"<\/span><\/span>.count(<span class=\"tok-str\">\"C\"<\/span>)) <span class=\"tok-op\">/<\/span> <span class=\"tv\"><span class=\"tok-num\">7<\/span><\/span>", "vars": [["seqs", "['ATAT', 'GGCC', 'GATTACA']", false], ["seq (в gc_content)", "\"GATTACA\"", false]], "out": "", "row": null, "note": "Строка 2: функция gc_content() возвращает 0.2857142857142857. Выполнение возвращается в строку 6."}, {"line": 6, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">sorted<\/span>(seqs, key<span class=\"tok-op\">=<\/span>gc_content))  ", "vars": [["seqs", "['ATAT', 'GGCC', 'GATTACA']", false]], "out": "['ATAT', 'GATTACA', 'GGCC']\n", "row": null, "note": "Строка 6: печатается ['ATAT', 'GATTACA', 'GGCC']."}, {"line": 7, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">max<\/span>(seqs, key<span class=\"tok-op\">=<\/span>gc_content))     ", "vars": [["seqs", "['ATAT', 'GGCC', 'GATTACA']", false], ["seq (в gc_content)", "\"ATAT\"", true]], "out": "['ATAT', 'GATTACA', 'GGCC']\n", "row": null, "note": "Строка 7: max() вызывает gc_content(\"ATAT\"), чтобы получить ключ первого элемента."}, {"line": 2, "html": "    <span class=\"tok-kw\">return<\/span> (<span class=\"tv\"><span class=\"tok-str\">\"ATAT\"<\/span><\/span>.count(<span class=\"tok-str\">\"G\"<\/span>) <span class=\"tok-op\">+<\/span> <span class=\"tv\"><span class=\"tok-str\">\"ATAT\"<\/span><\/span>.count(<span class=\"tok-str\">\"C\"<\/span>)) <span class=\"tok-op\">/<\/span> <span class=\"tv\"><span class=\"tok-num\">4<\/span><\/span>", "vars": [["seqs", "['ATAT', 'GGCC', 'GATTACA']", false], ["seq (в gc_content)", "\"ATAT\"", false]], "out": "['ATAT', 'GATTACA', 'GGCC']\n", "row": null, "note": "Строка 2: функция gc_content() возвращает 0.0. Выполнение возвращается в строку 7."}, {"line": 7, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">max<\/span>(seqs, key<span class=\"tok-op\">=<\/span>gc_content))     ", "vars": [["seqs", "['ATAT', 'GGCC', 'GATTACA']", false], ["seq (в gc_content)", "\"GGCC\"", true]], "out": "['ATAT', 'GATTACA', 'GGCC']\n", "row": null, "note": "Строка 7: max() вызывает gc_content(\"GGCC\") для следующего элемента."}, {"line": 2, "html": "    <span class=\"tok-kw\">return<\/span> (<span class=\"tv\"><span class=\"tok-str\">\"GGCC\"<\/span><\/span>.count(<span class=\"tok-str\">\"G\"<\/span>) <span class=\"tok-op\">+<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGCC\"<\/span><\/span>.count(<span class=\"tok-str\">\"C\"<\/span>)) <span class=\"tok-op\">/<\/span> <span class=\"tv\"><span class=\"tok-num\">4<\/span><\/span>", "vars": [["seqs", "['ATAT', 'GGCC', 'GATTACA']", false], ["seq (в gc_content)", "\"GGCC\"", false]], "out": "['ATAT', 'GATTACA', 'GGCC']\n", "row": null, "note": "Строка 2: функция gc_content() возвращает 1.0. Выполнение возвращается в строку 7."}, {"line": 7, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">max<\/span>(seqs, key<span class=\"tok-op\">=<\/span>gc_content))     ", "vars": [["seqs", "['ATAT', 'GGCC', 'GATTACA']", false], ["seq (в gc_content)", "\"GATTACA\"", true]], "out": "['ATAT', 'GATTACA', 'GGCC']\n", "row": null, "note": "Строка 7: max() вызывает gc_content(\"GATTACA\") для следующего элемента."}, {"line": 2, "html": "    <span class=\"tok-kw\">return<\/span> (<span class=\"tv\"><span class=\"tok-str\">\"GATTACA\"<\/span><\/span>.count(<span class=\"tok-str\">\"G\"<\/span>) <span class=\"tok-op\">+<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GATTACA\"<\/span><\/span>.count(<span class=\"tok-str\">\"C\"<\/span>)) <span class=\"tok-op\">/<\/span> <span class=\"tv\"><span class=\"tok-num\">7<\/span><\/span>", "vars": [["seqs", "['ATAT', 'GGCC', 'GATTACA']", false], ["seq (в gc_content)", "\"GATTACA\"", false]], "out": "['ATAT', 'GATTACA', 'GGCC']\n", "row": null, "note": "Строка 2: функция gc_content() возвращает 0.2857142857142857. Выполнение возвращается в строку 7."}, {"line": 7, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">max<\/span>(seqs, key<span class=\"tok-op\">=<\/span>gc_content))     ", "vars": [["seqs", "['ATAT', 'GGCC', 'GATTACA']", false]], "out": "['ATAT', 'GATTACA', 'GGCC']\nGGCC\n", "row": null, "note": "Строка 7: печатается GGCC."}, {"line": 8, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">min<\/span>(seqs, key<span class=\"tok-op\">=<\/span><span class=\"tok-builtin\">len<\/span>))            ", "vars": [["seqs", "['ATAT', 'GGCC', 'GATTACA']", false]], "out": "['ATAT', 'GATTACA', 'GGCC']\nGGCC\nATAT\n", "row": null, "note": "Строка 8: печатается ATAT."}, {"line": 0, "html": "", "vars": [["seqs", "['ATAT', 'GGCC', 'GATTACA']", false], ["seq (в gc_content)", "—", false]], "out": "['ATAT', 'GATTACA', 'GGCC']\nGGCC\nATAT\n", "row": null, "note": "Программа закончилась."}]}</script>
+        </article>
+        <div class="mistake">
+          <p class="mistake-caption">Типичная ошибка: функция-ключ со скобками</p>
+          <div class="code-block code-wrong"><span class="code-label">Неверно: вызов вместо имени</span><pre><code><span class="ln">seqs <span class="tok-op">=</span> [<span class="tok-str">"ATAT"</span>, <span class="tok-str">"GGCC"</span>]</span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-builtin">sorted</span>(seqs, key<span class="tok-op">=</span>gc_content()))</span></code></pre></div>
+          <div class="code-block code-right"><span class="code-label">Верно</span><pre><code><span class="ln">seqs <span class="tok-op">=</span> [<span class="tok-str">"ATAT"</span>, <span class="tok-str">"GGCC"</span>]</span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-builtin">sorted</span>(seqs, key<span class="tok-op">=</span>gc_content))</span></code></pre></div>
+          <p>Скобки вызывают функцию без аргумента, и Python сообщает об ошибке <code>TypeError</code>: не хватает аргумента <code>seq</code>.</p>
+        </div>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Замените в строке 7 функцию <code>max</code> на <code>min</code> и запустите: вторая строка вывода станет <code>ATAT</code>.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">keys.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> gc_content(seq):</span>
+<span class="ln">    <span class="tok-kw">return</span> (seq.count(<span class="tok-str">"G"</span>) <span class="tok-op">+</span> seq.count(<span class="tok-str">"C"</span>)) <span class="tok-op">/</span> <span class="tok-builtin">len</span>(seq)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">seqs <span class="tok-op">=</span> [<span class="tok-str">"ATAT"</span>, <span class="tok-str">"GGCC"</span>, <span class="tok-str">"GATTACA"</span>]</span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-builtin">sorted</span>(seqs, key<span class="tok-op">=</span>gc_content))  <span class="tok-out"># → ['ATAT', 'GATTACA', 'GGCC']</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-builtin">max</span>(seqs, key<span class="tok-op">=</span>gc_content))     <span class="tok-out"># → GGCC</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-builtin">min</span>(seqs, key<span class="tok-op">=</span><span class="tok-builtin">len</span>))            <span class="tok-out"># → ATAT</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>['ATAT', 'GATTACA', 'GGCC']
+GGCC
+ATAT</pre></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="subsection" id="s3">
+        <h2>3. Ключ из двух значений</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>Функция <code>sorted()</code> устойчива: элементы с равными ключами остаются в том порядке, в каком стояли в списке. Если при равенстве нужен другой порядок, второй признак добавляют в ключ.</p>
+        <p class="rule">Ключ-кортеж упорядочивает по нескольким признакам: кортежи сравниваются по первым элементам, а при их равенстве по вторым. Чтобы числовой признак шел по убыванию, его берут со знаком минус.</p>
+        <p>Именованный аргумент <code>reverse=True</code> разворачивает весь порядок, по всем признакам сразу. Когда один признак нужен по убыванию, а другой по возрастанию, он не подходит, и выручает знак минус.</p>
+        <p>Функция-ключ получает только элемент списка. Если для ключа нужны другие данные программы, например словарь со счетчиками или строка-эталон, функция читает их из глобальной переменной.</p>
+        <p class="th-full">Это один из немногих случаев, когда чтение глобальной переменной в функции оправдано.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example" data-steps-from="9">
+          <h3>Пример 3. По убыванию доли, затем по алфавиту</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">tuple_key.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> gc_content(seq):</span>
+<span class="ln">    <span class="tok-kw">return</span> (seq.count(<span class="tok-str">"G"</span>) <span class="tok-op">+</span> seq.count(<span class="tok-str">"C"</span>)) <span class="tok-op">/</span> <span class="tok-builtin">len</span>(seq)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-kw">def</span> seq_key(seq):</span>
+<span class="ln">    <span class="tok-kw">return</span> <span class="tok-op">-</span>gc_content(seq), seq</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">seqs <span class="tok-op">=</span> [<span class="tok-str">"GGAT"</span>, <span class="tok-str">"ATAG"</span>, <span class="tok-str">"CCAT"</span>, <span class="tok-str">"GGCC"</span>]</span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-builtin">sorted</span>(seqs, key<span class="tok-op">=</span>gc_content))  <span class="tok-out"># → ['ATAG', 'GGAT', 'CCAT', 'GGCC']</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-builtin">sorted</span>(seqs, key<span class="tok-op">=</span>seq_key))     <span class="tok-out"># → ['GGCC', 'CCAT', 'GGAT', 'ATAG']</span></span></code></pre></div>
+            <div class="output-block predict"><span class="output-label">Вывод</span><pre>['ATAG', 'GGAT', 'CCAT', 'GGCC']
+['GGCC', 'CCAT', 'GGAT', 'ATAG']</pre></div>
+          </div>
+          <div class="analysis"><p>У <code>GGAT</code> и <code>CCAT</code> доли равны 0.5. Строка 10 сортирует по возрастанию доли и оставляет их в порядке списка. В строке 11 ключ равен кортежу из доли со знаком минус и самой строки: первой идет <code>GGCC</code> с наибольшей долей, а из двух равных по алфавиту раньше <code>CCAT</code>.</p></div>
+          <script type="application/json" class="steps-data">{"file": "tuple_key.py", "code": ["<span class=\"tok-kw\">def<\/span> gc_content(seq):", "    <span class=\"tok-kw\">return<\/span> (seq.count(<span class=\"tok-str\">\"G\"<\/span>) <span class=\"tok-op\">+<\/span> seq.count(<span class=\"tok-str\">\"C\"<\/span>)) <span class=\"tok-op\">/<\/span> <span class=\"tok-builtin\">len<\/span>(seq)", "", "", "<span class=\"tok-kw\">def<\/span> seq_key(seq):", "    <span class=\"tok-kw\">return<\/span> <span class=\"tok-op\">-<\/span>gc_content(seq), seq", "", "", "seqs <span class=\"tok-op\">=<\/span> [<span class=\"tok-str\">\"GGAT\"<\/span>, <span class=\"tok-str\">\"ATAG\"<\/span>, <span class=\"tok-str\">\"CCAT\"<\/span>, <span class=\"tok-str\">\"GGCC\"<\/span>]", "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">sorted<\/span>(seqs, key<span class=\"tok-op\">=<\/span>gc_content))  ", "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">sorted<\/span>(seqs, key<span class=\"tok-op\">=<\/span>seq_key))     "], "columns": [], "steps": [{"line": 9, "html": "seqs <span class=\"tok-op\">=<\/span> [<span class=\"tok-str\">\"GGAT\"<\/span>, <span class=\"tok-str\">\"ATAG\"<\/span>, <span class=\"tok-str\">\"CCAT\"<\/span>, <span class=\"tok-str\">\"GGCC\"<\/span>]", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", true]], "out": "", "row": null, "note": "Строка 9: seqs = ['GGAT', 'ATAG', 'CCAT', 'GGCC']."}, {"line": 10, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">sorted<\/span>(seqs, key<span class=\"tok-op\">=<\/span>gc_content))  ", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в gc_content)", "\"GGAT\"", true]], "out": "", "row": null, "note": "Строка 10: sorted() вызывает gc_content(\"GGAT\"), чтобы получить ключ первого элемента."}, {"line": 2, "html": "    <span class=\"tok-kw\">return<\/span> (<span class=\"tv\"><span class=\"tok-str\">\"GGAT\"<\/span><\/span>.count(<span class=\"tok-str\">\"G\"<\/span>) <span class=\"tok-op\">+<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGAT\"<\/span><\/span>.count(<span class=\"tok-str\">\"C\"<\/span>)) <span class=\"tok-op\">/<\/span> <span class=\"tv\"><span class=\"tok-num\">4<\/span><\/span>", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в gc_content)", "\"GGAT\"", false]], "out": "", "row": null, "note": "Строка 2: функция gc_content() возвращает 0.5. Выполнение возвращается в строку 10."}, {"line": 10, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">sorted<\/span>(seqs, key<span class=\"tok-op\">=<\/span>gc_content))  ", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в gc_content)", "\"ATAG\"", true]], "out": "", "row": null, "note": "Строка 10: sorted() вызывает gc_content(\"ATAG\") для следующего элемента."}, {"line": 2, "html": "    <span class=\"tok-kw\">return<\/span> (<span class=\"tv\"><span class=\"tok-str\">\"ATAG\"<\/span><\/span>.count(<span class=\"tok-str\">\"G\"<\/span>) <span class=\"tok-op\">+<\/span> <span class=\"tv\"><span class=\"tok-str\">\"ATAG\"<\/span><\/span>.count(<span class=\"tok-str\">\"C\"<\/span>)) <span class=\"tok-op\">/<\/span> <span class=\"tv\"><span class=\"tok-num\">4<\/span><\/span>", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в gc_content)", "\"ATAG\"", false]], "out": "", "row": null, "note": "Строка 2: функция gc_content() возвращает 0.25. Выполнение возвращается в строку 10."}, {"line": 10, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">sorted<\/span>(seqs, key<span class=\"tok-op\">=<\/span>gc_content))  ", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в gc_content)", "\"CCAT\"", true]], "out": "", "row": null, "note": "Строка 10: sorted() вызывает gc_content(\"CCAT\") для следующего элемента."}, {"line": 2, "html": "    <span class=\"tok-kw\">return<\/span> (<span class=\"tv\"><span class=\"tok-str\">\"CCAT\"<\/span><\/span>.count(<span class=\"tok-str\">\"G\"<\/span>) <span class=\"tok-op\">+<\/span> <span class=\"tv\"><span class=\"tok-str\">\"CCAT\"<\/span><\/span>.count(<span class=\"tok-str\">\"C\"<\/span>)) <span class=\"tok-op\">/<\/span> <span class=\"tv\"><span class=\"tok-num\">4<\/span><\/span>", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в gc_content)", "\"CCAT\"", false]], "out": "", "row": null, "note": "Строка 2: функция gc_content() возвращает 0.5. Выполнение возвращается в строку 10."}, {"line": 10, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">sorted<\/span>(seqs, key<span class=\"tok-op\">=<\/span>gc_content))  ", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в gc_content)", "\"GGCC\"", true]], "out": "", "row": null, "note": "Строка 10: sorted() вызывает gc_content(\"GGCC\") для следующего элемента."}, {"line": 2, "html": "    <span class=\"tok-kw\">return<\/span> (<span class=\"tv\"><span class=\"tok-str\">\"GGCC\"<\/span><\/span>.count(<span class=\"tok-str\">\"G\"<\/span>) <span class=\"tok-op\">+<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGCC\"<\/span><\/span>.count(<span class=\"tok-str\">\"C\"<\/span>)) <span class=\"tok-op\">/<\/span> <span class=\"tv\"><span class=\"tok-num\">4<\/span><\/span>", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в gc_content)", "\"GGCC\"", false]], "out": "", "row": null, "note": "Строка 2: функция gc_content() возвращает 1.0. Выполнение возвращается в строку 10."}, {"line": 10, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">sorted<\/span>(seqs, key<span class=\"tok-op\">=<\/span>gc_content))  ", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false]], "out": "['ATAG', 'GGAT', 'CCAT', 'GGCC']\n", "row": null, "note": "Строка 10: печатается ['ATAG', 'GGAT', 'CCAT', 'GGCC']."}, {"line": 11, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">sorted<\/span>(seqs, key<span class=\"tok-op\">=<\/span>seq_key))     ", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в seq_key)", "\"GGAT\"", true]], "out": "['ATAG', 'GGAT', 'CCAT', 'GGCC']\n", "row": null, "note": "Строка 11: sorted() вызывает seq_key(\"GGAT\"), чтобы получить ключ первого элемента."}, {"line": 6, "html": "    <span class=\"tok-kw\">return<\/span> <span class=\"tok-op\">-<\/span>gc_content(<span class=\"tv\"><span class=\"tok-str\">\"GGAT\"<\/span><\/span>), <span class=\"tv\"><span class=\"tok-str\">\"GGAT\"<\/span><\/span>", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в seq_key)", "\"GGAT\"", false], ["seq (в gc_content)", "\"GGAT\"", true]], "out": "['ATAG', 'GGAT', 'CCAT', 'GGCC']\n", "row": null, "note": "Строка 6: вызывается gc_content(\"GGAT\"). Параметр seq получает значение \"GGAT\"."}, {"line": 2, "html": "    <span class=\"tok-kw\">return<\/span> (<span class=\"tv\"><span class=\"tok-str\">\"GGAT\"<\/span><\/span>.count(<span class=\"tok-str\">\"G\"<\/span>) <span class=\"tok-op\">+<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGAT\"<\/span><\/span>.count(<span class=\"tok-str\">\"C\"<\/span>)) <span class=\"tok-op\">/<\/span> <span class=\"tv\"><span class=\"tok-num\">4<\/span><\/span>", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в seq_key)", "\"GGAT\"", false], ["seq (в gc_content)", "\"GGAT\"", false]], "out": "['ATAG', 'GGAT', 'CCAT', 'GGCC']\n", "row": null, "note": "Строка 2: функция gc_content() возвращает 0.5. Выполнение возвращается в строку 6."}, {"line": 6, "html": "    <span class=\"tok-kw\">return<\/span> <span class=\"tok-op\">-<\/span>gc_content(<span class=\"tv\"><span class=\"tok-str\">\"GGAT\"<\/span><\/span>), <span class=\"tv\"><span class=\"tok-str\">\"GGAT\"<\/span><\/span>", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в seq_key)", "\"GGAT\"", false]], "out": "['ATAG', 'GGAT', 'CCAT', 'GGCC']\n", "row": null, "note": "Строка 6: функция seq_key() возвращает (-0.5, 'GGAT'). Выполнение возвращается в строку 11."}, {"line": 11, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">sorted<\/span>(seqs, key<span class=\"tok-op\">=<\/span>seq_key))     ", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в seq_key)", "\"ATAG\"", true]], "out": "['ATAG', 'GGAT', 'CCAT', 'GGCC']\n", "row": null, "note": "Строка 11: sorted() вызывает seq_key(\"ATAG\") для следующего элемента."}, {"line": 6, "html": "    <span class=\"tok-kw\">return<\/span> <span class=\"tok-op\">-<\/span>gc_content(<span class=\"tv\"><span class=\"tok-str\">\"ATAG\"<\/span><\/span>), <span class=\"tv\"><span class=\"tok-str\">\"ATAG\"<\/span><\/span>", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в seq_key)", "\"ATAG\"", false], ["seq (в gc_content)", "\"ATAG\"", true]], "out": "['ATAG', 'GGAT', 'CCAT', 'GGCC']\n", "row": null, "note": "Строка 6: вызывается gc_content(\"ATAG\"). Параметр seq получает значение \"ATAG\"."}, {"line": 2, "html": "    <span class=\"tok-kw\">return<\/span> (<span class=\"tv\"><span class=\"tok-str\">\"ATAG\"<\/span><\/span>.count(<span class=\"tok-str\">\"G\"<\/span>) <span class=\"tok-op\">+<\/span> <span class=\"tv\"><span class=\"tok-str\">\"ATAG\"<\/span><\/span>.count(<span class=\"tok-str\">\"C\"<\/span>)) <span class=\"tok-op\">/<\/span> <span class=\"tv\"><span class=\"tok-num\">4<\/span><\/span>", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в seq_key)", "\"ATAG\"", false], ["seq (в gc_content)", "\"ATAG\"", false]], "out": "['ATAG', 'GGAT', 'CCAT', 'GGCC']\n", "row": null, "note": "Строка 2: функция gc_content() возвращает 0.25. Выполнение возвращается в строку 6."}, {"line": 6, "html": "    <span class=\"tok-kw\">return<\/span> <span class=\"tok-op\">-<\/span>gc_content(<span class=\"tv\"><span class=\"tok-str\">\"ATAG\"<\/span><\/span>), <span class=\"tv\"><span class=\"tok-str\">\"ATAG\"<\/span><\/span>", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в seq_key)", "\"ATAG\"", false]], "out": "['ATAG', 'GGAT', 'CCAT', 'GGCC']\n", "row": null, "note": "Строка 6: функция seq_key() возвращает (-0.25, 'ATAG'). Выполнение возвращается в строку 11."}, {"line": 11, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">sorted<\/span>(seqs, key<span class=\"tok-op\">=<\/span>seq_key))     ", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в seq_key)", "\"CCAT\"", true]], "out": "['ATAG', 'GGAT', 'CCAT', 'GGCC']\n", "row": null, "note": "Строка 11: sorted() вызывает seq_key(\"CCAT\") для следующего элемента."}, {"line": 6, "html": "    <span class=\"tok-kw\">return<\/span> <span class=\"tok-op\">-<\/span>gc_content(<span class=\"tv\"><span class=\"tok-str\">\"CCAT\"<\/span><\/span>), <span class=\"tv\"><span class=\"tok-str\">\"CCAT\"<\/span><\/span>", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в seq_key)", "\"CCAT\"", false], ["seq (в gc_content)", "\"CCAT\"", true]], "out": "['ATAG', 'GGAT', 'CCAT', 'GGCC']\n", "row": null, "note": "Строка 6: вызывается gc_content(\"CCAT\"). Параметр seq получает значение \"CCAT\"."}, {"line": 2, "html": "    <span class=\"tok-kw\">return<\/span> (<span class=\"tv\"><span class=\"tok-str\">\"CCAT\"<\/span><\/span>.count(<span class=\"tok-str\">\"G\"<\/span>) <span class=\"tok-op\">+<\/span> <span class=\"tv\"><span class=\"tok-str\">\"CCAT\"<\/span><\/span>.count(<span class=\"tok-str\">\"C\"<\/span>)) <span class=\"tok-op\">/<\/span> <span class=\"tv\"><span class=\"tok-num\">4<\/span><\/span>", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в seq_key)", "\"CCAT\"", false], ["seq (в gc_content)", "\"CCAT\"", false]], "out": "['ATAG', 'GGAT', 'CCAT', 'GGCC']\n", "row": null, "note": "Строка 2: функция gc_content() возвращает 0.5. Выполнение возвращается в строку 6."}, {"line": 6, "html": "    <span class=\"tok-kw\">return<\/span> <span class=\"tok-op\">-<\/span>gc_content(<span class=\"tv\"><span class=\"tok-str\">\"CCAT\"<\/span><\/span>), <span class=\"tv\"><span class=\"tok-str\">\"CCAT\"<\/span><\/span>", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в seq_key)", "\"CCAT\"", false]], "out": "['ATAG', 'GGAT', 'CCAT', 'GGCC']\n", "row": null, "note": "Строка 6: функция seq_key() возвращает (-0.5, 'CCAT'). Выполнение возвращается в строку 11."}, {"line": 11, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">sorted<\/span>(seqs, key<span class=\"tok-op\">=<\/span>seq_key))     ", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в seq_key)", "\"GGCC\"", true]], "out": "['ATAG', 'GGAT', 'CCAT', 'GGCC']\n", "row": null, "note": "Строка 11: sorted() вызывает seq_key(\"GGCC\") для следующего элемента."}, {"line": 6, "html": "    <span class=\"tok-kw\">return<\/span> <span class=\"tok-op\">-<\/span>gc_content(<span class=\"tv\"><span class=\"tok-str\">\"GGCC\"<\/span><\/span>), <span class=\"tv\"><span class=\"tok-str\">\"GGCC\"<\/span><\/span>", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в seq_key)", "\"GGCC\"", false], ["seq (в gc_content)", "\"GGCC\"", true]], "out": "['ATAG', 'GGAT', 'CCAT', 'GGCC']\n", "row": null, "note": "Строка 6: вызывается gc_content(\"GGCC\"). Параметр seq получает значение \"GGCC\"."}, {"line": 2, "html": "    <span class=\"tok-kw\">return<\/span> (<span class=\"tv\"><span class=\"tok-str\">\"GGCC\"<\/span><\/span>.count(<span class=\"tok-str\">\"G\"<\/span>) <span class=\"tok-op\">+<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGCC\"<\/span><\/span>.count(<span class=\"tok-str\">\"C\"<\/span>)) <span class=\"tok-op\">/<\/span> <span class=\"tv\"><span class=\"tok-num\">4<\/span><\/span>", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в seq_key)", "\"GGCC\"", false], ["seq (в gc_content)", "\"GGCC\"", false]], "out": "['ATAG', 'GGAT', 'CCAT', 'GGCC']\n", "row": null, "note": "Строка 2: функция gc_content() возвращает 1.0. Выполнение возвращается в строку 6."}, {"line": 6, "html": "    <span class=\"tok-kw\">return<\/span> <span class=\"tok-op\">-<\/span>gc_content(<span class=\"tv\"><span class=\"tok-str\">\"GGCC\"<\/span><\/span>), <span class=\"tv\"><span class=\"tok-str\">\"GGCC\"<\/span><\/span>", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в seq_key)", "\"GGCC\"", false]], "out": "['ATAG', 'GGAT', 'CCAT', 'GGCC']\n", "row": null, "note": "Строка 6: функция seq_key() возвращает (-1.0, 'GGCC'). Выполнение возвращается в строку 11."}, {"line": 11, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">sorted<\/span>(seqs, key<span class=\"tok-op\">=<\/span>seq_key))     ", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false]], "out": "['ATAG', 'GGAT', 'CCAT', 'GGCC']\n['GGCC', 'CCAT', 'GGAT', 'ATAG']\n", "row": null, "note": "Строка 11: печатается ['GGCC', 'CCAT', 'GGAT', 'ATAG']."}, {"line": 0, "html": "", "vars": [["seqs", "['GGAT', 'ATAG', 'CCAT', 'GGCC']", false], ["seq (в gc_content)", "—", false], ["seq (в seq_key)", "—", false]], "out": "['ATAG', 'GGAT', 'CCAT', 'GGCC']\n['GGCC', 'CCAT', 'GGAT', 'ATAG']\n", "row": null, "note": "Программа закончилась."}]}</script>
+        </article>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Уберите в строке 6 знак минус и запустите: во второй строке вывода последовательности пойдут по возрастанию доли, а равные по-прежнему по алфавиту.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">tuple_key.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> gc_content(seq):</span>
+<span class="ln">    <span class="tok-kw">return</span> (seq.count(<span class="tok-str">"G"</span>) <span class="tok-op">+</span> seq.count(<span class="tok-str">"C"</span>)) <span class="tok-op">/</span> <span class="tok-builtin">len</span>(seq)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-kw">def</span> seq_key(seq):</span>
+<span class="ln">    <span class="tok-kw">return</span> <span class="tok-op">-</span>gc_content(seq), seq</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">seqs <span class="tok-op">=</span> [<span class="tok-str">"GGAT"</span>, <span class="tok-str">"ATAG"</span>, <span class="tok-str">"CCAT"</span>, <span class="tok-str">"GGCC"</span>]</span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-builtin">sorted</span>(seqs, key<span class="tok-op">=</span>gc_content))  <span class="tok-out"># → ['ATAG', 'GGAT', 'CCAT', 'GGCC']</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-builtin">sorted</span>(seqs, key<span class="tok-op">=</span>seq_key))     <span class="tok-out"># → ['GGCC', 'CCAT', 'GGAT', 'ATAG']</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>['ATAG', 'GGAT', 'CCAT', 'GGCC']
+['GGCC', 'CCAT', 'GGAT', 'ATAG']</pre></div>
+          </div>
+        </div>
+
+        <div class="step step-task">Задача</div>
+        <div class="level-tabs ex-variants" id="ex-1" data-exercise="ex-1">
+          <div class="tabs-list" role="tablist" aria-label="Уровень упражнения">
+            <button class="tab" type="button" role="tab" id="ex-1-tab-basic" aria-controls="ex-1-basic" data-level="basic" data-task="t7_07_1_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-medium" aria-controls="ex-1-medium" data-level="medium" data-task="t7_07_1_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-advanced" aria-controls="ex-1-advanced" data-level="advanced" data-task="t7_07_1_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-1-basic" role="tabpanel" aria-labelledby="ex-1-tab-basic">
+            <div class="panel-head"><p class="panel-note">Повторить разобранное в примере.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="basic"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-basic-task" data-level="exercise" data-variant="basic">
+              <h3>Упражнение 7.7.1. Наибольшая доля A и T</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Определите функцию <code>at_content(seq)</code>, которая возвращает долю букв A и T в последовательности. Программа читает несколько последовательностей и печатает ту, у которой эта доля наибольшая: передайте свою функцию в <code>max()</code> именованным аргументом <code>key</code>. Если наибольшая доля у нескольких последовательностей, выводится та, что стоит во вводе раньше.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>В первой строке целое число <code>n</code> от 1 до 100. В следующих <code>n</code> строках последовательности из букв A, C, G, T длиной от 1 до 1000.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одна строка: последовательность.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">3<br>GGCC<br>GATTACA<br>ATGC</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">GATTACA</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Доли букв A и T: у <code>GGCC</code> 0, у <code>GATTACA</code> 5 / 7, у <code>ATGC</code> 1 / 2. Наибольшая у второй последовательности.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>3
+GGCC
+GATTACA
+ATGC</pre></td><td><pre>GATTACA</pre></td></tr>
+                <tr><td><pre>2
+AT
+TA</pre></td><td><pre>AT</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Участки, богатые буквами A и T, расходятся на две цепи легче остальных. Функция считает долю для одной последовательности, а перебор и сравнение выполняет <code>max()</code>: она вызывает функцию-ключ для каждого элемента списка.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>AT-состав</strong> — доля букв A и T среди всех букв последовательности.</li>
+                  <li><strong>Параметр <code>key</code></strong> — параметр функций <code>sorted()</code>, <code>max()</code> и <code>min()</code>: в него передают функцию, которую они вызывают для каждого элемента; элементы сравниваются по ее результатам.</li>
+                  <li><strong>Функция как аргумент</strong> — имя функции без скобок; вызовет ее тот, кому она передана.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>В параметр <code>key</code> передают имя функции без скобок.</li><li>При равных ключах <code>max()</code> возвращает первый из наибольших элементов.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно его вывод.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_07_1_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-medium" role="tabpanel" aria-labelledby="ex-1-tab-medium">
+            <div class="panel-head"><p class="panel-note">Применить самостоятельно.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="medium"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-medium-task" data-level="exercise" data-variant="medium">
+              <h3>Упражнение 7.7.1. Порядок по GC-составу и названию</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Каждая строка ввода после первой содержит запись вида <code>название:последовательность</code>. Определите функцию-ключ <code>record_key(record)</code> и передайте ее в <code>sorted()</code> именованным аргументом <code>key</code>, чтобы упорядочить записи по убыванию GC-состава, а записи с равным GC-составом по алфавиту названий. Программа печатает названия через пробел в полученном порядке.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>В первой строке целое число <code>n</code> от 1 до 100. В следующих <code>n</code> строках записи: название из строчных латинских букв, двоеточие и последовательность из букв A, C, G, T длиной от 1 до 1000. Названия различны.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одна строка: названия через пробел.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">3<br>liver:GGCATT<br>brain:GATTACA<br>skin:GCGC</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">skin liver brain</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">GC-состав: у <code>skin</code> 1.0, у <code>liver</code> 0.5, у <code>brain</code> 2 / 7. По убыванию: skin, liver, brain.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>3
+liver:GGCATT
+brain:GATTACA
+skin:GCGC</pre></td><td><pre>skin liver brain</pre></td></tr>
+                <tr><td><pre>1
+lung:AT</pre></td><td><pre>lung</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Таблицу образцов упорядочивают сразу по двум признакам. Функция-ключ возвращает кортеж: сначала сравниваются первые элементы кортежей, а при равенстве вторые. Чтобы первый признак шел по убыванию, его берут со знаком минус.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Запись</strong> — строка с названием последовательности и самой последовательностью.</li>
+                  <li><strong>GC-состав</strong> — доля букв G и C среди всех букв последовательности; его записывают долей от 0 до 1 или в процентах.</li>
+                  <li><strong>Параметр <code>key</code></strong> — параметр функций <code>sorted()</code>, <code>max()</code> и <code>min()</code>: в него передают функцию, которую они вызывают для каждого элемента; элементы сравниваются по ее результатам.</li>
+                  <li><strong>Ключ-кортеж</strong> — кортежи сравниваются по первому элементу, при равенстве по второму.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Ключ записи: кортеж из GC-состава со знаком минус и названия.</li><li>Именованный аргумент <code>reverse=True</code> развернул бы и порядок названий, поэтому здесь он не подходит.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно его вывод.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_07_1_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-advanced" role="tabpanel" aria-labelledby="ex-1-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Нужно придумать, как применить изученное.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="advanced"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-advanced-task" data-level="exercise" data-variant="advanced">
+              <h3>Упражнение 7.7.1. Ближе к эталону</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Расстояние Хэмминга между двумя строками одинаковой длины равно числу позиций, в которых буквы различаются. Программа читает эталонную последовательность (эталон) и несколько последовательностей той же длины, которые с ней сравнивают, и печатает последовательности через пробел по возрастанию расстояния Хэмминга до эталона. Последовательности с равным расстоянием идут в порядке ввода. Упорядочьте список функцией <code>sorted()</code> с именованным аргументом <code>key</code>: ключом должна быть ваша функция <code>distance()</code>, которая возвращает расстояние до эталона.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>В первой строке эталон из букв A, C, G, T длиной от 1 до 100. Во второй целое число <code>n</code> от 1 до 100. В следующих <code>n</code> строках последовательности той же длины, что эталон.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одна строка: последовательности через пробел.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">GATTACA<br>3<br>GACTATA<br>GATTTCA<br>GATTACA</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">GATTACA GATTTCA GACTATA</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Расстояния до эталона <code>GATTACA</code>: у <code>GACTATA</code> 2, у <code>GATTTCA</code> 1, у <code>GATTACA</code> 0. По возрастанию: третья, вторая, первая.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>GATTACA
+3
+GACTATA
+GATTTCA
+GATTACA</pre></td><td><pre>GATTACA GATTTCA GACTATA</pre></td></tr>
+                <tr><td><pre>ACGT
+1
+TGCA</pre></td><td><pre>TGCA</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Прочтения упорядочивают по близости к эталону: первыми идут почти точные копии. Трудность в том, что функция-ключ получает один аргумент, элемент списка, а для расстояния нужны две строки.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Расстояние Хэмминга</strong> — число позиций, в которых две строки одинаковой длины различаются.</li>
+                  <li><strong>Эталонная последовательность</strong> — последовательность, с которой сравнивают остальные; коротко ее называют эталоном.</li>
+                  <li><strong>Параметр <code>key</code></strong> — параметр функций <code>sorted()</code>, <code>max()</code> и <code>min()</code>: в него передают функцию, которую они вызывают для каждого элемента; элементы сравниваются по ее результатам.</li>
+                  <li><strong>Устойчивая сортировка</strong> — <code>sorted()</code> сохраняет исходный порядок элементов с равными ключами.</li>
+                  <li><strong>Глобальная переменная</strong> — переменная, созданная вне функций; функция может ее читать.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Функцию-ключ <code>sorted()</code> вызывает с одним аргументом. Откуда функция может взять вторую строку, не получая ее параметром? Вспомните страницу 04.</li><li>Функция может читать глобальную переменную, если та создана до первого вызова.</li><li>Порядок при равных расстояниях <code>sorted()</code> сохраняет сама.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно его вывод.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_07_1_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="step step-star">Задача со звездочкой</div>
+        <p class="star-intro">Необязательная задача, в зачет не входит. За решение дается дополнительный опыт в игровом режиме.</p>
+        <div class="level-tabs star-variants" id="ex-star" data-star="ex-star">
+          <div class="tabs-list" role="tablist" aria-label="Уровень задачи со звездочкой">
+            <button class="tab" type="button" role="tab" id="ex-star-tab-basic" aria-controls="ex-star-basic" data-level="basic" data-task="t7_07_star_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-medium" aria-controls="ex-star-medium" data-level="medium" data-task="t7_07_star_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-advanced" aria-controls="ex-star-advanced" data-level="advanced" data-task="t7_07_star_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-star-basic" role="tabpanel" aria-labelledby="ex-star-tab-basic">
+            <div class="panel-head"><p class="panel-note">Сложнее базового упражнения.</p></div>
+            <article class="task task-star" id="ex-star-basic-task" data-level="star" data-variant="basic">
+              <h3>Задача со звездочкой 7.7. Сначала надежные прочтения</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Буква N в прочтении обозначает нуклеотид, который прибор не определил. Определите функцию <code>count_n(seq)</code>, которая возвращает число букв N, и упорядочьте прочтения по возрастанию этого числа: передайте функцию в <code>sorted()</code> именованным аргументом <code>key</code>. Прочтения с равным числом букв N остаются в порядке ввода. Программа печатает прочтения через пробел.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>В первой строке целое число <code>n</code> от 1 до 100. В следующих <code>n</code> строках прочтения из букв A, C, G, T, N длиной от 1 до 100.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одна строка: прочтения через пробел.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">3<br>ANNA<br>ACGT<br>GNTT</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">ACGT GNTT ANNA</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Букв N в прочтениях: 2, 0 и 1. По возрастанию: <code>ACGT</code>, <code>GNTT</code>, <code>ANNA</code>.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>3
+ANNA
+ACGT
+GNTT</pre></td><td><pre>ACGT GNTT ANNA</pre></td></tr>
+                <tr><td><pre>1
+N</pre></td><td><pre>N</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Прочтения без неопределенных букв надежнее, и их ставят первыми. Порядок задает число букв N, а не сами строки, поэтому в <code>sorted()</code> передают функцию-ключ.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Прочтение</strong> — участок последовательности, который прибор-секвенатор прочитал за один раз.</li>
+                  <li><strong>Буква N</strong> — нуклеотид, который прибор не смог определить.</li>
+                  <li><strong>Параметр <code>key</code></strong> — параметр функций <code>sorted()</code>, <code>max()</code> и <code>min()</code>: в него передают функцию, которую они вызывают для каждого элемента; элементы сравниваются по ее результатам.</li>
+                  <li><strong>Устойчивая сортировка</strong> — <code>sorted()</code> сохраняет исходный порядок элементов с равными ключами.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>В параметр <code>key</code> передают имя функции без скобок.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно его вывод.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_07_star_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-medium" role="tabpanel" aria-labelledby="ex-star-tab-medium">
+            <div class="panel-head"><p class="panel-note">Сложнее среднего упражнения.</p></div>
+            <article class="task task-star" id="ex-star-medium-task" data-level="star" data-variant="medium">
+              <h3>Задача со звездочкой 7.7. Названия с номерами</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Название образца состоит из слова и номера: <code>seq2</code>, <code>seq10</code>. Обычная сортировка сравнивает строки по символам и ставит <code>seq10</code> раньше <code>seq2</code>. Определите функцию-ключ <code>name_key(name)</code> и передайте ее в <code>sorted()</code>, чтобы названия шли по алфавиту слов, а названия с одинаковым словом по возрастанию номера. Программа печатает названия через пробел.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>В первой строке целое число <code>n</code> от 1 до 100. В следующих <code>n</code> строках названия: слово из строчных латинских букв длиной от 1 до 10 и сразу за ним целое число от 0 до 100 000 без ведущих нулей. Названия различны.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одна строка: названия через пробел.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">3<br>seq10<br>seq2<br>seq1</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">seq1 seq2 seq10</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">У всех названий слово <code>seq</code>, поэтому порядок задают номера: 1, 2, 10.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>3
+seq10
+seq2
+seq1</pre></td><td><pre>seq1 seq2 seq10</pre></td></tr>
+                <tr><td><pre>1
+lung0</pre></td><td><pre>lung0</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Файлы и образцы нумеруют без ведущих нулей, и сортировка по символам путает их порядок. Ключ разбирает название на слово и число и возвращает кортеж: слова сравниваются как строки, номера как числа.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Образец</strong> — биологический материал, последовательность которого прочитали; у образца есть название.</li>
+                  <li><strong>Параметр <code>key</code></strong> — параметр функций <code>sorted()</code>, <code>max()</code> и <code>min()</code>: в него передают функцию, которую они вызывают для каждого элемента; элементы сравниваются по ее результатам.</li>
+                  <li><strong>Ключ-кортеж</strong> — кортежи сравниваются по первому элементу, при равенстве по второму.</li>
+                  <li><strong>Возврат нескольких значений</strong> — <code>return a, b</code> возвращает кортеж; вызывающий код распаковывает его: <code>x, y = f()</code>.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Соберите цифры названия в отдельную строку; слово останется срезом до них.</li><li>Номер в ключе должен быть числом, а не строкой.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно его вывод.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_07_star_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-advanced" role="tabpanel" aria-labelledby="ex-star-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Сложнее продвинутого упражнения.</p></div>
+            <article class="task task-star" id="ex-star-advanced-task" data-level="star" data-variant="advanced">
+              <h3>Задача со звездочкой 7.7. Три самых частых k-мера</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает последовательность и число <code>k</code>, считает все k-меры (подстроки длины <code>k</code> во всех позициях с шагом 1) и печатает три самых частых в виде <code>k-мер:число</code> через пробел. Первым идет самый частый; k-меры с равным числом вхождений идут по алфавиту. Если различных k-меров меньше трех, выводятся все. Упорядочьте k-меры функцией <code>sorted()</code> со своей функцией-ключом <code>kmer_key(kmer)</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>В первой строке последовательность из букв A, C, G, T длиной от 1 до 1000. Во второй целое число <code>k</code> от 1 до 10, не больше длины последовательности.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одна строка: не больше трех пар <code>k-мер:число</code> через пробел.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">GATATATG<br>2</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">AT:3 TA:2 GA:1</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В <code>GATATATG</code> 2-мер <code>AT</code> встречается три раза, <code>TA</code> два раза, <code>GA</code> и <code>TG</code> по одному. Из двух последних по алфавиту раньше <code>GA</code>.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>GATATATG
+2</pre></td><td><pre>AT:3 TA:2 GA:1</pre></td></tr>
+                <tr><td><pre>AAAA
+2</pre></td><td><pre>AA:3</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Самые частые k-меры считали в практике 6. Здесь нужен порядок по двум признакам сразу: по убыванию числа и по алфавиту. Функция-ключ получает только k-мер, а число вхождений берет из словаря программы.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>k-мер</strong> — подстрока длины k; k-меры берут во всех позициях с шагом 1, поэтому соседние перекрываются.</li>
+                  <li><strong>Параметр <code>key</code></strong> — параметр функций <code>sorted()</code>, <code>max()</code> и <code>min()</code>: в него передают функцию, которую они вызывают для каждого элемента; элементы сравниваются по ее результатам.</li>
+                  <li><strong>Ключ-кортеж</strong> — кортежи сравниваются по первому элементу, при равенстве по второму.</li>
+                  <li><strong>Глобальная переменная</strong> — переменная, созданная вне функций; функция может ее читать.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>При обходе словаря <code>sorted(counts, key=...)</code> ключ вызывается для каждого k-мера.</li><li>Число вхождений функция-ключ читает из глобального словаря; по убыванию упорядочивает знак минус.</li><li>Сверьтесь с примером: для ввода <code>GATATATG</code>, <code>2</code> программа печатает <code>AT:3 TA:2 GA:1</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_07_star_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="then">
+        <h2 class="block-title"><span class="i i-upload" aria-hidden="true"></span>Сдача работы</h2>
+        <ol class="submit-steps">
+          <li>В папке <code>projects_7</code> создайте папку <code>t7_07</code> и сохраните в нее решения упражнений этой страницы для своего уровня: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t7_07_1_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t7_07_1_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t7_07_1_advanced.py</code>.</span></li>
+          <li>Задача со звездочкой необязательная и в зачет не входит. Если вы ее решили, сохраните решение в ту же папку: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t7_07_star_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t7_07_star_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t7_07_star_advanced.py</code>.</span></li>
+          <li>Загрузите папку <code>t7_07</code> в свой репозиторий внутрь папки <code>projects_7</code> и отправьте изменения до срока. Итоговая проверка добавляет закрытые тесты, которых нет на странице: программа должна правильно работать на любых допустимых входных данных, а не только на примерах.</li>
+        </ol>
+        <p class="submit-choose">Нажмите «Выбрать уровень» в верхней панели и выберите уровень, согласованный с преподавателем: здесь останутся только имена файлов вашего уровня и появится структура папок.</p>
+        <p class="submit-tree-title">Итоговая структура папок должна выглядеть так (вместо <code>prokhorova_vp</code> имя вашей личной папки):</p>
+<pre class="tree" data-level="basic">prokhorova_vp/
+└── projects_7/
+    └── t7_07/
+        └── t7_07_1_basic.py</pre>
+<pre class="tree" data-level="medium">prokhorova_vp/
+└── projects_7/
+    └── t7_07/
+        └── t7_07_1_medium.py</pre>
+<pre class="tree" data-level="advanced">prokhorova_vp/
+└── projects_7/
+    └── t7_07/
+        └── t7_07_1_advanced.py</pre>
+      </section>
+      <nav class="pager pager-cards" aria-label="Переход между страницами">
+        <a class="pcard pcard-prev" href="t7_06.html"><span class="pcard-dir">← Назад</span><span class="pcard-title">06 Описание и аннотации</span></a>
+      </nav>
+    </main>
+    </div>
+    <footer class="site-footer">
+      <p>Материалы учебного курса «Язык программирования Python».</p>
+      <p>Академический университет им.&nbsp;Ж.&nbsp;И.&nbsp;Алферова</p>
+      <p>Санкт-Петербург, 2026</p>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

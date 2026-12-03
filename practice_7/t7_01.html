@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ru" data-theory-default="full" data-theory="full" data-home="../index.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>Определение и вызов. Практика 7. Python</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="../site-config.js"></script>
+  <script src="theme.js"></script>
+  <script src="data/practice.js"></script>
+  <script src="data/t7_01.js"></script>
+  <script src="checker.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+<div class="site">
+  <aside class="sidebar">
+    <p class="sidebar-title">Python · Практика 7</p>
+    <nav aria-label="Страницы практики">
+      <ul class="menu">
+        <li><a href="t7_00.html"><span class="menu-title"><span class="menu-code">00</span><span class="menu-name">Обзор практики</span></span></a></li>
+        <li class="menu-sub"><a class="current" aria-current="page" href="t7_01.html"><span class="menu-title"><span class="menu-code">01</span><span class="menu-name">Определение и вызов</span></span></a><ul class="menu-anchors" aria-label="Разделы и упражнения страницы"><li class="anc-group">Разделы</li><li><a href="#s1" data-section="s1"><span class="anc-num">1.</span> <span class="anc-text">Зачем нужны функции</span></a></li><li><a href="#s2" data-section="s2"><span class="anc-num">2.</span> <span class="anc-text">Определение и вызов</span></a></li><li><a href="#s3" data-section="s3"><span class="anc-num">3.</span> <span class="anc-text">Функция вызывает функцию</span></a></li><li class="anc-group">Упражнения</li><li><a class="anc-ex" href="#ex-1" data-ex-link="ex-1"><svg class="anc-ex-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="nb-cover nb-stroke" d="M1.2 8.6v12.2c3.8-.9 7.3-.4 10.8 1.4 3.5-1.8 7-2.3 10.8-1.4V8.6z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M3.4 5.3c3-.8 6-.3 8.6 1.5v12.3c-2.6-1.7-5.6-2.2-8.6-1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M12 6.8c2.6-1.8 5.6-2.3 8.6-1.5v12.4c-3-.8-6-.3-8.6 1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-line" d="M5.3 8.6h1.5M7.9 8.8h2.1M5.3 11h4.7M5.3 13.4h1.6M7.9 13.6h2.1" stroke-width="1.1" stroke-linecap="round" fill="none"/><path class="nb-pencil nb-stroke" d="M14.7 14.2l4.4-7.7 1.8 1-4.4 7.7z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-eraser nb-stroke" d="M19.1 6.5l.8-1.3a1.05 1.05 0 0 1 1.8 1l-.8 1.3z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-tip nb-stroke" d="M14.7 14.2l-.3 2.2 2.1-1.2z" stroke-width="1" stroke-linejoin="round"/></svg><span class="anc-ex-text"><span class="anc-ex-num">7.1.1</span> <span class="anc-ex-title" data-variant="basic">Число букв A и T</span><span class="anc-ex-title" data-variant="medium">Длина и буквы G и C</span><span class="anc-ex-title" data-variant="advanced">Разметка кодонов</span></span></a></li><li><a class="anc-star" href="#ex-star" data-ex-link="ex-star"><span class="anc-star-ic" aria-hidden="true">★</span><span class="anc-ex-text"><span class="anc-ex-num">7.1</span> <span class="anc-ex-title" data-variant="basic">Концы последовательности</span><span class="anc-ex-title" data-variant="medium">Счет по блокам</span><span class="anc-ex-title" data-variant="advanced">Три рамки считывания</span></span></a></li></ul></li>
+        <li class="menu-sub"><a href="t7_02.html"><span class="menu-title"><span class="menu-code">02</span><span class="menu-name">Параметры и аргументы</span></span></a></li>
+        <li class="menu-sub"><a href="t7_03.html"><span class="menu-title"><span class="menu-code">03</span><span class="menu-name">Возвращаемое значение</span></span></a></li>
+        <li class="menu-sub"><a href="t7_04.html"><span class="menu-title"><span class="menu-code">04</span><span class="menu-name">Области видимости имен</span></span></a></li>
+        <li class="menu-sub"><a href="t7_05.html"><span class="menu-title"><span class="menu-code">05</span><span class="menu-name">Декомпозиция</span></span></a></li>
+        <li class="menu-sub"><a href="t7_06.html"><span class="menu-title"><span class="menu-code">06</span><span class="menu-name">Описание и аннотации</span></span></a></li>
+        <li class="menu-sub"><a href="t7_07.html"><span class="menu-title"><span class="menu-code">07</span><span class="menu-name">Модуль и функция-ключ</span></span></a></li>
+      </ul>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="page-header">
+      <span class="page-number" aria-hidden="true">01</span>
+      <p class="page-path"><span>Практика 7</span><span class="page-path-sep" aria-hidden="true">›</span><span>Функции и декомпозиция</span></p>
+      <h1>Определение и вызов</h1>
+      <p class="page-meta"><span class="page-time" title="Время на страницу"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>20 минут</span><span class="page-author" title="Автор"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1-4 4-5.8 7.5-5.8s6.5 1.8 7.5 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ерофеев&nbsp;А.&nbsp;И.</span></p>
+    </header>
+    <div class="page-body">
+    <main class="content">
+
+      <p class="goal-line"><span class="i i-target" aria-hidden="true"></span>Определять свои функции инструкцией <code>def</code>, вызывать их и прослеживать порядок выполнения программы с функциями.</p>
+
+      <section class="subsection" id="s1">
+        <h2>1. Зачем нужны функции</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p class="th-full">В практике 4 GC-состав одной последовательности считал цикл. Когда последовательностей три, цикл приходится копировать под каждую. Копии расходятся: ошибку исправляют в одной, а в остальных она остается.</p>
+        <p>Код, который нужен в нескольких местах программы, записывают один раз и дают ему имя. Дальше в программе пишут только это имя.</p>
+        <p class="definition"><span class="term">Функция</span> (function)&nbsp;— именованная группа инструкций, которая выполняется, когда функцию вызывают.</p>
+        <p>С функциями вы уже работали: <code>len()</code>, <code>print()</code> и <code>sorted()</code> кто-то написал заранее. Свою функцию создает инструкция <code>def</code>. В примере 2 подсчет GC-состава записан в функции <code>print_gc()</code> один раз, а выполняется для трех последовательностей.</p>
+        <p class="th-full">Функция делает программу короче и понятнее: имя <code>print_gc</code> говорит, что делает группа строк. Исправление вносят в одном месте. Функцию можно проверить отдельно от остальной программы и взять в другую программу.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example th-full">
+          <h3>Пример 1. Один код в двух местах</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">copy.py</span><pre><code><span class="ln">first <span class="tok-op">=</span> <span class="tok-str">"GGCATT"</span></span>
+<span class="ln">gc_count <span class="tok-op">=</span> <span class="tok-num">0</span></span>
+<span class="ln"><span class="tok-kw">for</span> base <span class="tok-kw">in</span> first:</span>
+<span class="ln">    <span class="tok-kw">if</span> base <span class="tok-kw">in</span> <span class="tok-str">"GC"</span>:</span>
+<span class="ln">        gc_count <span class="tok-op">=</span> gc_count <span class="tok-op">+</span> <span class="tok-num">1</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-builtin">round</span>(gc_count <span class="tok-op">/</span> <span class="tok-builtin">len</span>(first) <span class="tok-op">*</span> <span class="tok-num">100</span>, <span class="tok-num">1</span>))   <span class="tok-out"># → 50.0</span></span>
+<span class="ln"></span>
+<span class="ln">second <span class="tok-op">=</span> <span class="tok-str">"GATTACA"</span></span>
+<span class="ln">gc_count <span class="tok-op">=</span> <span class="tok-num">0</span></span>
+<span class="ln"><span class="tok-kw">for</span> base <span class="tok-kw">in</span> second:</span>
+<span class="ln">    <span class="tok-kw">if</span> base <span class="tok-kw">in</span> <span class="tok-str">"G"</span>:</span>
+<span class="ln">        gc_count <span class="tok-op">=</span> gc_count <span class="tok-op">+</span> <span class="tok-num">1</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-builtin">round</span>(gc_count <span class="tok-op">/</span> <span class="tok-builtin">len</span>(second) <span class="tok-op">*</span> <span class="tok-num">100</span>, <span class="tok-num">1</span>))  <span class="tok-out"># → 14.3</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>50.0
+14.3</pre></div>
+          </div>
+          <div class="analysis"><p>Цикл скопирован для второй последовательности, и в копии в строке 11 пропущена буква C. Первая копия печатает верные 50.0, а вторая вместо 28.6 печатает 14.3: в <code>GATTACA</code> посчитана только буква G.</p></div>
+          <script type="application/json" class="steps-data">{"file": "copy.py", "code": ["first <span class=\"tok-op\">=<\/span> <span class=\"tok-str\">\"GGCATT\"<\/span>", "gc_count <span class=\"tok-op\">=<\/span> <span class=\"tok-num\">0<\/span>", "<span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> first:", "    <span class=\"tok-kw\">if<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "        gc_count <span class=\"tok-op\">=<\/span> gc_count <span class=\"tok-op\">+<\/span> <span class=\"tok-num\">1<\/span>", "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">round<\/span>(gc_count <span class=\"tok-op\">/<\/span> <span class=\"tok-builtin\">len<\/span>(first) <span class=\"tok-op\">*<\/span> <span class=\"tok-num\">100<\/span>, <span class=\"tok-num\">1<\/span>))   ", "", "second <span class=\"tok-op\">=<\/span> <span class=\"tok-str\">\"GATTACA\"<\/span>", "gc_count <span class=\"tok-op\">=<\/span> <span class=\"tok-num\">0<\/span>", "<span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> second:", "    <span class=\"tok-kw\">if<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"G\"<\/span>:", "        gc_count <span class=\"tok-op\">=<\/span> gc_count <span class=\"tok-op\">+<\/span> <span class=\"tok-num\">1<\/span>", "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">round<\/span>(gc_count <span class=\"tok-op\">/<\/span> <span class=\"tok-builtin\">len<\/span>(second) <span class=\"tok-op\">*<\/span> <span class=\"tok-num\">100<\/span>, <span class=\"tok-num\">1<\/span>))  "], "columns": ["base", "gc_count"], "steps": [{"line": 1, "html": "first <span class=\"tok-op\">=<\/span> <span class=\"tok-str\">\"GGCATT\"<\/span>", "vars": [["first", "\"GGCATT\"", true]], "out": "", "row": null, "note": "Строка 1: first = \"GGCATT\"."}, {"line": 2, "html": "gc_count <span class=\"tok-op\">=<\/span> <span class=\"tok-num\">0<\/span>", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "0", true]], "out": "", "row": null, "note": "Строка 2: gc_count = 0."}, {"line": 3, "html": "<span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "0", false], ["base", "\"G\"", true]], "out": "", "row": null, "note": "Строка 3: base получает первое значение, base = \"G\"."}, {"line": 4, "html": "    <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"G\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "0", false], ["base", "\"G\"", false]], "out": "", "row": null, "note": "Строка 4: условие \"G\" in \"GC\" истинно, тело выполняется."}, {"line": 5, "html": "        gc_count <span class=\"tok-op\">=<\/span> <span class=\"tv\"><span class=\"tok-num\">0<\/span><\/span> <span class=\"tok-op\">+<\/span> <span class=\"tok-num\">1<\/span>", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "1", true], ["base", "\"G\"", false]], "out": "", "row": ["G", "1"], "note": "Строка 5: gc_count = 1."}, {"line": 3, "html": "<span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "1", false], ["base", "\"G\"", false]], "out": "", "row": null, "note": "Строка 3: base получает следующее значение, base = \"G\"."}, {"line": 4, "html": "    <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"G\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "1", false], ["base", "\"G\"", false]], "out": "", "row": null, "note": "Строка 4: условие \"G\" in \"GC\" истинно, тело выполняется."}, {"line": 5, "html": "        gc_count <span class=\"tok-op\">=<\/span> <span class=\"tv\"><span class=\"tok-num\">1<\/span><\/span> <span class=\"tok-op\">+<\/span> <span class=\"tok-num\">1<\/span>", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "2", true], ["base", "\"G\"", false]], "out": "", "row": ["G", "2"], "note": "Строка 5: gc_count = 2."}, {"line": 3, "html": "<span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "2", false], ["base", "\"C\"", true]], "out": "", "row": null, "note": "Строка 3: base получает следующее значение, base = \"C\"."}, {"line": 4, "html": "    <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"C\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "2", false], ["base", "\"C\"", false]], "out": "", "row": null, "note": "Строка 4: условие \"C\" in \"GC\" истинно, тело выполняется."}, {"line": 5, "html": "        gc_count <span class=\"tok-op\">=<\/span> <span class=\"tv\"><span class=\"tok-num\">2<\/span><\/span> <span class=\"tok-op\">+<\/span> <span class=\"tok-num\">1<\/span>", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "3", true], ["base", "\"C\"", false]], "out": "", "row": ["C", "3"], "note": "Строка 5: gc_count = 3."}, {"line": 3, "html": "<span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "3", false], ["base", "\"A\"", true]], "out": "", "row": null, "note": "Строка 3: base получает следующее значение, base = \"A\"."}, {"line": 4, "html": "    <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"A\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "3", false], ["base", "\"A\"", false]], "out": "", "row": ["A", "3"], "note": "Строка 4: условие \"A\" in \"GC\" ложно, тело пропускается."}, {"line": 3, "html": "<span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "3", false], ["base", "\"T\"", true]], "out": "", "row": null, "note": "Строка 3: base получает следующее значение, base = \"T\"."}, {"line": 4, "html": "    <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"T\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "3", false], ["base", "\"T\"", false]], "out": "", "row": ["T", "3"], "note": "Строка 4: условие \"T\" in \"GC\" ложно, тело пропускается."}, {"line": 3, "html": "<span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "3", false], ["base", "\"T\"", false]], "out": "", "row": null, "note": "Строка 3: base получает следующее значение, base = \"T\"."}, {"line": 4, "html": "    <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"T\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "3", false], ["base", "\"T\"", false]], "out": "", "row": ["T", "3"], "note": "Строка 4: условие \"T\" in \"GC\" ложно, тело пропускается."}, {"line": 3, "html": "<span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "3", false], ["base", "\"T\"", false]], "out": "", "row": null, "note": "Строка 3: значений больше нет, цикл закончен; base остается \"T\"."}, {"line": 6, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tv\"><span class=\"tok-num\">50.0<\/span><\/span>)", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "3", false], ["base", "\"T\"", false]], "out": "50.0\n", "row": null, "note": "Строка 6: печатается 50.0."}, {"line": 8, "html": "second <span class=\"tok-op\">=<\/span> <span class=\"tok-str\">\"GATTACA\"<\/span>", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "3", false], ["base", "\"T\"", false], ["second", "\"GATTACA\"", true]], "out": "50.0\n", "row": null, "note": "Строка 8: second = \"GATTACA\"."}, {"line": 9, "html": "gc_count <span class=\"tok-op\">=<\/span> <span class=\"tok-num\">0<\/span>", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "0", true], ["base", "\"T\"", false], ["second", "\"GATTACA\"", false]], "out": "50.0\n", "row": null, "note": "Строка 9: gc_count = 0."}, {"line": 10, "html": "<span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GATTACA\"<\/span><\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "0", false], ["base", "\"G\"", true], ["second", "\"GATTACA\"", false]], "out": "50.0\n", "row": null, "note": "Строка 10: base получает первое значение, base = \"G\"."}, {"line": 11, "html": "    <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"G\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"G\"<\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "0", false], ["base", "\"G\"", false], ["second", "\"GATTACA\"", false]], "out": "50.0\n", "row": null, "note": "Строка 11: условие \"G\" in \"G\" истинно, тело выполняется."}, {"line": 12, "html": "        gc_count <span class=\"tok-op\">=<\/span> <span class=\"tv\"><span class=\"tok-num\">0<\/span><\/span> <span class=\"tok-op\">+<\/span> <span class=\"tok-num\">1<\/span>", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "1", true], ["base", "\"G\"", false], ["second", "\"GATTACA\"", false]], "out": "50.0\n", "row": null, "note": "Строка 12: gc_count = 1."}, {"line": 10, "html": "<span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GATTACA\"<\/span><\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "1", false], ["base", "\"A\"", true], ["second", "\"GATTACA\"", false]], "out": "50.0\n", "row": null, "note": "Строка 10: base получает следующее значение, base = \"A\"."}, {"line": 11, "html": "    <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"A\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"G\"<\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "1", false], ["base", "\"A\"", false], ["second", "\"GATTACA\"", false]], "out": "50.0\n", "row": null, "note": "Строка 11: условие \"A\" in \"G\" ложно, тело пропускается."}, {"line": 10, "html": "<span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GATTACA\"<\/span><\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "1", false], ["base", "\"T\"", true], ["second", "\"GATTACA\"", false]], "out": "50.0\n", "row": null, "note": "Строка 10: base получает следующее значение, base = \"T\"."}, {"line": 11, "html": "    <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"T\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"G\"<\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "1", false], ["base", "\"T\"", false], ["second", "\"GATTACA\"", false]], "out": "50.0\n", "row": null, "note": "Строка 11: условие \"T\" in \"G\" ложно, тело пропускается."}, {"line": 10, "html": "<span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GATTACA\"<\/span><\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "1", false], ["base", "\"T\"", false], ["second", "\"GATTACA\"", false]], "out": "50.0\n", "row": null, "note": "Строка 10: base получает следующее значение, base = \"T\"."}, {"line": 11, "html": "    <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"T\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"G\"<\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "1", false], ["base", "\"T\"", false], ["second", "\"GATTACA\"", false]], "out": "50.0\n", "row": null, "note": "Строка 11: условие \"T\" in \"G\" ложно, тело пропускается."}, {"line": 10, "html": "<span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GATTACA\"<\/span><\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "1", false], ["base", "\"A\"", true], ["second", "\"GATTACA\"", false]], "out": "50.0\n", "row": null, "note": "Строка 10: base получает следующее значение, base = \"A\"."}, {"line": 11, "html": "    <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"A\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"G\"<\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "1", false], ["base", "\"A\"", false], ["second", "\"GATTACA\"", false]], "out": "50.0\n", "row": null, "note": "Строка 11: условие \"A\" in \"G\" ложно, тело пропускается."}, {"line": 10, "html": "<span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GATTACA\"<\/span><\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "1", false], ["base", "\"C\"", true], ["second", "\"GATTACA\"", false]], "out": "50.0\n", "row": null, "note": "Строка 10: base получает следующее значение, base = \"C\"."}, {"line": 11, "html": "    <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"C\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"G\"<\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "1", false], ["base", "\"C\"", false], ["second", "\"GATTACA\"", false]], "out": "50.0\n", "row": null, "note": "Строка 11: условие \"C\" in \"G\" ложно, тело пропускается."}, {"line": 10, "html": "<span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GATTACA\"<\/span><\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "1", false], ["base", "\"A\"", true], ["second", "\"GATTACA\"", false]], "out": "50.0\n", "row": null, "note": "Строка 10: base получает следующее значение, base = \"A\"."}, {"line": 11, "html": "    <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"A\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"G\"<\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "1", false], ["base", "\"A\"", false], ["second", "\"GATTACA\"", false]], "out": "50.0\n", "row": null, "note": "Строка 11: условие \"A\" in \"G\" ложно, тело пропускается."}, {"line": 10, "html": "<span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GATTACA\"<\/span><\/span>:", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "1", false], ["base", "\"A\"", false], ["second", "\"GATTACA\"", false]], "out": "50.0\n", "row": null, "note": "Строка 10: значений больше нет, цикл закончен."}, {"line": 13, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tv\"><span class=\"tok-num\">14.3<\/span><\/span>)", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "1", false], ["base", "\"A\"", false], ["second", "\"GATTACA\"", false]], "out": "50.0\n14.3\n", "row": null, "note": "Строка 13: печатается 14.3."}, {"line": 0, "html": "", "vars": [["first", "\"GGCATT\"", false], ["gc_count", "1", false], ["base", "\"A\"", false], ["second", "\"GATTACA\"", false]], "out": "50.0\n14.3\n", "row": null, "note": "Программа закончилась."}]}</script>
+        </article>
+        <article class="example">
+          <h3>Пример 2. Первая функция</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">print_gc.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> print_gc(seq):</span>
+<span class="ln">    gc_count <span class="tok-op">=</span> <span class="tok-num">0</span></span>
+<span class="ln">    <span class="tok-kw">for</span> base <span class="tok-kw">in</span> seq.upper():</span>
+<span class="ln">        <span class="tok-kw">if</span> base <span class="tok-kw">in</span> <span class="tok-str">"GC"</span>:</span>
+<span class="ln">            gc_count <span class="tok-op">=</span> gc_count <span class="tok-op">+</span> <span class="tok-num">1</span></span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-builtin">round</span>(gc_count <span class="tok-op">/</span> <span class="tok-builtin">len</span>(seq) <span class="tok-op">*</span> <span class="tok-num">100</span>, <span class="tok-num">1</span>))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print_gc(<span class="tok-str">"GGCATT"</span>)</span>
+<span class="ln">print_gc(<span class="tok-str">"ggcatt"</span>)</span>
+<span class="ln">print_gc(<span class="tok-str">"GATTACA"</span>)</span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>50.0
+50.0
+28.6</pre></div>
+          </div>
+          <div class="analysis"><p>Строки 1–6 определяют функцию: подсчет записан один раз. Строки 9–11 вызывают ее три раза с разными последовательностями. Метод <code>upper()</code> в строке 3 стоит внутри функции, поэтому строчные буквы обрабатываются при каждом вызове.</p></div>
+          <script type="application/json" class="steps-data">{"file": "print_gc.py", "code": ["<span class=\"tok-kw\">def<\/span> print_gc(seq):", "    gc_count <span class=\"tok-op\">=<\/span> <span class=\"tok-num\">0<\/span>", "    <span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> seq.upper():", "        <span class=\"tok-kw\">if<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "            gc_count <span class=\"tok-op\">=<\/span> gc_count <span class=\"tok-op\">+<\/span> <span class=\"tok-num\">1<\/span>", "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">round<\/span>(gc_count <span class=\"tok-op\">/<\/span> <span class=\"tok-builtin\">len<\/span>(seq) <span class=\"tok-op\">*<\/span> <span class=\"tok-num\">100<\/span>, <span class=\"tok-num\">1<\/span>))", "", "", "print_gc(<span class=\"tok-str\">\"GGCATT\"<\/span>)", "print_gc(<span class=\"tok-str\">\"ggcatt\"<\/span>)", "print_gc(<span class=\"tok-str\">\"GATTACA\"<\/span>)"], "columns": [], "steps": [{"line": 1, "html": "<span class=\"tok-kw\">def<\/span> print_gc(seq):", "vars": [], "out": "", "row": null, "note": "Строка 1: Python запоминает функцию print_gc(); ее тело выполнится при вызове."}, {"line": 9, "html": "print_gc(<span class=\"tok-str\">\"GGCATT\"<\/span>)", "vars": [["seq (в print_gc)", "\"GGCATT\"", true]], "out": "", "row": null, "note": "Строка 9: вызывается print_gc(\"GGCATT\"). Параметр seq получает значение \"GGCATT\"."}, {"line": 2, "html": "    gc_count <span class=\"tok-op\">=<\/span> <span class=\"tok-num\">0<\/span>", "vars": [["seq (в print_gc)", "\"GGCATT\"", false], ["gc_count (в print_gc)", "0", true]], "out": "", "row": null, "note": "Строка 2: gc_count = 0."}, {"line": 3, "html": "    <span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>.upper():", "vars": [["seq (в print_gc)", "\"GGCATT\"", false], ["gc_count (в print_gc)", "0", false], ["base (в print_gc)", "\"G\"", true]], "out": "", "row": null, "note": "Строка 3: base получает первое значение, base = \"G\"."}, {"line": 4, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"G\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["seq (в print_gc)", "\"GGCATT\"", false], ["gc_count (в print_gc)", "0", false], ["base (в print_gc)", "\"G\"", false]], "out": "", "row": null, "note": "Строка 4: условие \"G\" in \"GC\" истинно, тело выполняется."}, {"line": 5, "html": "            gc_count <span class=\"tok-op\">=<\/span> <span class=\"tv\"><span class=\"tok-num\">0<\/span><\/span> <span class=\"tok-op\">+<\/span> <span class=\"tok-num\">1<\/span>", "vars": [["seq (в print_gc)", "\"GGCATT\"", false], ["gc_count (в print_gc)", "1", true], ["base (в print_gc)", "\"G\"", false]], "out": "", "row": null, "note": "Строка 5: gc_count = 1."}, {"line": 3, "html": "    <span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>.upper():", "vars": [["seq (в print_gc)", "\"GGCATT\"", false], ["gc_count (в print_gc)", "1", false], ["base (в print_gc)", "\"G\"", false]], "out": "", "row": null, "note": "Строка 3: base получает следующее значение, base = \"G\"."}, {"line": 4, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"G\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["seq (в print_gc)", "\"GGCATT\"", false], ["gc_count (в print_gc)", "1", false], ["base (в print_gc)", "\"G\"", false]], "out": "", "row": null, "note": "Строка 4: условие \"G\" in \"GC\" истинно, тело выполняется."}, {"line": 5, "html": "            gc_count <span class=\"tok-op\">=<\/span> <span class=\"tv\"><span class=\"tok-num\">1<\/span><\/span> <span class=\"tok-op\">+<\/span> <span class=\"tok-num\">1<\/span>", "vars": [["seq (в print_gc)", "\"GGCATT\"", false], ["gc_count (в print_gc)", "2", true], ["base (в print_gc)", "\"G\"", false]], "out": "", "row": null, "note": "Строка 5: gc_count = 2."}, {"line": 3, "html": "    <span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>.upper():", "vars": [["seq (в print_gc)", "\"GGCATT\"", false], ["gc_count (в print_gc)", "2", false], ["base (в print_gc)", "\"C\"", true]], "out": "", "row": null, "note": "Строка 3: base получает следующее значение, base = \"C\"."}, {"line": 4, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"C\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["seq (в print_gc)", "\"GGCATT\"", false], ["gc_count (в print_gc)", "2", false], ["base (в print_gc)", "\"C\"", false]], "out": "", "row": null, "note": "Строка 4: условие \"C\" in \"GC\" истинно, тело выполняется."}, {"line": 5, "html": "            gc_count <span class=\"tok-op\">=<\/span> <span class=\"tv\"><span class=\"tok-num\">2<\/span><\/span> <span class=\"tok-op\">+<\/span> <span class=\"tok-num\">1<\/span>", "vars": [["seq (в print_gc)", "\"GGCATT\"", false], ["gc_count (в print_gc)", "3", true], ["base (в print_gc)", "\"C\"", false]], "out": "", "row": null, "note": "Строка 5: gc_count = 3."}, {"line": 3, "html": "    <span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>.upper():", "vars": [["seq (в print_gc)", "\"GGCATT\"", false], ["gc_count (в print_gc)", "3", false], ["base (в print_gc)", "\"A\"", true]], "out": "", "row": null, "note": "Строка 3: base получает следующее значение, base = \"A\"."}, {"line": 4, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"A\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["seq (в print_gc)", "\"GGCATT\"", false], ["gc_count (в print_gc)", "3", false], ["base (в print_gc)", "\"A\"", false]], "out": "", "row": null, "note": "Строка 4: условие \"A\" in \"GC\" ложно, тело пропускается."}, {"line": 3, "html": "    <span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>.upper():", "vars": [["seq (в print_gc)", "\"GGCATT\"", false], ["gc_count (в print_gc)", "3", false], ["base (в print_gc)", "\"T\"", true]], "out": "", "row": null, "note": "Строка 3: base получает следующее значение, base = \"T\"."}, {"line": 4, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"T\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["seq (в print_gc)", "\"GGCATT\"", false], ["gc_count (в print_gc)", "3", false], ["base (в print_gc)", "\"T\"", false]], "out": "", "row": null, "note": "Строка 4: условие \"T\" in \"GC\" ложно, тело пропускается."}, {"line": 3, "html": "    <span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>.upper():", "vars": [["seq (в print_gc)", "\"GGCATT\"", false], ["gc_count (в print_gc)", "3", false], ["base (в print_gc)", "\"T\"", false]], "out": "", "row": null, "note": "Строка 3: base получает следующее значение, base = \"T\"."}, {"line": 4, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"T\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["seq (в print_gc)", "\"GGCATT\"", false], ["gc_count (в print_gc)", "3", false], ["base (в print_gc)", "\"T\"", false]], "out": "", "row": null, "note": "Строка 4: условие \"T\" in \"GC\" ложно, тело пропускается."}, {"line": 3, "html": "    <span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GGCATT\"<\/span><\/span>.upper():", "vars": [["seq (в print_gc)", "\"GGCATT\"", false], ["gc_count (в print_gc)", "3", false], ["base (в print_gc)", "\"T\"", false]], "out": "", "row": null, "note": "Строка 3: значений больше нет, цикл закончен."}, {"line": 6, "html": "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tv\"><span class=\"tok-num\">50.0<\/span><\/span>)", "vars": [["seq (в print_gc)", "\"GGCATT\"", false], ["gc_count (в print_gc)", "3", false], ["base (в print_gc)", "\"T\"", false]], "out": "50.0\n", "row": null, "note": "Строка 6: печатается 50.0. Тело функции print_gc() закончилось. Выполнение возвращается в строку 9."}, {"line": 10, "html": "print_gc(<span class=\"tok-str\">\"ggcatt\"<\/span>)", "vars": [["seq (в print_gc)", "\"ggcatt\"", true]], "out": "50.0\n", "row": null, "note": "Строка 10: вызывается print_gc(\"ggcatt\"). Параметр seq получает значение \"ggcatt\"."}, {"line": 2, "html": "    gc_count <span class=\"tok-op\">=<\/span> <span class=\"tok-num\">0<\/span>", "vars": [["seq (в print_gc)", "\"ggcatt\"", false], ["gc_count (в print_gc)", "0", true]], "out": "50.0\n", "row": null, "note": "Строка 2: gc_count = 0."}, {"line": 3, "html": "    <span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"ggcatt\"<\/span><\/span>.upper():", "vars": [["seq (в print_gc)", "\"ggcatt\"", false], ["gc_count (в print_gc)", "0", false], ["base (в print_gc)", "\"G\"", true]], "out": "50.0\n", "row": null, "note": "Строка 3: base получает первое значение, base = \"G\"."}, {"line": 4, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"G\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["seq (в print_gc)", "\"ggcatt\"", false], ["gc_count (в print_gc)", "0", false], ["base (в print_gc)", "\"G\"", false]], "out": "50.0\n", "row": null, "note": "Строка 4: условие \"G\" in \"GC\" истинно, тело выполняется."}, {"line": 5, "html": "            gc_count <span class=\"tok-op\">=<\/span> <span class=\"tv\"><span class=\"tok-num\">0<\/span><\/span> <span class=\"tok-op\">+<\/span> <span class=\"tok-num\">1<\/span>", "vars": [["seq (в print_gc)", "\"ggcatt\"", false], ["gc_count (в print_gc)", "1", true], ["base (в print_gc)", "\"G\"", false]], "out": "50.0\n", "row": null, "note": "Строка 5: gc_count = 1."}, {"line": 3, "html": "    <span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"ggcatt\"<\/span><\/span>.upper():", "vars": [["seq (в print_gc)", "\"ggcatt\"", false], ["gc_count (в print_gc)", "1", false], ["base (в print_gc)", "\"G\"", false]], "out": "50.0\n", "row": null, "note": "Строка 3: base получает следующее значение, base = \"G\"."}, {"line": 4, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"G\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["seq (в print_gc)", "\"ggcatt\"", false], ["gc_count (в print_gc)", "1", false], ["base (в print_gc)", "\"G\"", false]], "out": "50.0\n", "row": null, "note": "Строка 4: условие \"G\" in \"GC\" истинно, тело выполняется."}, {"line": 5, "html": "            gc_count <span class=\"tok-op\">=<\/span> <span class=\"tv\"><span class=\"tok-num\">1<\/span><\/span> <span class=\"tok-op\">+<\/span> <span class=\"tok-num\">1<\/span>", "vars": [["seq (в print_gc)", "\"ggcatt\"", false], ["gc_count (в print_gc)", "2", true], ["base (в print_gc)", "\"G\"", false]], "out": "50.0\n", "row": null, "note": "Строка 5: gc_count = 2."}, {"line": 3, "html": "    <span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"ggcatt\"<\/span><\/span>.upper():", "vars": [["seq (в print_gc)", "\"ggcatt\"", false], ["gc_count (в print_gc)", "2", false], ["base (в print_gc)", "\"C\"", true]], "out": "50.0\n", "row": null, "note": "Строка 3: base получает следующее значение, base = \"C\"."}, {"line": 4, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"C\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["seq (в print_gc)", "\"ggcatt\"", false], ["gc_count (в print_gc)", "2", false], ["base (в print_gc)", "\"C\"", false]], "out": "50.0\n", "row": null, "note": "Строка 4: условие \"C\" in \"GC\" истинно, тело выполняется."}, {"line": 5, "html": "            gc_count <span class=\"tok-op\">=<\/span> <span class=\"tv\"><span class=\"tok-num\">2<\/span><\/span> <span class=\"tok-op\">+<\/span> <span class=\"tok-num\">1<\/span>", "vars": [["seq (в print_gc)", "\"ggcatt\"", false], ["gc_count (в print_gc)", "3", true], ["base (в print_gc)", "\"C\"", false]], "out": "50.0\n", "row": null, "note": "Строка 5: gc_count = 3."}, {"line": 3, "html": "    <span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"ggcatt\"<\/span><\/span>.upper():", "vars": [["seq (в print_gc)", "\"ggcatt\"", false], ["gc_count (в print_gc)", "3", false], ["base (в print_gc)", "\"A\"", true]], "out": "50.0\n", "row": null, "note": "Строка 3: base получает следующее значение, base = \"A\"."}, {"line": 4, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"A\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["seq (в print_gc)", "\"ggcatt\"", false], ["gc_count (в print_gc)", "3", false], ["base (в print_gc)", "\"A\"", false]], "out": "50.0\n", "row": null, "note": "Строка 4: условие \"A\" in \"GC\" ложно, тело пропускается."}, {"line": 3, "html": "    <span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"ggcatt\"<\/span><\/span>.upper():", "vars": [["seq (в print_gc)", "\"ggcatt\"", false], ["gc_count (в print_gc)", "3", false], ["base (в print_gc)", "\"T\"", true]], "out": "50.0\n", "row": null, "note": "Строка 3: base получает следующее значение, base = \"T\"."}, {"line": 4, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"T\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["seq (в print_gc)", "\"ggcatt\"", false], ["gc_count (в print_gc)", "3", false], ["base (в print_gc)", "\"T\"", false]], "out": "50.0\n", "row": null, "note": "Строка 4: условие \"T\" in \"GC\" ложно, тело пропускается."}, {"line": 3, "html": "    <span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"ggcatt\"<\/span><\/span>.upper():", "vars": [["seq (в print_gc)", "\"ggcatt\"", false], ["gc_count (в print_gc)", "3", false], ["base (в print_gc)", "\"T\"", false]], "out": "50.0\n", "row": null, "note": "Строка 3: base получает следующее значение, base = \"T\"."}, {"line": 4, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"T\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["seq (в print_gc)", "\"ggcatt\"", false], ["gc_count (в print_gc)", "3", false], ["base (в print_gc)", "\"T\"", false]], "out": "50.0\n", "row": null, "note": "Строка 4: условие \"T\" in \"GC\" ложно, тело пропускается."}, {"line": 3, "html": "    <span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"ggcatt\"<\/span><\/span>.upper():", "vars": [["seq (в print_gc)", "\"ggcatt\"", false], ["gc_count (в print_gc)", "3", false], ["base (в print_gc)", "\"T\"", false]], "out": "50.0\n", "row": null, "note": "Строка 3: значений больше нет, цикл закончен."}, {"line": 6, "html": "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tv\"><span class=\"tok-num\">50.0<\/span><\/span>)", "vars": [["seq (в print_gc)", "\"ggcatt\"", false], ["gc_count (в print_gc)", "3", false], ["base (в print_gc)", "\"T\"", false]], "out": "50.0\n50.0\n", "row": null, "note": "Строка 6: печатается 50.0. Тело функции print_gc() закончилось. Выполнение возвращается в строку 10."}, {"line": 11, "html": "print_gc(<span class=\"tok-str\">\"GATTACA\"<\/span>)", "vars": [["seq (в print_gc)", "\"GATTACA\"", true]], "out": "50.0\n50.0\n", "row": null, "note": "Строка 11: вызывается print_gc(\"GATTACA\"). Параметр seq получает значение \"GATTACA\"."}, {"line": 2, "html": "    gc_count <span class=\"tok-op\">=<\/span> <span class=\"tok-num\">0<\/span>", "vars": [["seq (в print_gc)", "\"GATTACA\"", false], ["gc_count (в print_gc)", "0", true]], "out": "50.0\n50.0\n", "row": null, "note": "Строка 2: gc_count = 0."}, {"line": 3, "html": "    <span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GATTACA\"<\/span><\/span>.upper():", "vars": [["seq (в print_gc)", "\"GATTACA\"", false], ["gc_count (в print_gc)", "0", false], ["base (в print_gc)", "\"G\"", true]], "out": "50.0\n50.0\n", "row": null, "note": "Строка 3: base получает первое значение, base = \"G\"."}, {"line": 4, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"G\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["seq (в print_gc)", "\"GATTACA\"", false], ["gc_count (в print_gc)", "0", false], ["base (в print_gc)", "\"G\"", false]], "out": "50.0\n50.0\n", "row": null, "note": "Строка 4: условие \"G\" in \"GC\" истинно, тело выполняется."}, {"line": 5, "html": "            gc_count <span class=\"tok-op\">=<\/span> <span class=\"tv\"><span class=\"tok-num\">0<\/span><\/span> <span class=\"tok-op\">+<\/span> <span class=\"tok-num\">1<\/span>", "vars": [["seq (в print_gc)", "\"GATTACA\"", false], ["gc_count (в print_gc)", "1", true], ["base (в print_gc)", "\"G\"", false]], "out": "50.0\n50.0\n", "row": null, "note": "Строка 5: gc_count = 1."}, {"line": 3, "html": "    <span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GATTACA\"<\/span><\/span>.upper():", "vars": [["seq (в print_gc)", "\"GATTACA\"", false], ["gc_count (в print_gc)", "1", false], ["base (в print_gc)", "\"A\"", true]], "out": "50.0\n50.0\n", "row": null, "note": "Строка 3: base получает следующее значение, base = \"A\"."}, {"line": 4, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"A\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["seq (в print_gc)", "\"GATTACA\"", false], ["gc_count (в print_gc)", "1", false], ["base (в print_gc)", "\"A\"", false]], "out": "50.0\n50.0\n", "row": null, "note": "Строка 4: условие \"A\" in \"GC\" ложно, тело пропускается."}, {"line": 3, "html": "    <span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GATTACA\"<\/span><\/span>.upper():", "vars": [["seq (в print_gc)", "\"GATTACA\"", false], ["gc_count (в print_gc)", "1", false], ["base (в print_gc)", "\"T\"", true]], "out": "50.0\n50.0\n", "row": null, "note": "Строка 3: base получает следующее значение, base = \"T\"."}, {"line": 4, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"T\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["seq (в print_gc)", "\"GATTACA\"", false], ["gc_count (в print_gc)", "1", false], ["base (в print_gc)", "\"T\"", false]], "out": "50.0\n50.0\n", "row": null, "note": "Строка 4: условие \"T\" in \"GC\" ложно, тело пропускается."}, {"line": 3, "html": "    <span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GATTACA\"<\/span><\/span>.upper():", "vars": [["seq (в print_gc)", "\"GATTACA\"", false], ["gc_count (в print_gc)", "1", false], ["base (в print_gc)", "\"T\"", false]], "out": "50.0\n50.0\n", "row": null, "note": "Строка 3: base получает следующее значение, base = \"T\"."}, {"line": 4, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"T\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["seq (в print_gc)", "\"GATTACA\"", false], ["gc_count (в print_gc)", "1", false], ["base (в print_gc)", "\"T\"", false]], "out": "50.0\n50.0\n", "row": null, "note": "Строка 4: условие \"T\" in \"GC\" ложно, тело пропускается."}, {"line": 3, "html": "    <span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GATTACA\"<\/span><\/span>.upper():", "vars": [["seq (в print_gc)", "\"GATTACA\"", false], ["gc_count (в print_gc)", "1", false], ["base (в print_gc)", "\"A\"", true]], "out": "50.0\n50.0\n", "row": null, "note": "Строка 3: base получает следующее значение, base = \"A\"."}, {"line": 4, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"A\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["seq (в print_gc)", "\"GATTACA\"", false], ["gc_count (в print_gc)", "1", false], ["base (в print_gc)", "\"A\"", false]], "out": "50.0\n50.0\n", "row": null, "note": "Строка 4: условие \"A\" in \"GC\" ложно, тело пропускается."}, {"line": 3, "html": "    <span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GATTACA\"<\/span><\/span>.upper():", "vars": [["seq (в print_gc)", "\"GATTACA\"", false], ["gc_count (в print_gc)", "1", false], ["base (в print_gc)", "\"C\"", true]], "out": "50.0\n50.0\n", "row": null, "note": "Строка 3: base получает следующее значение, base = \"C\"."}, {"line": 4, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"C\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["seq (в print_gc)", "\"GATTACA\"", false], ["gc_count (в print_gc)", "1", false], ["base (в print_gc)", "\"C\"", false]], "out": "50.0\n50.0\n", "row": null, "note": "Строка 4: условие \"C\" in \"GC\" истинно, тело выполняется."}, {"line": 5, "html": "            gc_count <span class=\"tok-op\">=<\/span> <span class=\"tv\"><span class=\"tok-num\">1<\/span><\/span> <span class=\"tok-op\">+<\/span> <span class=\"tok-num\">1<\/span>", "vars": [["seq (в print_gc)", "\"GATTACA\"", false], ["gc_count (в print_gc)", "2", true], ["base (в print_gc)", "\"C\"", false]], "out": "50.0\n50.0\n", "row": null, "note": "Строка 5: gc_count = 2."}, {"line": 3, "html": "    <span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GATTACA\"<\/span><\/span>.upper():", "vars": [["seq (в print_gc)", "\"GATTACA\"", false], ["gc_count (в print_gc)", "2", false], ["base (в print_gc)", "\"A\"", true]], "out": "50.0\n50.0\n", "row": null, "note": "Строка 3: base получает следующее значение, base = \"A\"."}, {"line": 4, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"A\"<\/span><\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"GC\"<\/span>:", "vars": [["seq (в print_gc)", "\"GATTACA\"", false], ["gc_count (в print_gc)", "2", false], ["base (в print_gc)", "\"A\"", false]], "out": "50.0\n50.0\n", "row": null, "note": "Строка 4: условие \"A\" in \"GC\" ложно, тело пропускается."}, {"line": 3, "html": "    <span class=\"tok-kw\">for<\/span> base <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"GATTACA\"<\/span><\/span>.upper():", "vars": [["seq (в print_gc)", "\"GATTACA\"", false], ["gc_count (в print_gc)", "2", false], ["base (в print_gc)", "\"A\"", false]], "out": "50.0\n50.0\n", "row": null, "note": "Строка 3: значений больше нет, цикл закончен."}, {"line": 6, "html": "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tv\"><span class=\"tok-num\">28.6<\/span><\/span>)", "vars": [["seq (в print_gc)", "\"GATTACA\"", false], ["gc_count (в print_gc)", "2", false], ["base (в print_gc)", "\"A\"", false]], "out": "50.0\n50.0\n28.6\n", "row": null, "note": "Строка 6: печатается 28.6. Тело функции print_gc() закончилось. Выполнение возвращается в строку 11."}, {"line": 0, "html": "", "vars": [["seq (в print_gc)", "—", false], ["gc_count (в print_gc)", "—", false], ["base (в print_gc)", "—", false]], "out": "50.0\n50.0\n28.6\n", "row": null, "note": "Программа закончилась."}]}</script>
+        </article>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Добавьте в конец программы четвертый вызов <code>print_gc("CCCC")</code> и запустите: в выводе должна появиться строка <code>100.0</code>.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">print_gc.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> print_gc(seq):</span>
+<span class="ln">    gc_count <span class="tok-op">=</span> <span class="tok-num">0</span></span>
+<span class="ln">    <span class="tok-kw">for</span> base <span class="tok-kw">in</span> seq.upper():</span>
+<span class="ln">        <span class="tok-kw">if</span> base <span class="tok-kw">in</span> <span class="tok-str">"GC"</span>:</span>
+<span class="ln">            gc_count <span class="tok-op">=</span> gc_count <span class="tok-op">+</span> <span class="tok-num">1</span></span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-builtin">round</span>(gc_count <span class="tok-op">/</span> <span class="tok-builtin">len</span>(seq) <span class="tok-op">*</span> <span class="tok-num">100</span>, <span class="tok-num">1</span>))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print_gc(<span class="tok-str">"GGCATT"</span>)</span>
+<span class="ln">print_gc(<span class="tok-str">"ggcatt"</span>)</span>
+<span class="ln">print_gc(<span class="tok-str">"GATTACA"</span>)</span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>50.0
+50.0
+28.6</pre></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="subsection" id="s2">
+        <h2>2. Определение и вызов</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>Определение функции состоит из заголовка и тела. Заголовок начинается словом <code>def</code>, за ним идут имя функции, круглые скобки и двоеточие. В скобках записывают имя, под которым функция получит данные; если данные не нужны, скобки остаются пустыми. Тело функции пишется под заголовком с отступом в четыре пробела, как тело цикла; в схеме оно обозначено многоточием.</p>
+        <div class="code-block"><span class="code-label">Схема</span><pre><code><span class="ln"><span class="tok-kw">def</span> имя(данные):</span>
+<span class="ln">    …</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">имя(значение)</span></code></pre></div>
+        <p>Вызов функции записывают ее именем и скобками, в скобках стоит значение. Имя в скобках заголовка называют параметром, а значение в скобках вызова аргументом; подробно о них на странице 02. Имена функций записывают так же, как имена переменных: по PEP 8 строчными буквами через подчеркивание, и имя говорит, что функция делает.</p>
+        <p class="rule">Инструкция <code>def</code> создает функцию и запоминает ее имя, но тело не выполняет. Тело выполняется при каждом вызове. После последней строки тела выполнение возвращается в строку вызова и идет дальше.</p>
+        <p class="th-full">По рекомендациям PEP 8 определение функции отделяют от остального кода двумя пустыми строками. На работу программы пустые строки не влияют.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 3. Порядок выполнения</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">order.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> print_report():</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-str">"длина: 7"</span>)  <span class="tok-out"># → длина: 7</span></span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-str">"GC: 28.6"</span>)  <span class="tok-out"># → GC: 28.6</span></span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-str">"начало"</span>)        <span class="tok-out"># → начало</span></span>
+<span class="ln">print_report()</span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-str">"конец"</span>)         <span class="tok-out"># → конец</span></span></code></pre></div>
+            <div class="output-block predict"><span class="output-label">Вывод</span><pre>начало
+длина: 7
+GC: 28.6
+конец</pre></div>
+          </div>
+          <div class="analysis"><p>Строки 1–3 только создают функцию, поэтому первой печатается строка «начало». Вызов в строке 7 выполняет тело, обе его строки печатают, затем выполнение возвращается в строку 7 и переходит к строке 8.</p></div>
+          <script type="application/json" class="steps-data">{"file": "order.py", "code": ["<span class=\"tok-kw\">def<\/span> print_report():", "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tok-str\">\"длина: 7\"<\/span>)  ", "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tok-str\">\"GC: 28.6\"<\/span>)  ", "", "", "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-str\">\"начало\"<\/span>)        ", "print_report()", "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-str\">\"конец\"<\/span>)         "], "columns": [], "steps": [{"line": 1, "html": "<span class=\"tok-kw\">def<\/span> print_report():", "vars": [], "out": "", "row": null, "note": "Строка 1: Python запоминает функцию print_report(); ее тело выполнится при вызове."}, {"line": 6, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-str\">\"начало\"<\/span>)        ", "vars": [], "out": "начало\n", "row": null, "note": "Строка 6: печатается начало."}, {"line": 7, "html": "print_report()", "vars": [], "out": "начало\n", "row": null, "note": "Строка 7: вызывается print_report(). Выполнение переходит в тело функции."}, {"line": 2, "html": "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tok-str\">\"длина: 7\"<\/span>)  ", "vars": [], "out": "начало\nдлина: 7\n", "row": null, "note": "Строка 2: печатается длина: 7."}, {"line": 3, "html": "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tok-str\">\"GC: 28.6\"<\/span>)  ", "vars": [], "out": "начало\nдлина: 7\nGC: 28.6\n", "row": null, "note": "Строка 3: печатается GC: 28.6. Тело функции print_report() закончилось. Выполнение возвращается в строку 7."}, {"line": 8, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-str\">\"конец\"<\/span>)         ", "vars": [], "out": "начало\nдлина: 7\nGC: 28.6\nконец\n", "row": null, "note": "Строка 8: печатается конец."}, {"line": 0, "html": "", "vars": [], "out": "начало\nдлина: 7\nGC: 28.6\nконец\n", "row": null, "note": "Программа закончилась."}]}</script>
+        </article>
+        <div class="mistake">
+          <p class="mistake-caption">Типичная ошибка: вызов выше определения</p>
+          <div class="code-block code-wrong"><span class="code-label">Неверно: вызов до def</span><pre><code><span class="ln">print_report()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-kw">def</span> print_report():</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-str">"длина: 7"</span>)</span></code></pre></div>
+          <div class="code-block code-right"><span class="code-label">Верно</span><pre><code><span class="ln"><span class="tok-kw">def</span> print_report():</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-str">"длина: 7"</span>)  <span class="tok-out"># → длина: 7</span></span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print_report()</span></code></pre></div>
+          <p>Имя функции появляется, только когда выполнена инструкция <code>def</code>. Вызов выше определения останавливает программу ошибкой <code>NameError</code>: имя <code>print_report</code> еще не определено.</p>
+        </div>
+        <div class="mistake th-full">
+          <p class="mistake-caption">Типичная ошибка: вызов без скобок</p>
+          <div class="code-block code-wrong"><span class="code-label">Неверно: нет скобок</span><pre><code><span class="ln"><span class="tok-builtin">print</span>(<span class="tok-str">"начало"</span>)  <span class="tok-out"># → начало</span></span>
+<span class="ln">print_report</span></code></pre></div>
+          <div class="code-block code-right"><span class="code-label">Верно</span><pre><code><span class="ln"><span class="tok-builtin">print</span>(<span class="tok-str">"начало"</span>)  <span class="tok-out"># → начало</span></span>
+<span class="ln">print_report()</span></code></pre></div>
+          <p>Имя без скобок функцию не вызывает: программа работает без ошибки, но тело не выполняется, и строки отчета не печатаются.</p>
+        </div>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Добавьте после строки <code>print("конец")</code> еще один вызов <code>print_report()</code> и запустите: две строки отчета должны напечататься второй раз, после слова «конец».</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">order.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> print_report():</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-str">"длина: 7"</span>)  <span class="tok-out"># → длина: 7</span></span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-str">"GC: 28.6"</span>)  <span class="tok-out"># → GC: 28.6</span></span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-str">"начало"</span>)        <span class="tok-out"># → начало</span></span>
+<span class="ln">print_report()</span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-str">"конец"</span>)         <span class="tok-out"># → конец</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>начало
+длина: 7
+GC: 28.6
+конец</pre></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="subsection" id="s3">
+        <h2>3. Функция вызывает функцию</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>В теле функции можно вызывать другие функции: встроенные, как <code>print()</code> и <code>len()</code>, и свои. Когда в теле встречается вызов, выполнение уходит в тело вызванной функции, а после ее последней строки возвращается обратно и продолжается со следующей строки.</p>
+        <p class="rule">К моменту вызова должны быть определены и функция, которую вызывают, и та, что вызывается из ее тела. Порядок определений между собой не важен: тело выполняется только при вызове, а вызов стоит ниже обоих определений.</p>
+        <p class="th-full">Так большую работу раскладывают на части: одна функция умеет обработать один элемент, другая перебирает элементы и поручает каждый первой. К этому приему практика вернется на странице 05.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 4. Вызов из тела другой функции</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">nested.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> print_line(seq):</span>
+<span class="ln">    <span class="tok-builtin">print</span>(seq, <span class="tok-builtin">len</span>(seq))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-kw">def</span> print_both():</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-str">"пара:"</span>)  <span class="tok-out"># → пара:</span></span>
+<span class="ln">    print_line(<span class="tok-str">"GGC"</span>)</span>
+<span class="ln">    print_line(<span class="tok-str">"ATTA"</span>)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print_both()</span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-str">"готово"</span>)     <span class="tok-out"># → готово</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>пара:
+GGC 3
+ATTA 4
+готово</pre></div>
+          </div>
+          <div class="analysis"><p>Вызов в строке 11 выполняет тело <code>print_both()</code>. Строка 7 уходит в <code>print_line()</code>, та печатает первую последовательность и ее длину, и выполнение возвращается в строку 7, а затем идет к строке 8. После второго вызова <code>print_line()</code> тело <code>print_both()</code> заканчивается, и строка 12 печатает «готово».</p></div>
+          <script type="application/json" class="steps-data">{"file": "nested.py", "code": ["<span class=\"tok-kw\">def<\/span> print_line(seq):", "    <span class=\"tok-builtin\">print<\/span>(seq, <span class=\"tok-builtin\">len<\/span>(seq))", "", "", "<span class=\"tok-kw\">def<\/span> print_both():", "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tok-str\">\"пара:\"<\/span>)  ", "    print_line(<span class=\"tok-str\">\"GGC\"<\/span>)", "    print_line(<span class=\"tok-str\">\"ATTA\"<\/span>)", "", "", "print_both()", "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-str\">\"готово\"<\/span>)     "], "columns": [], "steps": [{"line": 1, "html": "<span class=\"tok-kw\">def<\/span> print_line(seq):", "vars": [], "out": "", "row": null, "note": "Строка 1: Python запоминает функцию print_line(); ее тело выполнится при вызове."}, {"line": 5, "html": "<span class=\"tok-kw\">def<\/span> print_both():", "vars": [], "out": "", "row": null, "note": "Строка 5: Python запоминает функцию print_both(); ее тело выполнится при вызове."}, {"line": 11, "html": "print_both()", "vars": [], "out": "", "row": null, "note": "Строка 11: вызывается print_both(). Выполнение переходит в тело функции."}, {"line": 6, "html": "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tok-str\">\"пара:\"<\/span>)  ", "vars": [], "out": "пара:\n", "row": null, "note": "Строка 6: печатается пара:."}, {"line": 7, "html": "    print_line(<span class=\"tok-str\">\"GGC\"<\/span>)", "vars": [["seq (в print_line)", "\"GGC\"", true]], "out": "пара:\n", "row": null, "note": "Строка 7: вызывается print_line(\"GGC\"). Параметр seq получает значение \"GGC\"."}, {"line": 2, "html": "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tv\"><span class=\"tok-str\">\"GGC\"<\/span><\/span>, <span class=\"tv\"><span class=\"tok-num\">3<\/span><\/span>)", "vars": [["seq (в print_line)", "\"GGC\"", false]], "out": "пара:\nGGC 3\n", "row": null, "note": "Строка 2: печатается GGC 3. Тело функции print_line() закончилось. Выполнение возвращается в строку 7."}, {"line": 8, "html": "    print_line(<span class=\"tok-str\">\"ATTA\"<\/span>)", "vars": [["seq (в print_line)", "\"ATTA\"", true]], "out": "пара:\nGGC 3\n", "row": null, "note": "Строка 8: вызывается print_line(\"ATTA\"). Параметр seq получает значение \"ATTA\"."}, {"line": 2, "html": "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tv\"><span class=\"tok-str\">\"ATTA\"<\/span><\/span>, <span class=\"tv\"><span class=\"tok-num\">4<\/span><\/span>)", "vars": [["seq (в print_line)", "\"ATTA\"", false]], "out": "пара:\nGGC 3\nATTA 4\n", "row": null, "note": "Строка 2: печатается ATTA 4. Тело функции print_line() закончилось. Выполнение возвращается в строку 8."}, {"line": 8, "html": "    print_line(<span class=\"tok-str\">\"ATTA\"<\/span>)", "vars": [], "out": "пара:\nGGC 3\nATTA 4\n", "row": null, "note": "Строка 8: вызов print_line() закончен. Тело функции print_both() закончилось. Выполнение возвращается в строку 11."}, {"line": 12, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-str\">\"готово\"<\/span>)     ", "vars": [], "out": "пара:\nGGC 3\nATTA 4\nготово\n", "row": null, "note": "Строка 12: печатается готово."}, {"line": 0, "html": "", "vars": [["seq (в print_line)", "—", false]], "out": "пара:\nGGC 3\nATTA 4\nготово\n", "row": null, "note": "Программа закончилась."}]}</script>
+        </article>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Поменяйте местами строки 7 и 8 и запустите: последовательность <code>ATTA</code> должна напечататься раньше, чем <code>GGC</code>.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">nested.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> print_line(seq):</span>
+<span class="ln">    <span class="tok-builtin">print</span>(seq, <span class="tok-builtin">len</span>(seq))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-kw">def</span> print_both():</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-str">"пара:"</span>)  <span class="tok-out"># → пара:</span></span>
+<span class="ln">    print_line(<span class="tok-str">"GGC"</span>)</span>
+<span class="ln">    print_line(<span class="tok-str">"ATTA"</span>)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print_both()</span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-str">"готово"</span>)     <span class="tok-out"># → готово</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>пара:
+GGC 3
+ATTA 4
+готово</pre></div>
+          </div>
+        </div>
+
+        <div class="step step-task">Задача</div>
+        <div class="level-tabs ex-variants" id="ex-1" data-exercise="ex-1">
+          <div class="tabs-list" role="tablist" aria-label="Уровень упражнения">
+            <button class="tab" type="button" role="tab" id="ex-1-tab-basic" aria-controls="ex-1-basic" data-level="basic" data-task="t7_01_1_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-medium" aria-controls="ex-1-medium" data-level="medium" data-task="t7_01_1_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-advanced" aria-controls="ex-1-advanced" data-level="advanced" data-task="t7_01_1_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-1-basic" role="tabpanel" aria-labelledby="ex-1-tab-basic">
+            <div class="panel-head"><p class="panel-note">Повторить разобранное в примере.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="basic"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-basic-task" data-level="exercise" data-variant="basic">
+              <h3>Упражнение 7.1.1. Число букв A и T</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Определите функцию <code>print_at(seq)</code>, которая печатает, сколько в последовательности <code>seq</code> букв A и T вместе. Программа читает три последовательности и вызывает функцию для каждой.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Три строки: последовательности из букв A, C, G, T длиной от 1 до 1000.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Три целых числа, каждое на отдельной строке.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">GATTACA<br>GGCC<br>AT</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">5<br>0<br>2</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В <code>GATTACA</code> три буквы A и две буквы T, всего 5. В <code>GGCC</code> таких букв нет, в <code>AT</code> их две.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>GATTACA
+GGCC
+AT</pre></td><td><pre>5
+0
+2</pre></td></tr>
+                <tr><td><pre>A
+T
+C</pre></td><td><pre>1
+1
+0</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Число букв A и T вместе с числом G и C описывает состав последовательности. Подсчет нужен для трех строк, поэтому его записывают один раз в теле функции и вызывают трижды.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Нуклеотид</strong> — звено цепи ДНК или РНК; в записи последовательности ДНК это одна из букв A, C, G, T.</li>
+                  <li><strong>Определение функции</strong> — инструкция <code>def</code> с именем, скобками и двоеточием; под ней с отступом идет тело.</li>
+                  <li><strong>Вызов функции</strong> — имя функции и скобки с данными; при вызове выполняется тело функции.</li>
+                  <li><strong>Метод <code>count()</code></strong> — возвращает число вхождений подстроки в строку.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Заголовок функции: <code>def print_at(seq):</code>. Тело пишется с отступом.</li><li>В теле сложите <code>seq.count("A")</code> и <code>seq.count("T")</code> и напечатайте сумму.</li><li>Ниже определения, без отступа, вызовите функцию три раза: аргументом служит прочитанная строка.</li><li>Сверьтесь с примером: для ввода <code>GATTACA</code>, <code>GGCC</code>, <code>AT</code> программа печатает <code>5</code>, <code>0</code>, <code>2</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_01_1_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-medium" role="tabpanel" aria-labelledby="ex-1-tab-medium">
+            <div class="panel-head"><p class="panel-note">Применить самостоятельно.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="medium"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-medium-task" data-level="exercise" data-variant="medium">
+              <h3>Упражнение 7.1.1. Длина и буквы G и C</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Определите функцию <code>print_stats(seq)</code>, которая печатает в одной строке через пробел длину последовательности <code>seq</code> и число букв G и C вместе. Буквы могут быть строчными и заглавными: считайте их без учета регистра. В первой строке ввода записано число последовательностей, дальше идут сами последовательности. Вызовите функцию для каждой.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>В первой строке целое число <code>n</code> от 1 до 100. В следующих <code>n</code> строках последовательности из букв A, C, G, T в любом регистре, длиной от 1 до 1000.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p><code>n</code> строк: длина и число букв G и C через пробел.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">2<br>ggcATT<br>AT</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">6 3<br>2 0</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В <code>ggcATT</code> шесть букв, из них G, G и C дают 3. В <code>AT</code> две буквы, букв G и C нет.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>2
+ggcATT
+AT</pre></td><td><pre>6 3
+2 0</pre></td></tr>
+                <tr><td><pre>1
+G</pre></td><td><pre>1 1</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Прибор может записать одну и ту же последовательность строчными или заглавными буквами. Чтобы счет не зависел от регистра, строку приводят к одному регистру внутри функции: тогда это не нужно повторять перед каждым вызовом.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Нуклеотид</strong> — звено цепи ДНК или РНК; в записи последовательности ДНК это одна из букв A, C, G, T.</li>
+                  <li><strong>Определение функции</strong> — инструкция <code>def</code> с именем, скобками и двоеточием; под ней с отступом идет тело.</li>
+                  <li><strong>Вызов функции</strong> — имя функции и скобки с данными; при вызове выполняется тело функции.</li>
+                  <li><strong>Метод <code>upper()</code></strong> — возвращает копию строки заглавными буквами.</li>
+                  <li><strong>Метод <code>count()</code></strong> — возвращает число вхождений подстроки в строку.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Приведите строку к заглавным буквам в теле функции, а не перед вызовом.</li><li>Число вызовов задает первая строка ввода: прочитайте ее как целое число и повторите вызов в цикле.</li><li>Сверьтесь с примером: для ввода <code>2</code>, <code>ggcATT</code>, <code>AT</code> программа печатает <code>6 3</code>, <code>2 0</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_01_1_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-advanced" role="tabpanel" aria-labelledby="ex-1-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Нужно придумать, как применить изученное.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="advanced"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-advanced-task" data-level="exercise" data-variant="advanced">
+              <h3>Упражнение 7.1.1. Разметка кодонов</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Последовательность читают кодонами: тройками букв подряд, начиная с первой буквы. Неполная тройка в конце отбрасывается. Определите две функции. Функция <code>print_codon(codon)</code> печатает кодон и через пробел его метку: <code>start</code> для ATG, <code>stop</code> для TAA, TAG и TGA, знак <code>-</code> для остальных. Функция <code>print_codons(seq)</code> делит последовательность на кодоны и для каждого вызывает <code>print_codon()</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: последовательность из букв A, C, G, T длиной от 3 до 300.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>По строке на каждый полный кодон: кодон и метка через пробел.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">ATGGCCTAAGA</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">ATG start<br>GCC -<br>TAA stop</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Строка делится на тройки <code>ATG</code>, <code>GCC</code>, <code>TAA</code>; две последние буквы <code>GA</code> тройку не образуют и отбрасываются.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>ATGGCCTAAGA</pre></td><td><pre>ATG start
+GCC -
+TAA stop</pre></td></tr>
+                <tr><td><pre>ATG</pre></td><td><pre>ATG start</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Ген читается тройками букв. Одна функция умеет подписать один кодон, вторая режет строку на кодоны и поручает подпись первой. Так каждая функция делает одно дело.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Кодон</strong> — три подряд идущие буквы, которые читаются вместе; кодоны берут подряд от начала рамки считывания, без перекрытия.</li>
+                  <li><strong>Старт-кодон</strong> — кодон ATG, с которого начинается чтение гена.</li>
+                  <li><strong>Стоп-кодон</strong> — кодон TAA, TAG или TGA, на котором чтение гена заканчивается.</li>
+                  <li><strong>Вызов функции</strong> — имя функции и скобки с данными; при вызове выполняется тело функции.</li>
+                  <li><strong>Срез <code>seq[i:i + k]</code></strong> — подстрока длины k, которая начинается в позиции i.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Начала кодонов: 0, 3, 6 и так далее. Последнее начало должно оставлять после себя три буквы.</li><li>Сравнивайте кодон целиком с каждым из трех стоп-кодонов: проверка <code>codon in "TAATAGTGA"</code> примет за стоп-кодон и тройку AAT.</li><li>Сверьтесь с примером: для ввода <code>ATGGCCTAAGA</code> программа печатает <code>ATG start</code>, <code>GCC -</code>, <code>TAA stop</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_01_1_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="step step-star">Задача со звездочкой</div>
+        <p class="star-intro">Необязательная задача, в зачет не входит. За решение дается дополнительный опыт в игровом режиме.</p>
+        <div class="level-tabs star-variants" id="ex-star" data-star="ex-star">
+          <div class="tabs-list" role="tablist" aria-label="Уровень задачи со звездочкой">
+            <button class="tab" type="button" role="tab" id="ex-star-tab-basic" aria-controls="ex-star-basic" data-level="basic" data-task="t7_01_star_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-medium" aria-controls="ex-star-medium" data-level="medium" data-task="t7_01_star_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-advanced" aria-controls="ex-star-advanced" data-level="advanced" data-task="t7_01_star_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-star-basic" role="tabpanel" aria-labelledby="ex-star-tab-basic">
+            <div class="panel-head"><p class="panel-note">Сложнее базового упражнения.</p></div>
+            <article class="task task-star" id="ex-star-basic-task" data-level="star" data-variant="basic">
+              <h3>Задача со звездочкой 7.1. Концы последовательности</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Определите функцию <code>print_ends(seq)</code>. Если в последовательности больше шести букв, функция печатает ее первые три буквы, три точки и последние три буквы без пробелов. Последовательность из шести букв и короче печатается целиком. В первой строке ввода записано число последовательностей, дальше идут сами последовательности.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>В первой строке целое число <code>n</code> от 1 до 100. В следующих <code>n</code> строках последовательности из букв A, C, G, T длиной от 1 до 1000.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p><code>n</code> строк: сокращенная запись каждой последовательности.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">2<br>GATTACAGG<br>ACGT</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">GAT...AGG<br>ACGT</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В <code>GATTACAGG</code> девять букв: остаются <code>GAT</code> и <code>AGG</code>. В <code>ACGT</code> четыре буквы, она печатается целиком.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>2
+GATTACAGG
+ACGT</pre></td><td><pre>GAT...AGG
+ACGT</pre></td></tr>
+                <tr><td><pre>1
+ACGTAC</pre></td><td><pre>ACGTAC</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Длинную последовательность в отчете показывают началом и концом. Правило сокращения записано в функции один раз и применяется ко всем строкам.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Последовательность</strong> — запись цепи ДНК строкой из букв A, C, G, T.</li>
+                  <li><strong>Определение функции</strong> — инструкция <code>def</code> с именем, скобками и двоеточием; под ней с отступом идет тело.</li>
+                  <li><strong>Вызов функции</strong> — имя функции и скобки с данными; при вызове выполняется тело функции.</li>
+                  <li><strong>Срез <code>seq[i:i + k]</code></strong> — подстрока длины k, которая начинается в позиции i.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Последние три буквы дает срез <code>seq[-3:]</code>.</li><li>Проверьте строку ровно из шести и ровно из семи букв.</li><li>Сверьтесь с примером: для ввода <code>2</code>, <code>GATTACAGG</code>, <code>ACGT</code> программа печатает <code>GAT...AGG</code>, <code>ACGT</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_01_star_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-medium" role="tabpanel" aria-labelledby="ex-star-tab-medium">
+            <div class="panel-head"><p class="panel-note">Сложнее среднего упражнения.</p></div>
+            <article class="task task-star" id="ex-star-medium-task" data-level="star" data-variant="medium">
+              <h3>Задача со звездочкой 7.1. Счет по блокам</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Последовательность делят на блоки по четыре буквы, начиная с первой; последний блок может быть короче. Определите две функции. Функция <code>print_block(block)</code> печатает блок и через пробел число букв G и C в нем. Функция <code>print_blocks(seq)</code> делит последовательность на блоки и для каждого вызывает <code>print_block()</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: последовательность из букв A, C, G, T длиной от 1 до 400.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>По строке на каждый блок: блок и число букв G и C через пробел.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">GGCATTACG</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">GGCA 3<br>TTAC 1<br>G 1</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Блоки <code>GGCA</code>, <code>TTAC</code> и неполный <code>G</code>. В первом три буквы G и C, во втором одна, в третьем одна.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>GGCATTACG</pre></td><td><pre>GGCA 3
+TTAC 1
+G 1</pre></td></tr>
+                <tr><td><pre>ACGT</pre></td><td><pre>ACGT 2</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Длинную последовательность просматривают блоками, чтобы увидеть, где букв G и C больше. Блок описывает одна функция, разрезание на блоки поручено другой.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Нуклеотид</strong> — звено цепи ДНК или РНК; в записи последовательности ДНК это одна из букв A, C, G, T.</li>
+                  <li><strong>Вызов функции</strong> — имя функции и скобки с данными; при вызове выполняется тело функции.</li>
+                  <li><strong>Срез <code>seq[i:i + k]</code></strong> — подстрока длины k, которая начинается в позиции i.</li>
+                  <li><strong>Метод <code>count()</code></strong> — возвращает число вхождений подстроки в строку.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Срез <code>seq[begin:begin + 4]</code> в конце строки сам вернет короткий блок.</li><li>Сверьтесь с примером: для ввода <code>GGCATTACG</code> программа печатает <code>GGCA 3</code>, <code>TTAC 1</code>, <code>G 1</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_01_star_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-advanced" role="tabpanel" aria-labelledby="ex-star-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Сложнее продвинутого упражнения.</p></div>
+            <article class="task task-star" id="ex-star-advanced-task" data-level="star" data-variant="advanced">
+              <h3>Задача со звездочкой 7.1. Три рамки считывания</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Кодоны можно читать с первой, второй или третьей буквы последовательности: это три рамки считывания. Определите две функции. Функция <code>print_codons(seq)</code> печатает в одной строке через пробел все полные кодоны строки <code>seq</code>, начиная с ее первой буквы; если полных кодонов нет, она печатает знак <code>-</code>. Функция <code>print_frames(seq)</code> вызывает <code>print_codons()</code> три раза: для всей последовательности, для последовательности без первой буквы и без первых двух букв.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: последовательность из букв A, C, G, T длиной от 1 до 300.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Три строки: кодоны первой, второй и третьей рамки.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">ATGGCCT</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">ATG GCC<br>TGG CCT<br>GGC</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Первая рамка: <code>ATG</code>, <code>GCC</code>, хвост <code>T</code> отброшен. Вторая начинается с буквы T: <code>TGG</code>, <code>CCT</code>. Третья начинается с буквы G: <code>GGC</code>, хвост <code>CT</code> отброшен.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>ATGGCCT</pre></td><td><pre>ATG GCC
+TGG CCT
+GGC</pre></td></tr>
+                <tr><td><pre>ACG</pre></td><td><pre>ACG
+-
+-</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Заранее неизвестно, с какой буквы начинается ген, поэтому кодоны выписывают во всех трех рамках. Функция для одной рамки написана один раз, а сдвиг задает аргумент.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Кодон</strong> — три подряд идущие буквы, которые читаются вместе; кодоны берут подряд от начала рамки считывания, без перекрытия.</li>
+                  <li><strong>Рамка считывания</strong> — выбранное начало чтения кодонами: с первой, второй или третьей буквы последовательности.</li>
+                  <li><strong>Вызов функции</strong> — имя функции и скобки с данными; при вызове выполняется тело функции.</li>
+                  <li><strong>Срез <code>seq[i:i + k]</code></strong> — подстрока длины k, которая начинается в позиции i.</li>
+                  <li><strong>Метод <code>join()</code></strong> — склеивает строки списка через разделитель: <code>" ".join(parts)</code>.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Сдвиг рамки задается срезом в аргументе: <code>seq[1:]</code> и <code>seq[2:]</code>.</li><li>Соберите кодоны в список и проверьте, не пуст ли он.</li><li>Сверьтесь с примером: для ввода <code>ATGGCCT</code> программа печатает <code>ATG GCC</code>, <code>TGG CCT</code>, <code>GGC</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t7_01_star_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="then">
+        <h2 class="block-title"><span class="i i-upload" aria-hidden="true"></span>Сдача работы</h2>
+        <ol class="submit-steps">
+          <li>Внутри личной папки создайте папку <code>projects_7</code>: в ней будут все работы практики 7.</li>
+          <li>В папке <code>projects_7</code> создайте папку <code>t7_01</code> и сохраните в нее решения упражнений этой страницы для своего уровня: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t7_01_1_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t7_01_1_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t7_01_1_advanced.py</code>.</span></li>
+          <li>Задача со звездочкой необязательная и в зачет не входит. Если вы ее решили, сохраните решение в ту же папку: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t7_01_star_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t7_01_star_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t7_01_star_advanced.py</code>.</span></li>
+          <li>Загрузите папку <code>t7_01</code> в свой репозиторий внутрь папки <code>projects_7</code> и отправьте изменения до срока. Итоговая проверка добавляет закрытые тесты, которых нет на странице: программа должна правильно работать на любых допустимых входных данных, а не только на примерах.</li>
+        </ol>
+        <p class="submit-choose">Нажмите «Выбрать уровень» в верхней панели и выберите уровень, согласованный с преподавателем: здесь останутся только имена файлов вашего уровня и появится структура папок.</p>
+        <p class="submit-tree-title">Итоговая структура папок должна выглядеть так (вместо <code>prokhorova_vp</code> имя вашей личной папки):</p>
+<pre class="tree" data-level="basic">prokhorova_vp/
+└── projects_7/
+    └── t7_01/
+        └── t7_01_1_basic.py</pre>
+<pre class="tree" data-level="medium">prokhorova_vp/
+└── projects_7/
+    └── t7_01/
+        └── t7_01_1_medium.py</pre>
+<pre class="tree" data-level="advanced">prokhorova_vp/
+└── projects_7/
+    └── t7_01/
+        └── t7_01_1_advanced.py</pre>
+      </section>
+      <nav class="pager pager-cards" aria-label="Переход между страницами">
+        <a class="pcard pcard-prev" href="t7_00.html"><span class="pcard-dir">← Назад</span><span class="pcard-title">00 Обзор практики</span></a>
+        <a class="pcard pcard-next" href="t7_02.html"><span class="pcard-dir">Дальше →</span><span class="pcard-title">02 Параметры и аргументы</span></a>
+      </nav>
+    </main>
+    </div>
+    <footer class="site-footer">
+      <p>Материалы учебного курса «Язык программирования Python».</p>
+      <p>Академический университет им.&nbsp;Ж.&nbsp;И.&nbsp;Алферова</p>
+      <p>Санкт-Петербург, 2026</p>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
