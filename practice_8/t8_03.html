@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ru" data-theory-default="full" data-theory="full" data-home="../index.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>Квантификаторы и якоря. Практика 8. Python</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="../site-config.js"></script>
+  <script src="theme.js"></script>
+  <script src="data/practice.js"></script>
+  <script src="data/t8_03.js"></script>
+  <script src="checker.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+<div class="site">
+  <aside class="sidebar">
+    <p class="sidebar-title">Python · Практика 8</p>
+    <nav aria-label="Страницы практики">
+      <ul class="menu">
+        <li><a href="t8_00.html"><span class="menu-title"><span class="menu-code">00</span><span class="menu-name">Обзор практики</span></span></a></li>
+        <li class="menu-sub"><a href="t8_01.html"><span class="menu-title"><span class="menu-code">01</span><span class="menu-name">Шаблон и поиск</span></span></a></li>
+        <li class="menu-sub"><a href="t8_02.html"><span class="menu-title"><span class="menu-code">02</span><span class="menu-name">Классы символов</span></span></a></li>
+        <li class="menu-sub"><a class="current" aria-current="page" href="t8_03.html"><span class="menu-title"><span class="menu-code">03</span><span class="menu-name">Квантификаторы и якоря</span></span></a><ul class="menu-anchors" aria-label="Разделы и упражнения страницы"><li class="anc-group">Разделы</li><li><a href="#s1" data-section="s1"><span class="anc-num">1.</span> <span class="anc-text">Квантификаторы</span></a></li><li><a href="#s2" data-section="s2"><span class="anc-num">2.</span> <span class="anc-text">Якоря</span></a></li><li><a href="#s3" data-section="s3"><span class="anc-num">3.</span> <span class="anc-text">Экранирование</span></a></li><li class="anc-group">Упражнения</li><li><a class="anc-ex" href="#ex-1" data-ex-link="ex-1"><svg class="anc-ex-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="nb-cover nb-stroke" d="M1.2 8.6v12.2c3.8-.9 7.3-.4 10.8 1.4 3.5-1.8 7-2.3 10.8-1.4V8.6z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M3.4 5.3c3-.8 6-.3 8.6 1.5v12.3c-2.6-1.7-5.6-2.2-8.6-1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M12 6.8c2.6-1.8 5.6-2.3 8.6-1.5v12.4c-3-.8-6-.3-8.6 1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-line" d="M5.3 8.6h1.5M7.9 8.8h2.1M5.3 11h4.7M5.3 13.4h1.6M7.9 13.6h2.1" stroke-width="1.1" stroke-linecap="round" fill="none"/><path class="nb-pencil nb-stroke" d="M14.7 14.2l4.4-7.7 1.8 1-4.4 7.7z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-eraser nb-stroke" d="M19.1 6.5l.8-1.3a1.05 1.05 0 0 1 1.8 1l-.8 1.3z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-tip nb-stroke" d="M14.7 14.2l-.3 2.2 2.1-1.2z" stroke-width="1" stroke-linejoin="round"/></svg><span class="anc-ex-text"><span class="anc-ex-num">8.3.1</span> <span class="anc-ex-title" data-variant="basic">Строки из букв ДНК</span><span class="anc-ex-title" data-variant="medium">Длина поли(A)-хвоста</span><span class="anc-ex-title" data-variant="advanced">Длинные серии</span></span></a></li><li><a class="anc-star" href="#ex-star" data-ex-link="ex-star"><span class="anc-star-ic" aria-hidden="true">★</span><span class="anc-ex-text"><span class="anc-ex-num">8.3</span> <span class="anc-ex-title" data-variant="basic">Номер версии</span><span class="anc-ex-title" data-variant="medium">Номер доступа старого вида</span><span class="anc-ex-title" data-variant="advanced">Самая длинная серия</span></span></a></li></ul></li>
+        <li class="menu-sub"><a href="t8_04.html"><span class="menu-title"><span class="menu-code">04</span><span class="menu-name">Группы и альтернатива</span></span></a></li>
+        <li class="menu-sub"><a href="t8_05.html"><span class="menu-title"><span class="menu-code">05</span><span class="menu-name">Совпадения и замена</span></span></a></li>
+        <li class="menu-sub"><a href="t8_06.html"><span class="menu-title"><span class="menu-code">06</span><span class="menu-name">Жадные шаблоны</span></span></a></li>
+        <li class="menu-sub"><a href="t8_07.html"><span class="menu-title"><span class="menu-code">07</span><span class="menu-name">FASTA и мотивы</span></span></a></li>
+      </ul>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="page-header">
+      <span class="page-number" aria-hidden="true">03</span>
+      <p class="page-path"><span>Практика 8</span><span class="page-path-sep" aria-hidden="true">›</span><span>Регулярные выражения</span></p>
+      <h1>Квантификаторы и якоря</h1>
+      <p class="page-meta"><span class="page-time" title="Время на страницу"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>30 минут</span><span class="page-author" title="Автор"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1-4 4-5.8 7.5-5.8s6.5 1.8 7.5 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ерофеев&nbsp;А.&nbsp;И.</span></p>
+    </header>
+    <div class="page-body">
+    <main class="content">
+
+      <p class="goal-line"><span class="i i-target" aria-hidden="true"></span>Задавать число повторов квантификаторами, привязывать шаблон к началу и концу строки якорями и искать сами метасимволы с экранированием.</p>
+
+      <section class="subsection" id="s1">
+        <h2>1. Квантификаторы</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>Класс описывает один символ. Чтобы сказать «несколько цифр подряд» или «одна и больше букв A», после элемента шаблона ставят квантификатор.</p>
+        <p class="definition"><span class="term">Квантификатор</span> (quantifier)&nbsp;— запись после элемента шаблона, которая задает, сколько раз элемент повторяется подряд.</p>
+        <div class="table-wrap"><table class="data"><thead><tr><th>Запись</th><th>Сколько раз</th><th>Шаблон</th><th>Совпадает с</th></tr></thead><tbody><tr><td><code>*</code></td><td>0 и более</td><td><code>TA*G</code></td><td><code>TG</code>, <code>TAG</code>, <code>TAAG</code></td></tr><tr><td><code>+</code></td><td>1 и более</td><td><code>TA+G</code></td><td><code>TAG</code>, <code>TAAG</code>, но не <code>TG</code></td></tr><tr><td><code>?</code></td><td>0 или 1</td><td><code>colou?r</code></td><td><code>color</code>, <code>colour</code></td></tr><tr><td><code>{n}</code></td><td>ровно n</td><td><code>A{3}</code></td><td><code>AAA</code></td></tr><tr><td><code>{n,m}</code></td><td>от n до m</td><td><code>\d{1,3}</code></td><td><code>9</code>, <code>96</code>, <code>960</code></td></tr></tbody></table></div>
+        <p class="rule">Квантификатор относится к одному элементу слева от него: к символу, классу или точке. В <code>TA+G</code> повторяется только A, а T и G стоят по одному разу.</p>
+        <p class="th-full">Внутри <code>{n,m}</code> пробелы не ставят: шаблон <code>A{1, 3}</code> Python читает как обычный текст «A{1, 3}», а не как квантификатор. Квантификатор берет столько повторов, сколько может: <code>\d{1,3}</code> в строке <code>9606</code> находит <code>960</code>, а не <code>9</code>. Почему так, разобрано на странице 06.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 1. Сколько раз повторить</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">quantifiers.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-kw">for</span> seq <span class="tok-kw">in</span> [<span class="tok-str">"TG"</span>, <span class="tok-str">"TAG"</span>, <span class="tok-str">"TAAAG"</span>]:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(seq, re.search(<span class="tok-str">r"TA+G"</span>, seq))</span>
+<span class="ln"><span class="tok-builtin">print</span>(re.search(<span class="tok-str">r"\d{1,3}"</span>, <span class="tok-str">"OX=9606"</span>).group())  <span class="tok-out"># → 960</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(re.search(<span class="tok-str">r"TA?G"</span>, <span class="tok-str">"CTGA"</span>).group())        <span class="tok-out"># → TG</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>TG None
+TAG &lt;re.Match object; span=(0, 3), match='TAG'&gt;
+TAAAG &lt;re.Match object; span=(0, 5), match='TAAAG'&gt;
+960
+TG</pre></div>
+          </div>
+          <div class="analysis"><p>В строке 4 шаблон <code>TA+G</code> требует хотя бы одну A между T и G: для <code>TG</code> поиск дает <code>None</code>, для двух других строк объект совпадения. Строка 5 берет до трех цифр подряд. В строке 6 буква A необязательна, и <code>TA?G</code> находит <code>TG</code>.</p></div>
+        </article>
+        <article class="example th-full">
+          <h3>Пример 2. Звездочка и пустое совпадение</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">star.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln">match <span class="tok-op">=</span> re.search(<span class="tok-str">r"A*"</span>, <span class="tok-str">"GATTACA"</span>)</span>
+<span class="ln"><span class="tok-builtin">print</span>(match.span())                           <span class="tok-out"># → (0, 0)</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(re.search(<span class="tok-str">r"A.*C"</span>, <span class="tok-str">"GATTACA"</span>).group())  <span class="tok-out"># → ATTAC</span></span></code></pre></div>
+            <div class="output-block predict"><span class="output-label">Вывод</span><pre>(0, 0)
+ATTAC</pre></div>
+          </div>
+          <div class="analysis"><p>Шаблон <code>A*</code> разрешает ноль букв A, поэтому совпадение нашлось сразу в позиции 0: это пустая строка с границами <code>(0, 0)</code>. «Любые символы» записывают точкой со звездочкой: в строке 5 шаблон <code>A.*C</code> берет все от первой A до C.</p></div>
+        </article>
+        <div class="mistake">
+          <p class="mistake-caption">Типичная ошибка: звездочка как «любые символы»</p>
+          <div class="code-block code-wrong"><span class="code-label">Неверно: * как в именах файлов</span><pre><code>re.search(<span class="tok-str">r"A*C"</span>, seq)</code></pre></div>
+          <div class="code-block code-right"><span class="code-label">Верно</span><pre><code>re.search(<span class="tok-str">r"A.*C"</span>, seq)</code></pre></div>
+          <p>В именах файлов <code>*.txt</code> звездочка означает «любые символы», а в шаблоне она повторяет элемент слева 0 и более раз. <code>A*C</code> значит «сколько угодно букв A, затем C» и совпадает даже с одной буквой C, перед которой нет ни одной A.</p>
+        </div>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Замените в строке 6 строку <code>"CTGA"</code> на <code>"CTAGA"</code> и запустите: последняя строка вывода должна стать <code>TAG</code>.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">quantifiers.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-kw">for</span> seq <span class="tok-kw">in</span> [<span class="tok-str">"TG"</span>, <span class="tok-str">"TAG"</span>, <span class="tok-str">"TAAAG"</span>]:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(seq, re.search(<span class="tok-str">r"TA+G"</span>, seq))</span>
+<span class="ln"><span class="tok-builtin">print</span>(re.search(<span class="tok-str">r"\d{1,3}"</span>, <span class="tok-str">"OX=9606"</span>).group())  <span class="tok-out"># → 960</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(re.search(<span class="tok-str">r"TA?G"</span>, <span class="tok-str">"CTGA"</span>).group())        <span class="tok-out"># → TG</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>TG None
+TAG &lt;re.Match object; span=(0, 3), match='TAG'&gt;
+TAAAG &lt;re.Match object; span=(0, 5), match='TAAAG'&gt;
+960
+TG</pre></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="subsection" id="s2">
+        <h2>2. Якоря</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>Шаблон без дополнительных условий ищет совпадение в любом месте строки. Иногда важно, где оно стоит: заголовок FASTA должен начинаться со знака &gt;, а последовательность кончаться стоп-кодоном.</p>
+        <p class="definition"><span class="term">Якорь</span> (anchor)&nbsp;— элемент шаблона, который проверяет место в строке и не забирает ни одного символа.</p>
+        <p>Якорь <code>^</code> совпадает в начале строки, якорь <code>$</code> в ее конце. Шаблон <code>^&gt;</code> находит строку-заголовок FASTA, <code>TAA$</code> последовательность, которая кончается кодоном TAA. Шаблон с обоими якорями, например <code>^[ACGT]+$</code>, должен совпасть со всей строкой целиком.</p>
+        <p class="th-full">Точнее, <code>$</code> совпадает в конце строки и перед переводом строки, если он стоит последним символом. Строки из <code>input()</code> и <code>splitlines()</code> перевода строки в конце не содержат, поэтому в задачах практики это не видно.</p>
+        <p class="rule">Знак <code>^</code> в начале шаблона означает якорь, а сразу после открывающей квадратной скобки отрицание класса: <code>^[^ACGT]</code> значит «строка начинается символом не из A, C, G, T».</p>
+        <p class="th-full">Якоря относятся ко всей строке, которую передали в <code>re.search()</code>. Если передать текст из нескольких строк, <code>^</code> совпадет только в самом начале текста, а не в начале каждой строки. Поэтому текст FASTA сначала делят на строки, а потом проверяют каждую; так сделано на странице 07.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 3. Строка целиком</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">anchors.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln">pattern <span class="tok-op">=</span> <span class="tok-str">r"^[ACGT]{3}$"</span></span>
+<span class="ln"><span class="tok-kw">for</span> line <span class="tok-kw">in</span> [<span class="tok-str">"ACGT"</span>, <span class="tok-str">"ACG"</span>, <span class="tok-str">"acg"</span>, <span class="tok-str">"AC G"</span>]:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(line, re.search(pattern, line) <span class="tok-kw">is</span> <span class="tok-kw">not</span> <span class="tok-const">None</span>)</span></code></pre></div>
+            <div class="output-block predict"><span class="output-label">Вывод</span><pre>ACGT False
+ACG True
+acg False
+AC G False</pre></div>
+          </div>
+          <div class="analysis"><p>Якоря требуют, чтобы между началом и концом стояли ровно три символа из класса. Строка <code>ACGT</code> длиннее, в <code>acg</code> строчные буквы, в <code>AC G</code> пробел. Подходит только <code>ACG</code>.</p></div>
+        </article>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Замените в строке 3 квантификатор <code>{3}</code> на <code>+</code> и запустите: <code>True</code> должно напечататься и для <code>ACGT</code>.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">anchors.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln">pattern <span class="tok-op">=</span> <span class="tok-str">r"^[ACGT]{3}$"</span></span>
+<span class="ln"><span class="tok-kw">for</span> line <span class="tok-kw">in</span> [<span class="tok-str">"ACGT"</span>, <span class="tok-str">"ACG"</span>, <span class="tok-str">"acg"</span>, <span class="tok-str">"AC G"</span>]:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(line, re.search(pattern, line) <span class="tok-kw">is</span> <span class="tok-kw">not</span> <span class="tok-const">None</span>)</span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>ACGT False
+ACG True
+acg False
+AC G False</pre></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="subsection" id="s3">
+        <h2>3. Экранирование</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>Чтобы найти сам метасимвол, например точку в номере версии или вертикальную черту в заголовке FASTA, перед ним ставят обратную косую черту.</p>
+        <p class="definition"><span class="term">Экранирование</span> (escaping)&nbsp;— запись метасимвола с обратной косой чертой, после которой он означает сам себя.</p>
+        <p>Запись <code>\.</code> ищет точку, <code>\|</code> вертикальную черту, <code>\+</code> знак плюс, <code>\(</code> открывающую скобку. Внутри квадратных скобок большинство метасимволов экранировать не нужно: <code>[.]</code> тоже означает точку.</p>
+        <p class="rule">Вертикальная черта <code>|</code> в шаблоне означает «или». Без экранирования шаблон <code>P\d+|</code> значит «<code>P\d+</code> или пустая строка», и пустая строка совпадает в самом начале. Ошибки Python при этом не сообщает: поиск просто находит не то.</p>
+        <p class="th-full">Саму обратную косую черту тоже экранируют: <code>\\</code> в шаблоне означает один символ <code>\</code>. Экранировать стоит только метасимволы <code>. ^ $ * + ? { } [ ] \ | ( )</code>. Буквы экранировать нельзя: <code>\d</code> и <code>\w</code> уже означают сокращенные классы, а не буквы d и w.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 4. Вертикальная черта</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">escape.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln">header <span class="tok-op">=</span> <span class="tok-str">"&gt;sp|P12345|GENE_HUMAN"</span></span>
+<span class="ln">match <span class="tok-op">=</span> re.search(<span class="tok-str">r"P\d+|"</span>, header)</span>
+<span class="ln"><span class="tok-builtin">print</span>(match.span())   <span class="tok-out"># → (0, 0)</span></span>
+<span class="ln">match <span class="tok-op">=</span> re.search(<span class="tok-str">r"P\d+\|"</span>, header)</span>
+<span class="ln"><span class="tok-builtin">print</span>(match.group())  <span class="tok-out"># → P12345|</span></span></code></pre></div>
+            <div class="output-block predict"><span class="output-label">Вывод</span><pre>(0, 0)
+P12345|</pre></div>
+          </div>
+          <div class="analysis"><p>В строке 4 черта не экранирована: пустая строка совпала в позиции 0, и <code>.span()</code> дает <code>(0, 0)</code>. В строке 6 запись <code>\|</code> ищет саму черту, и совпадение включает ее: <code>P12345|</code>.</p></div>
+        </article>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Замените в строке 6 шаблон на <code>r"\|\w+"</code> и запустите: последняя строка вывода должна стать <code>|P12345</code>.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">escape.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln">header <span class="tok-op">=</span> <span class="tok-str">"&gt;sp|P12345|GENE_HUMAN"</span></span>
+<span class="ln">match <span class="tok-op">=</span> re.search(<span class="tok-str">r"P\d+|"</span>, header)</span>
+<span class="ln"><span class="tok-builtin">print</span>(match.span())   <span class="tok-out"># → (0, 0)</span></span>
+<span class="ln">match <span class="tok-op">=</span> re.search(<span class="tok-str">r"P\d+\|"</span>, header)</span>
+<span class="ln"><span class="tok-builtin">print</span>(match.group())  <span class="tok-out"># → P12345|</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>(0, 0)
+P12345|</pre></div>
+          </div>
+        </div>
+
+        <div class="step step-task">Задача</div>
+        <div class="level-tabs ex-variants" id="ex-1" data-exercise="ex-1">
+          <div class="tabs-list" role="tablist" aria-label="Уровень упражнения">
+            <button class="tab" type="button" role="tab" id="ex-1-tab-basic" aria-controls="ex-1-basic" data-level="basic" data-task="t8_03_1_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-medium" aria-controls="ex-1-medium" data-level="medium" data-task="t8_03_1_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-advanced" aria-controls="ex-1-advanced" data-level="advanced" data-task="t8_03_1_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-1-basic" role="tabpanel" aria-labelledby="ex-1-tab-basic">
+            <div class="panel-head"><p class="panel-note">Повторить разобранное в примере.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="basic"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-basic-task" data-level="exercise" data-variant="basic">
+              <h3>Упражнение 8.3.1. Строки из букв ДНК</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает несколько строк. Выведите, сколько из них целиком состоят из букв A, C, G и T. Проверяйте строку функцией <code>re.search()</code> с якорями <code>^</code> и <code>$</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>В первой строке целое число <code>n</code> от 1 до 100. В следующих <code>n</code> строках непустые строки текста длиной до 100 символов.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое число.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">3<br>ACGT<br>&gt;seq1<br>ACGTN</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">1</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Строка <code>ACGT</code> подходит. В <code>&gt;seq1</code> есть знак &gt; и цифра, в <code>ACGTN</code> буква N. Подходит одна строка из трех.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>3
+ACGT
+&gt;seq1
+ACGTN</pre></td><td><pre>1</pre></td></tr>
+                <tr><td><pre>1
+&gt;ACGT</pre></td><td><pre>0</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>В файле FASTA строки заголовков начинаются со знака &gt;, а строки последовательности состоят из букв нуклеотидов. Шаблон без якорей нашел бы буквы ДНК где угодно, например внутри заголовка. Якоря требуют, чтобы шаблон совпал со всей строкой от начала до конца.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовая запись последовательностей: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Класс символов</strong> — <code>[ACGT]</code> совпадает с одним символом из перечисленных, <code>[0-9]</code> с одним символом из диапазона.</li>
+                  <li><strong>Квантификатор</strong> — повторяет элемент слева: <code>*</code> 0 и более раз, <code>+</code> 1 и более, <code>?</code> 0 или 1, <code>{n}</code> ровно n раз, <code>{n,m}</code> от n до m раз.</li>
+                  <li><strong>Якоря <code>^</code> и <code>$</code></strong> — совпадают в начале и в конце строки и не забирают ни одного символа.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Квантификатор <code>+</code> после класса <code>[ACGT]</code> разрешает одну и больше букв подряд.</li><li>Якорь <code>^</code> ставят в начало шаблона, <code>$</code> в конец.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно его вывод.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_03_1_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-medium" role="tabpanel" aria-labelledby="ex-1-tab-medium">
+            <div class="panel-head"><p class="panel-note">Применить самостоятельно.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="medium"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-medium-task" data-level="exercise" data-variant="medium">
+              <h3>Упражнение 8.3.1. Длина поли(A)-хвоста</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Поли(A)-хвостом называют серию букв A в самом конце записи. Выведите длину хвоста: сколько букв A стоит подряд в конце строки. Если строка кончается не буквой A, выведите 0. Ищите хвост функцией <code>re.search()</code> с квантификатором и якорем.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: последовательность из букв A, C, G, U (в записи РНК вместо T стоит U) длиной от 1 до 1000.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое число.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">AAAGCUGCAAAA</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">4</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Строка кончается четырьмя буквами A. Серия AAA в начале строки не хвост: после нее есть другие буквы.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>AAAGCUGCAAAA</pre></td><td><pre>4</pre></td></tr>
+                <tr><td><pre>AAAGC</pre></td><td><pre>0</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Молекулы РНК, по которым клетка строит белок, получают на конце серию из десятков и сотен букв A, и ее длину измеряют. Шаблон «одна и больше букв A, затем конец строки» описывает именно хвост: серию A, после которой ничего нет.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Поли(A)-хвост</strong> — серия букв A в конце записи РНК или ДНК.</li>
+                  <li><strong>Квантификатор</strong> — повторяет элемент слева: <code>*</code> 0 и более раз, <code>+</code> 1 и более, <code>?</code> 0 или 1, <code>{n}</code> ровно n раз, <code>{n,m}</code> от n до m раз.</li>
+                  <li><strong>Якоря <code>^</code> и <code>$</code></strong> — совпадают в начале и в конце строки и не забирают ни одного символа.</li>
+                  <li><strong>Функция <code>re.search()</code></strong> — ищет первое совпадение шаблона в строке и возвращает объект совпадения или <code>None</code>.</li>
+                  <li><strong>Значение <code>None</code></strong> — результат поиска без совпадения; его проверяют условием <code>if m is None:</code> или <code>if m is not None:</code>.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Длину найденного текста дает <code>len(match.group())</code>.</li><li>Сверьтесь с примером: для ввода <code>AAAGCUGCAAAA</code> программа печатает <code>4</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_03_1_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-advanced" role="tabpanel" aria-labelledby="ex-1-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Нужно придумать, как применить изученное.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="advanced"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-advanced-task" data-level="exercise" data-variant="advanced">
+              <h3>Упражнение 8.3.1. Длинные серии</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает последовательность и число <code>k</code>. Выведите без пробелов, в алфавитном порядке, те из букв A, C, G, T, которые хотя бы раз стоят в последовательности <code>k</code> и больше раз подряд. Если таких букв нет, выведите слово <code>нет</code>. Проверяйте каждую букву функцией <code>re.search()</code> с квантификатором в фигурных скобках.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Две строки: последовательность из букв A, C, G, T длиной от 1 до 1000 и целое число <code>k</code> от 1 до 20.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Буквы без пробелов или слово <code>нет</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">AAACCGTTGGGG<br>3</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">AG</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Буква A стоит три раза подряд в начале, буква G четыре раза подряд в конце. У C и T серий длиной 3 нет.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>AAACCGTTGGGG
+3</pre></td><td><pre>AG</pre></td></tr>
+                <tr><td><pre>ACGT
+2</pre></td><td><pre>нет</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Серии одной буквы подряд, как AAAAA, часто читаются прибором с ошибками, поэтому их ищут заранее. Если буква стоит подряд больше <code>k</code> раз, то и ровно <code>k</code> раз подряд она там тоже стоит: серия длиной <code>k</code> лежит внутри более длинной.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Квантификатор</strong> — повторяет элемент слева: <code>*</code> 0 и более раз, <code>+</code> 1 и более, <code>?</code> 0 или 1, <code>{n}</code> ровно n раз, <code>{n,m}</code> от n до m раз.</li>
+                  <li><strong>Функция <code>re.search()</code></strong> — ищет первое совпадение шаблона в строке и возвращает объект совпадения или <code>None</code>.</li>
+                  <li><strong>Значение <code>None</code></strong> — результат поиска без совпадения; его проверяют условием <code>if m is None:</code> или <code>if m is not None:</code>.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Шаблон собирается из строк: буква, фигурная скобка, число, фигурная скобка.</li><li>Серия из семи букв содержит серию из трех.</li><li>Сверьтесь с примером: для ввода <code>AAACCGTTGGGG</code>, <code>3</code> программа печатает <code>AG</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_03_1_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="step step-star">Задача со звездочкой</div>
+        <p class="star-intro">Необязательная задача, в зачет не входит. За решение дается дополнительный опыт в игровом режиме.</p>
+        <div class="level-tabs star-variants" id="ex-star" data-star="ex-star">
+          <div class="tabs-list" role="tablist" aria-label="Уровень задачи со звездочкой">
+            <button class="tab" type="button" role="tab" id="ex-star-tab-basic" aria-controls="ex-star-basic" data-level="basic" data-task="t8_03_star_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-medium" aria-controls="ex-star-medium" data-level="medium" data-task="t8_03_star_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-advanced" aria-controls="ex-star-advanced" data-level="advanced" data-task="t8_03_star_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-star-basic" role="tabpanel" aria-labelledby="ex-star-tab-basic">
+            <div class="panel-head"><p class="panel-note">Сложнее базового упражнения.</p></div>
+            <article class="task task-star" id="ex-star-basic-task" data-level="star" data-variant="basic">
+              <h3>Задача со звездочкой 8.3. Номер версии</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>В строке журнала записан номер версии программы: три числа через точку, например <code>2.10.3</code>. В каждом числе одна и больше цифр. Выведите первый номер версии или слово <code>нет</code>. Если чисел через точку больше трех, выведите первые три.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка текста длиной от 1 до 200 символов.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Номер версии или слово <code>нет</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">bwa 2.10.3 started</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">2.10.3</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Совпадение <code>2.10.3</code>: в среднем числе две цифры, поэтому после <code>\d</code> нужен квантификатор <code>+</code>.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>bwa 2.10.3 started</pre></td><td><pre>2.10.3</pre></td></tr>
+                <tr><td><pre>версия 2.10</pre></td><td><pre>нет</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Программы для анализа последовательностей записывают свою версию в отчет, чтобы расчет можно было повторить. Точка в номере версии стоит сама по себе, поэтому в шаблоне ее экранируют обратной косой чертой.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Сокращенные классы</strong> — <code>\d</code> означает цифру, <code>\w</code> букву, цифру или знак подчеркивания, <code>\s</code> пробел, табуляцию или перевод строки.</li>
+                  <li><strong>Квантификатор</strong> — повторяет элемент слева: <code>*</code> 0 и более раз, <code>+</code> 1 и более, <code>?</code> 0 или 1, <code>{n}</code> ровно n раз, <code>{n,m}</code> от n до m раз.</li>
+                  <li><strong>Экранирование</strong> — обратная косая черта перед метасимволом: <code>\|</code> ищет саму черту, <code>\.</code> саму точку.</li>
+                  <li><strong>Сырая строка</strong> — строка <code>r"..."</code>: обратная косая черта в ней остается как есть, поэтому шаблоны пишут с <code>r</code>.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Точку как символ записывают <code>\.</code>.</li><li>Сверьтесь с примером: для ввода <code>bwa 2.10.3 started</code> программа печатает <code>2.10.3</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_03_star_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-medium" role="tabpanel" aria-labelledby="ex-star-tab-medium">
+            <div class="panel-head"><p class="panel-note">Сложнее среднего упражнения.</p></div>
+            <article class="task task-star" id="ex-star-medium-task" data-level="star" data-variant="medium">
+              <h3>Задача со звездочкой 8.3. Номер доступа старого вида</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>UniProt описывает часть своих номеров доступа так: первая буква O, P или Q, затем цифра, затем три символа, каждый из которых заглавная латинская буква или цифра, и в конце цифра. Программа читает несколько строк. Выведите, сколько из них целиком являются такими номерами.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>В первой строке целое число <code>n</code> от 1 до 100. В следующих <code>n</code> строках непустые строки текста длиной до 100 символов.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое число.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">3<br>P01308<br>A0A023GPI8<br>Q9H2X</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">1</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note"><code>P01308</code> подходит. В <code>A0A023GPI8</code> первая буква A и десять символов, в <code>Q9H2X</code> пять символов.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>3
+P01308
+A0A023GPI8
+Q9H2X</pre></td><td><pre>1</pre></td></tr>
+                <tr><td><pre>1
+p01308</pre></td><td><pre>0</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>На сайте UniProt опубликован шаблон номера доступа, и его левая половина описывает номера, которые начинаются с буквы O, P или Q. Номер проверяют целиком, поэтому шаблон стоит между якорями.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Номер доступа</strong> — постоянный идентификатор записи в базе данных, например P01308 в UniProt.</li>
+                  <li><strong>Класс символов</strong> — <code>[ACGT]</code> совпадает с одним символом из перечисленных, <code>[0-9]</code> с одним символом из диапазона.</li>
+                  <li><strong>Квантификатор</strong> — повторяет элемент слева: <code>*</code> 0 и более раз, <code>+</code> 1 и более, <code>?</code> 0 или 1, <code>{n}</code> ровно n раз, <code>{n,m}</code> от n до m раз.</li>
+                  <li><strong>Якоря <code>^</code> и <code>$</code></strong> — совпадают в начале и в конце строки и не забирают ни одного символа.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Три одинаковых по правилу символа подряд записывают квантификатором <code>{3}</code>.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно его вывод.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_03_star_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-advanced" role="tabpanel" aria-labelledby="ex-star-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Сложнее продвинутого упражнения.</p></div>
+            <article class="task task-star" id="ex-star-advanced-task" data-level="star" data-variant="advanced">
+              <h3>Задача со звездочкой 8.3. Самая длинная серия</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Найдите самую длинную серию одной буквы, стоящей подряд, и выведите эту букву и длину серии через пробел. Если у нескольких букв серии одинаковой наибольшей длины, выведите первую из них по алфавиту. Длину серии определяйте функцией <code>re.search()</code> с квантификатором в фигурных скобках, без перебора позиций строки.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: последовательность из букв A, C, G, T длиной от 1 до 1000.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Буква и целое число через пробел.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">AAACCGGGGT</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">G 4</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Серия GGGG длиннее серии AAA. Серия CC короче обеих.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>AAACCGGGGT</pre></td><td><pre>G 4</pre></td></tr>
+                <tr><td><pre>ACGT</pre></td><td><pre>A 1</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Если буква стоит подряд <code>k</code> раз, шаблон с квантификатором <code>{k}</code> находит совпадение. Достаточно увеличивать <code>k</code>, пока совпадение есть: последнее <code>k</code> с совпадением и есть длина самой длинной серии.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Квантификатор</strong> — повторяет элемент слева: <code>*</code> 0 и более раз, <code>+</code> 1 и более, <code>?</code> 0 или 1, <code>{n}</code> ровно n раз, <code>{n,m}</code> от n до m раз.</li>
+                  <li><strong>Функция <code>re.search()</code></strong> — ищет первое совпадение шаблона в строке и возвращает объект совпадения или <code>None</code>.</li>
+                  <li><strong>Значение <code>None</code></strong> — результат поиска без совпадения; его проверяют условием <code>if m is None:</code> или <code>if m is not None:</code>.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Для следующей буквы начинайте проверку с длины на 1 больше лучшей найденной: серии не длиннее лучшей ответ не изменят.</li><li>Сверьтесь с примером: для ввода <code>AAACCGGGGT</code> программа печатает <code>G 4</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_03_star_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="then">
+        <h2 class="block-title"><span class="i i-upload" aria-hidden="true"></span>Сдача работы</h2>
+        <ol class="submit-steps">
+          <li>В папке <code>projects_8</code> создайте папку <code>t8_03</code> и сохраните в нее решения упражнений этой страницы для своего уровня: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t8_03_1_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t8_03_1_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t8_03_1_advanced.py</code>.</span></li>
+          <li>Задача со звездочкой необязательная и в зачет не входит. Если вы ее решили, сохраните решение в ту же папку: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t8_03_star_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t8_03_star_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t8_03_star_advanced.py</code>.</span></li>
+          <li>Загрузите папку <code>t8_03</code> в свой репозиторий внутрь папки <code>projects_8</code> и отправьте изменения до срока. Итоговая проверка добавляет закрытые тесты, которых нет на странице: программа должна правильно работать на любых допустимых входных данных, а не только на примерах.</li>
+        </ol>
+        <p class="submit-choose">Нажмите «Выбрать уровень» в верхней панели и выберите уровень, согласованный с преподавателем: здесь останутся только имена файлов вашего уровня и появится структура папок.</p>
+        <p class="submit-tree-title">Итоговая структура папок должна выглядеть так (вместо <code>prokhorova_vp</code> имя вашей личной папки):</p>
+<pre class="tree" data-level="basic">prokhorova_vp/
+└── projects_8/
+    └── t8_03/
+        └── t8_03_1_basic.py</pre>
+<pre class="tree" data-level="medium">prokhorova_vp/
+└── projects_8/
+    └── t8_03/
+        └── t8_03_1_medium.py</pre>
+<pre class="tree" data-level="advanced">prokhorova_vp/
+└── projects_8/
+    └── t8_03/
+        └── t8_03_1_advanced.py</pre>
+      </section>
+      <nav class="pager pager-cards" aria-label="Переход между страницами">
+        <a class="pcard pcard-prev" href="t8_02.html"><span class="pcard-dir">← Назад</span><span class="pcard-title">02 Классы символов</span></a>
+        <a class="pcard pcard-next" href="t8_04.html"><span class="pcard-dir">Дальше →</span><span class="pcard-title">04 Группы и альтернатива</span></a>
+      </nav>
+    </main>
+    </div>
+    <footer class="site-footer">
+      <p>Материалы учебного курса «Язык программирования Python».</p>
+      <p>Академический университет им.&nbsp;Ж.&nbsp;И.&nbsp;Алферова</p>
+      <p>Санкт-Петербург, 2026</p>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

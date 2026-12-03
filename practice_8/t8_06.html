@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ru" data-theory-default="full" data-theory="full" data-home="../index.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>Жадные шаблоны. Практика 8. Python</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="../site-config.js"></script>
+  <script src="theme.js"></script>
+  <script src="data/practice.js"></script>
+  <script src="data/t8_06.js"></script>
+  <script src="checker.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+<div class="site">
+  <aside class="sidebar">
+    <p class="sidebar-title">Python · Практика 8</p>
+    <nav aria-label="Страницы практики">
+      <ul class="menu">
+        <li><a href="t8_00.html"><span class="menu-title"><span class="menu-code">00</span><span class="menu-name">Обзор практики</span></span></a></li>
+        <li class="menu-sub"><a href="t8_01.html"><span class="menu-title"><span class="menu-code">01</span><span class="menu-name">Шаблон и поиск</span></span></a></li>
+        <li class="menu-sub"><a href="t8_02.html"><span class="menu-title"><span class="menu-code">02</span><span class="menu-name">Классы символов</span></span></a></li>
+        <li class="menu-sub"><a href="t8_03.html"><span class="menu-title"><span class="menu-code">03</span><span class="menu-name">Квантификаторы и якоря</span></span></a></li>
+        <li class="menu-sub"><a href="t8_04.html"><span class="menu-title"><span class="menu-code">04</span><span class="menu-name">Группы и альтернатива</span></span></a></li>
+        <li class="menu-sub"><a href="t8_05.html"><span class="menu-title"><span class="menu-code">05</span><span class="menu-name">Совпадения и замена</span></span></a></li>
+        <li class="menu-sub"><a class="current" aria-current="page" href="t8_06.html"><span class="menu-title"><span class="menu-code">06</span><span class="menu-name">Жадные шаблоны</span></span></a><ul class="menu-anchors" aria-label="Разделы и упражнения страницы"><li class="anc-group">Разделы</li><li><a href="#s1" data-section="s1"><span class="anc-num">1.</span> <span class="anc-text">Жадность</span></a></li><li><a href="#s2" data-section="s2"><span class="anc-num">2.</span> <span class="anc-text">Три ловушки</span></a></li><li class="anc-group">Упражнения</li><li><a class="anc-ex" href="#ex-1" data-ex-link="ex-1"><svg class="anc-ex-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="nb-cover nb-stroke" d="M1.2 8.6v12.2c3.8-.9 7.3-.4 10.8 1.4 3.5-1.8 7-2.3 10.8-1.4V8.6z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M3.4 5.3c3-.8 6-.3 8.6 1.5v12.3c-2.6-1.7-5.6-2.2-8.6-1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M12 6.8c2.6-1.8 5.6-2.3 8.6-1.5v12.4c-3-.8-6-.3-8.6 1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-line" d="M5.3 8.6h1.5M7.9 8.8h2.1M5.3 11h4.7M5.3 13.4h1.6M7.9 13.6h2.1" stroke-width="1.1" stroke-linecap="round" fill="none"/><path class="nb-pencil nb-stroke" d="M14.7 14.2l4.4-7.7 1.8 1-4.4 7.7z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-eraser nb-stroke" d="M19.1 6.5l.8-1.3a1.05 1.05 0 0 1 1.8 1l-.8 1.3z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-tip nb-stroke" d="M14.7 14.2l-.3 2.2 2.1-1.2z" stroke-width="1" stroke-linejoin="round"/></svg><span class="anc-ex-text"><span class="anc-ex-num">8.6.1</span> <span class="anc-ex-title" data-variant="basic">Организм</span><span class="anc-ex-title" data-variant="medium">Ген отдельным словом</span><span class="anc-ex-title" data-variant="advanced">От ATG до стоп-кодона</span></span></a></li><li><a class="anc-star" href="#ex-star" data-ex-link="ex-star"><span class="anc-star-ic" aria-hidden="true">★</span><span class="anc-ex-text"><span class="anc-ex-num">8.6</span> <span class="anc-ex-title" data-variant="basic">Текст без разметки</span><span class="anc-ex-title" data-variant="medium">Поле с пробелами</span><span class="anc-ex-title" data-variant="advanced">Кодоны до стопа</span></span></a></li></ul></li>
+        <li class="menu-sub"><a href="t8_07.html"><span class="menu-title"><span class="menu-code">07</span><span class="menu-name">FASTA и мотивы</span></span></a></li>
+      </ul>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="page-header">
+      <span class="page-number" aria-hidden="true">06</span>
+      <p class="page-path"><span>Практика 8</span><span class="page-path-sep" aria-hidden="true">›</span><span>Регулярные выражения</span></p>
+      <h1>Жадные шаблоны</h1>
+      <p class="page-meta"><span class="page-time" title="Время на страницу"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>25 минут</span><span class="page-author" title="Автор"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1-4 4-5.8 7.5-5.8s6.5 1.8 7.5 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ерофеев&nbsp;А.&nbsp;И.</span></p>
+    </header>
+    <div class="page-body">
+    <main class="content">
+
+      <p class="goal-line"><span class="i i-target" aria-hidden="true"></span>Ограничивать жадные квантификаторы ленивыми и классами с отрицанием, отличать <code>re.match()</code> от <code>re.search()</code> и записывать границу слова <code>\b</code> в сырой строке.</p>
+
+      <section class="subsection" id="s1">
+        <h2>1. Жадность</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>Значение поля OS содержит пробел, и <code>\w+</code> берет только первое слово. Точка пускает и пробел, поэтому напрашивается <code>.+</code>. Он берет больше, чем нужно.</p>
+        <p class="definition"><span class="term">Жадный квантификатор</span> (greedy quantifier)&nbsp;— квантификатор, который берет как можно больше символов.</p>
+        <p>Все квантификаторы со страницы 03 жадные. <code>.+</code> сначала доходит до конца строки, а потом, если хвост шаблона не совпал, отступает назад по одному символу, пока хвост не совпадет. Такое отступление называют возвратом (backtracking). В результате <code>.+</code> останавливается у последнего подходящего места, а не у первого.</p>
+        <p class="definition"><span class="term">Ленивый квантификатор</span> (lazy quantifier)&nbsp;— квантификатор со знаком <code>?</code> после него: <code>*?</code>, <code>+?</code>; он берет как можно меньше символов.</p>
+        <p class="rule">Жадность ограничивают двумя способами. Ленивый <code>.+?</code> останавливается на первом месте, где совпадает хвост шаблона. Класс с отрицанием <code>[^=]+</code> не может перешагнуть знак <code>=</code>, поэтому сам останавливается перед ним.</p>
+        <p class="th-full">Возврат происходит и там, где его не ждешь. В шаблоне <code>(\w+)_(\w+)</code> класс <code>\w</code> включает знак подчеркивания, и первая группа сначала забирает всю строку <code>GENE_HUMAN</code>. Затем она отдает по символу, пока за ней не окажется знак <code>_</code>, и только тогда вторая группа берет <code>HUMAN</code>.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 1. Жадный, ленивый, класс с отрицанием</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">greedy.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln">fields <span class="tok-op">=</span> <span class="tok-str">"OS=Homo sapiens OX=9606 GN=INS PE=1 SV=1"</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(re.search(<span class="tok-str">r"OS=(.+) [A-Z]{2}="</span>, fields).group(<span class="tok-num">1</span>))  <span class="tok-out"># → Homo sapiens OX=9606 GN=INS PE=1</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(re.search(<span class="tok-str">r"OS=(.+?) [A-Z]{2}="</span>, fields).group(<span class="tok-num">1</span>))  <span class="tok-out"># → Homo sapiens</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(re.search(<span class="tok-str">r"OS=([^=]+) [A-Z]{2}="</span>, fields).group(<span class="tok-num">1</span>))  <span class="tok-out"># → Homo sapiens</span></span></code></pre></div>
+            <div class="output-block predict"><span class="output-label">Вывод</span><pre>Homo sapiens OX=9606 GN=INS PE=1
+Homo sapiens
+Homo sapiens</pre></div>
+          </div>
+          <div class="analysis"><p>В строке 4 жадный <code>.+</code> дошел до конца строки и отступил только до последнего места, где за пробелом стоят две заглавные буквы и <code>=</code>: перед <code>SV=</code>. В строке 5 ленивый <code>.+?</code> остановился перед первым <code> OX=</code>. В строке 6 класс <code>[^=]+</code> не прошел дальше ближайшего знака <code>=</code> и дал тот же ответ.</p></div>
+        </article>
+        <article class="example th-full">
+          <h3>Пример 2. Угловые скобки и ленивый findall</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">lazy.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-builtin">print</span>(re.search(<span class="tok-str">r"&lt;.*&gt;"</span>, <span class="tok-str">"&lt;a&gt;&lt;b&gt;"</span>).group())  <span class="tok-out"># → &lt;a&gt;&lt;b&gt;</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(re.findall(<span class="tok-str">r"A.*?T"</span>, <span class="tok-str">"AGTACT"</span>))        <span class="tok-out"># → ['AGT', 'ACT']</span></span></code></pre></div>
+            <div class="output-block predict"><span class="output-label">Вывод</span><pre>&lt;a&gt;&lt;b&gt;
+['AGT', 'ACT']</pre></div>
+          </div>
+          <div class="analysis"><p>В строке 3 <code>.*</code> жадный и доходит до последней <code>&gt;</code>: совпадение <code>&lt;a&gt;&lt;b&gt;</code>. В строке 4 ленивый <code>.*?</code> останавливается на ближайшей T, а следующий поиск начинается после конца совпадения: получаются <code>AGT</code> и <code>ACT</code>.</p></div>
+        </article>
+        <article class="example th-full">
+          <h3>Пример 3. Возврат</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">backtracking.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln">match <span class="tok-op">=</span> re.search(<span class="tok-str">r"(\w+)_(\w+)"</span>, <span class="tok-str">"GENE_HUMAN"</span>)</span>
+<span class="ln"><span class="tok-builtin">print</span>(match.group(<span class="tok-num">1</span>), match.group(<span class="tok-num">2</span>))  <span class="tok-out"># → GENE HUMAN</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>GENE HUMAN</pre></div>
+          </div>
+          <div class="analysis"><p>Первая группа захватывает всю строку, затем отступает по символу. Совпадение находится, когда за группой оказывается единственный знак <code>_</code>: первая группа <code>GENE</code>, вторая <code>HUMAN</code>.</p></div>
+        </article>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Замените в строке 5 хвост шаблона <code>[A-Z]{2}=</code> на <code>GN=</code> и запустите: вторая строка вывода должна стать <code>Homo sapiens OX=9606</code>.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">greedy.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln">fields <span class="tok-op">=</span> <span class="tok-str">"OS=Homo sapiens OX=9606 GN=INS PE=1 SV=1"</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(re.search(<span class="tok-str">r"OS=(.+) [A-Z]{2}="</span>, fields).group(<span class="tok-num">1</span>))  <span class="tok-out"># → Homo sapiens OX=9606 GN=INS PE=1</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(re.search(<span class="tok-str">r"OS=(.+?) [A-Z]{2}="</span>, fields).group(<span class="tok-num">1</span>))  <span class="tok-out"># → Homo sapiens</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(re.search(<span class="tok-str">r"OS=([^=]+) [A-Z]{2}="</span>, fields).group(<span class="tok-num">1</span>))  <span class="tok-out"># → Homo sapiens</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>Homo sapiens OX=9606 GN=INS PE=1
+Homo sapiens
+Homo sapiens</pre></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="subsection" id="s2">
+        <h2>2. Три ловушки</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>Три ошибки с модулем <code>re</code> встречаются так часто, что их стоит знать заранее. Python ни в одном из этих случаев не сообщает об ошибке: поиск просто возвращает не то.</p>
+        <p class="rule">Ловушка 1. Функция <code>re.match()</code> проверяет совпадение только в начале строки. <code>re.match(r"GENE", header)</code> возвращает <code>None</code>, хотя GENE в строке есть. Для поиска в любом месте нужна <code>re.search()</code>.</p>
+        <p class="th-full">В Python 3.15 у функции <code>re.match()</code> появилось второе имя, <code>re.prefixmatch()</code>, и документация называет ее так. В более ранних версиях нового имени нет, поэтому в практике используется <code>re.match()</code>.</p>
+        <p class="definition"><span class="term">Граница слова</span> (word boundary)&nbsp;— место между символом из <code>\w</code> и символом не из <code>\w</code> или краем строки; записывается <code>\b</code> и, как якорь, не забирает символов.</p>
+        <p class="rule">Ловушка 2. В обычной строке Python <code>"\b"</code> означает служебный символ backspace, и шаблон <code>"\bINS\b"</code> молча ничего не находит. В сырой строке <code>r"\bINS\b"</code> запись <code>\b</code> доходит до <code>re</code> и означает границу слова.</p>
+        <p class="th-full">Поэтому шаблон с обратной косой чертой всегда пишут сырой строкой. Многие ставят <code>r</code> перед каждым шаблоном: тогда он не испортится, когда в него допишут <code>\b</code> или <code>\d</code>.</p>
+        <p class="rule">Ловушка 3. Если совпадения нет, <code>re.search()</code> возвращает <code>None</code>, и вызов <code>.group()</code> у результата останавливает программу ошибкой <code>AttributeError</code>. Проверяйте результат на <code>None</code>, как на странице 01.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 4. <code>re.match()</code> и <code>re.search()</code></h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">match_search.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln">header <span class="tok-op">=</span> <span class="tok-str">"&gt;sp|P12345|GENE_HUMAN"</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(re.match(<span class="tok-str">r"GENE"</span>, header))  <span class="tok-out"># → None</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(re.search(<span class="tok-str">r"GENE"</span>, header))</span>
+<span class="ln"><span class="tok-builtin">print</span>(re.match(<span class="tok-str">r"&gt;sp"</span>, header))</span></code></pre></div>
+            <div class="output-block predict"><span class="output-label">Вывод</span><pre>None
+&lt;re.Match object; span=(11, 15), match='GENE'&gt;
+&lt;re.Match object; span=(0, 3), match='&gt;sp'&gt;</pre></div>
+          </div>
+          <div class="analysis"><p>Строка 4 печатает <code>None</code>: заголовок начинается не с GENE. Строка 5 находит GENE в позиции Python 11. Строка 6 показывает, когда <code>re.match()</code> срабатывает: шаблон стоит в самом начале строки.</p></div>
+        </article>
+        <article class="example">
+          <h3>Пример 5. Граница слова и буква r</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">word_boundary.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln">fields <span class="tok-op">=</span> <span class="tok-str">"GN=INS PE=1"</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(re.search(<span class="tok-str">"\bINS\b"</span>, fields))  <span class="tok-out"># → None</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(re.search(<span class="tok-str">r"\bINS\b"</span>, fields))</span>
+<span class="ln"><span class="tok-builtin">print</span>(re.search(<span class="tok-str">r"\bIN\b"</span>, fields))  <span class="tok-out"># → None</span></span></code></pre></div>
+            <div class="output-block predict"><span class="output-label">Вывод</span><pre>None
+&lt;re.Match object; span=(3, 6), match='INS'&gt;
+None</pre></div>
+          </div>
+          <div class="analysis"><p>В строке 4 шаблон без <code>r</code>: в нем служебные символы вместо <code>\b</code>, и совпадения нет. В строке 5 сырая строка: INS стоит между знаком <code>=</code> и пробелом, это границы слова. В строке 6 после IN стоит буква S, граница не совпадает, и результат <code>None</code>.</p></div>
+        </article>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Замените в строке 3 текст на <code>"GN=INSR PE=1"</code> и запустите: вторая строка вывода тоже должна стать <code>None</code>.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">word_boundary.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln">fields <span class="tok-op">=</span> <span class="tok-str">"GN=INS PE=1"</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(re.search(<span class="tok-str">"\bINS\b"</span>, fields))  <span class="tok-out"># → None</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(re.search(<span class="tok-str">r"\bINS\b"</span>, fields))</span>
+<span class="ln"><span class="tok-builtin">print</span>(re.search(<span class="tok-str">r"\bIN\b"</span>, fields))  <span class="tok-out"># → None</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>None
+&lt;re.Match object; span=(3, 6), match='INS'&gt;
+None</pre></div>
+          </div>
+        </div>
+
+        <div class="step step-task">Задача</div>
+        <div class="level-tabs ex-variants" id="ex-1" data-exercise="ex-1">
+          <div class="tabs-list" role="tablist" aria-label="Уровень упражнения">
+            <button class="tab" type="button" role="tab" id="ex-1-tab-basic" aria-controls="ex-1-basic" data-level="basic" data-task="t8_06_1_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-medium" aria-controls="ex-1-medium" data-level="medium" data-task="t8_06_1_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-advanced" aria-controls="ex-1-advanced" data-level="advanced" data-task="t8_06_1_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-1-basic" role="tabpanel" aria-labelledby="ex-1-tab-basic">
+            <div class="panel-head"><p class="panel-note">Повторить разобранное в примере.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="basic"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-basic-task" data-level="exercise" data-variant="basic">
+              <h3>Упражнение 8.6.1. Организм</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает поля заголовка UniProt. Значение поля OS, название организма, может состоять из нескольких слов. После поля OS всегда стоит поле OX. Выведите название организма. Возьмите его группой с ленивым квантификатором. Ищите поле функцией <code>re.search()</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: поля заголовка UniProt вида <code>КЛЮЧ=значение</code> через пробел, длиной до 200 символов. Ключ&nbsp;— две заглавные латинские буквы.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Название организма.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">OS=Mus musculus OX=10090 GN=Ins2 PE=1 SV=1</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">Mus musculus</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Ленивый <code>.+?</code> берет как можно меньше символов и останавливается перед первым пробелом, за которым идет <code>OX=</code>. Жадный <code>.+</code> дошел бы до последнего поля.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>OS=Mus musculus OX=10090 GN=Ins2 PE=1 SV=1</pre></td><td><pre>Mus musculus</pre></td></tr>
+                <tr><td><pre>OS=Escherichia coli (strain K12) OX=83333</pre></td><td><pre>Escherichia coli (strain K12)</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Название организма в заголовке UniProt записано латинскими словами через пробел: Homo sapiens, Mus musculus. Класс <code>\w</code> пробел не пускает, а жадная точка забирает лишнее. Ленивый квантификатор останавливается на первом месте, где совпадает хвост шаблона: пробел и ключ следующего поля.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Заголовок UniProt</strong> — заголовок FASTA базы UniProt: база (sp или tr), номер доступа и имя записи через вертикальную черту, дальше название белка и поля вида <code>OS=Homo sapiens</code>.</li>
+                  <li><strong>Поля заголовка UniProt</strong> — пары ключ=значение после названия белка: OS (организм), OX (номер вида в таксономии), GN (имя гена), PE и SV (служебные числа).</li>
+                  <li><strong>Ленивый квантификатор</strong> — <code>*?</code> и <code>+?</code> берут как можно меньше символов.</li>
+                  <li><strong>Жадный квантификатор</strong> — <code>*</code> и <code>+</code> берут как можно больше символов и отступают, только если иначе шаблон не совпадет.</li>
+                  <li><strong>Группа</strong> — часть шаблона в круглых скобках; <code>.group(1)</code> возвращает текст первой группы, <code>.group()</code> все совпадение.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Хвост шаблона: пробел, две заглавные буквы и знак <code>=</code>.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно его вывод.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_06_1_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-medium" role="tabpanel" aria-labelledby="ex-1-tab-medium">
+            <div class="panel-head"><p class="panel-note">Применить самостоятельно.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="medium"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-medium-task" data-level="exercise" data-variant="medium">
+              <h3>Упражнение 8.6.1. Ген отдельным словом</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает имя гена и строки описаний гена. Выведите, в скольких строках имя гена стоит отдельным словом, а не частью другого слова: <code>INS</code> в <code>GN=INS</code> подходит, а в <code>INSR</code>, <code>PINS</code> и <code>INS_HUMAN</code> нет. Границы слова обозначьте записью <code>\b</code> в сырой строке. Проверяйте строку функцией <code>re.search()</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>В первой строке имя гена из заглавных букв и цифр. Во второй строке целое число <code>n</code> от 1 до 100. В следующих <code>n</code> строках строки текста длиной до 200 символов.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое число.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">INS<br>3<br>GN=INS PE=1<br>GN=INSR PE=1<br>insulin INS gene</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">2</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В первой строке <code>INS</code> стоит между знаком <code>=</code> и пробелом: это границы слова. Во второй строке за <code>INS</code> идет буква R, граница не совпадает.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>INS
+3
+GN=INS PE=1
+GN=INSR PE=1
+insulin INS gene</pre></td><td><pre>2</pre></td></tr>
+                <tr><td><pre>TP53
+1
+GN=TP53BP1</pre></td><td><pre>0</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Имена генов короткие, и одно имя часто входит в другое: INS (инсулин) входит в INSR (рецептор инсулина). Граница слова <code>\b</code> требует, чтобы рядом с именем стояли не буквы, не цифры и не знак <code>_</code>: в <code>INS_HUMAN</code> границы после INS нет. Без буквы <code>r</code> Python превращает <code>"\b"</code> в служебный символ, и шаблон молча ничего не находит.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Имя гена</strong> — короткое обозначение гена буквами и цифрами без пробелов, например BRCA1, Ins2, rpsD.</li>
+                  <li><strong>Граница слова <code>\b</code></strong> — место между символом из <code>\w</code> и символом не из <code>\w</code> или краем строки; само оно символов не забирает.</li>
+                  <li><strong>Сырая строка</strong> — строка <code>r"..."</code>: обратная косая черта в ней остается как есть, поэтому шаблоны пишут с <code>r</code>.</li>
+                  <li><strong>Функция <code>re.search()</code></strong> — ищет первое совпадение шаблона в строке и возвращает объект совпадения или <code>None</code>.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Шаблон собирается из трех строк: <code>r"\b"</code>, имя гена и снова <code>r"\b"</code>.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно его вывод.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_06_1_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-advanced" role="tabpanel" aria-labelledby="ex-1-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Нужно придумать, как применить изученное.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="advanced"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-advanced-task" data-level="exercise" data-variant="advanced">
+              <h3>Упражнение 8.6.1. От ATG до стоп-кодона</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Найдите в последовательности все участки, которые начинаются буквами ATG и кончаются ближайшей после них тройкой TAA, TAG или TGA; рамку считывания не учитывайте. Участки не перекрываются: следующий ищется после конца предыдущего. Выведите длины участков через пробел или слово <code>нет</code>, если участков нет. Ищите участки одним вызовом <code>re.findall()</code> с ленивым квантификатором.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: последовательность из букв A, C, G, T длиной от 1 до 1000.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Длины через пробел или слово <code>нет</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">CCATGCCTAAGATGTGACC</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">8 6</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Первый участок <code>ATGCCTAA</code> длиной 8. Следующий поиск начинается после TAA: участок <code>ATGTGA</code> длиной 6.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>CCATGCCTAAGATGTGACC</pre></td><td><pre>8 6</pre></td></tr>
+                <tr><td><pre>ATGCCC</pre></td><td><pre>нет</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Стоп-кодонов три, и альтернатива в группе описывает любой из них. Ленивый квантификатор останавливает участок на ближайшем стоп-кодоне. С группами <code>re.findall()</code> возвращает кортежи групп, а не весь участок, поэтому длину участка складывают из длины середины и двух троек.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Кодон</strong> — три подряд идущие буквы, которые читаются вместе; кодоны берут подряд от начала рамки считывания, без перекрытия.</li>
+                  <li><strong>Рамка считывания</strong> — способ разбить последовательность на кодоны: тройки берут подряд от выбранной буквы, например от первой буквы ATG.</li>
+                  <li><strong>Старт-кодон</strong> — кодон ATG, с которого начинается чтение гена.</li>
+                  <li><strong>Стоп-кодон</strong> — кодон TAA, TAG или TGA, на котором чтение гена заканчивается.</li>
+                  <li><strong>Ленивый квантификатор</strong> — <code>*?</code> и <code>+?</code> берут как можно меньше символов.</li>
+                  <li><strong>Группы в <code>re.findall()</code></strong> — если в шаблоне одна группа, в списке тексты этой группы; если групп две и больше, в списке кортежи групп.</li>
+                  <li><strong>Неперекрывающиеся совпадения</strong> — следующий поиск <code>re.findall()</code> начинается после конца предыдущего совпадения.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Жадный <code>.*</code> дошел бы до последнего стоп-кодона.</li><li>Середина может быть пустой: <code>ATGTAA</code> тоже участок.</li><li>Сверьтесь с примером: для ввода <code>CCATGCCTAAGATGTGACC</code> программа печатает <code>8 6</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_06_1_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="step step-star">Задача со звездочкой</div>
+        <p class="star-intro">Необязательная задача, в зачет не входит. За решение дается дополнительный опыт в игровом режиме.</p>
+        <div class="level-tabs star-variants" id="ex-star" data-star="ex-star">
+          <div class="tabs-list" role="tablist" aria-label="Уровень задачи со звездочкой">
+            <button class="tab" type="button" role="tab" id="ex-star-tab-basic" aria-controls="ex-star-basic" data-level="basic" data-task="t8_06_star_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-medium" aria-controls="ex-star-medium" data-level="medium" data-task="t8_06_star_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-advanced" aria-controls="ex-star-advanced" data-level="advanced" data-task="t8_06_star_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-star-basic" role="tabpanel" aria-labelledby="ex-star-tab-basic">
+            <div class="panel-head"><p class="panel-note">Сложнее базового упражнения.</p></div>
+            <article class="task task-star" id="ex-star-basic-task" data-level="star" data-variant="basic">
+              <h3>Задача со звездочкой 8.6. Текст без разметки</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Описание гена записано с разметкой: теги вида <code>&lt;b&gt;</code>, <code>&lt;/i&gt;</code> в угловых скобках. Тегом считается любой текст от знака <code>&lt;</code> до ближайшего знака <code>&gt;</code>. Удалите все теги функцией <code>re.sub()</code> и выведите оставшийся текст. Внутри тега нет знаков <code>&lt;</code> и <code>&gt;</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка текста с тегами длиной до 200 символов.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Строка без тегов.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">&lt;b&gt;INS&lt;/b&gt; gene of &lt;i&gt;Homo sapiens&lt;/i&gt;</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">INS gene of Homo sapiens</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Шаблон <code>&lt;.*?&gt;</code> находит каждый тег отдельно. Жадный <code>&lt;.*&gt;</code> взял бы все от первого <code>&lt;</code> до последнего <code>&gt;</code> вместе с текстом.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>&lt;b&gt;INS&lt;/b&gt; gene of &lt;i&gt;Homo sapiens&lt;/i&gt;</pre></td><td><pre>INS gene of Homo sapiens</pre></td></tr>
+                <tr><td><pre>no tags</pre></td><td><pre>no tags</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Описания генов на сайтах баз данных размечены тегами HTML: <code>&lt;i&gt;</code> делает текст курсивом, <code>&lt;/i&gt;</code> отменяет курсив. Чтобы получить чистый текст, теги заменяют пустой строкой.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Функция <code>re.sub()</code></strong> — заменяет все совпадения шаблона и возвращает новую строку; если совпадений нет, строка возвращается без изменений.</li>
+                  <li><strong>Ленивый квантификатор</strong> — <code>*?</code> и <code>+?</code> берут как можно меньше символов.</li>
+                  <li><strong>Жадный квантификатор</strong> — <code>*</code> и <code>+</code> берут как можно больше символов и отступают, только если иначе шаблон не совпадет.</li>
+                  <li><strong>Точка в шаблоне</strong> — совпадает с любым символом, кроме перевода строки; внутри квадратных скобок это обычная точка.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Тег начинается знаком <code>&lt;</code> и кончается ближайшим знаком <code>&gt;</code>.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно его вывод.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_06_star_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-medium" role="tabpanel" aria-labelledby="ex-star-tab-medium">
+            <div class="panel-head"><p class="panel-note">Сложнее среднего упражнения.</p></div>
+            <article class="task task-star" id="ex-star-medium-task" data-level="star" data-variant="medium">
+              <h3>Задача со звездочкой 8.6. Поле с пробелами</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает поля заголовка UniProt и ключ. Значения полей могут содержать пробелы, но не содержат знаков <code>=</code> и <code>|</code>. Выведите значение поля с данным ключом целиком или слово <code>нет</code>. Сначала функцией <code>re.sub()</code> поставьте вертикальную черту вместо каждого пробела, после которого начинается новое поле (ключ поля возьмите группой и верните в строку замены ссылкой на группу), затем разделите строку методом <code>split()</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: поля заголовка UniProt вида <code>КЛЮЧ=значение</code> через пробел, длиной до 200 символов. Ключ&nbsp;— две заглавные латинские буквы. Вторая строка: ключ.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Значение поля или слово <code>нет</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">OS=Danio rerio OX=7955 GN=ins<br>OS</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">Danio rerio</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">После замены строка становится <code>OS=Danio rerio|OX=7955|GN=ins</code>. Поле OS равно <code>Danio rerio</code>: пробел внутри значения не заменен, потому что за ним не стоит ключ.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>OS=Danio rerio OX=7955 GN=ins
+OS</pre></td><td><pre>Danio rerio</pre></td></tr>
+                <tr><td><pre>OX=9606 GN=INS
+PE</pre></td><td><pre>нет</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Пробел в заголовке UniProt разделяет и поля, и слова внутри названия организма. Отличить их помогает то, что стоит дальше: после пробела-разделителя идут две заглавные буквы и знак <code>=</code>. Ссылка <code>\1</code> возвращает ключ на место, и замена меняет только сам пробел.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Заголовок UniProt</strong> — заголовок FASTA базы UniProt: база (sp или tr), номер доступа и имя записи через вертикальную черту, дальше название белка и поля вида <code>OS=Homo sapiens</code>.</li>
+                  <li><strong>Поля заголовка UniProt</strong> — пары ключ=значение после названия белка: OS (организм), OX (номер вида в таксономии), GN (имя гена), PE и SV (служебные числа).</li>
+                  <li><strong>Функция <code>re.sub()</code></strong> — заменяет все совпадения шаблона и возвращает новую строку; если совпадений нет, строка возвращается без изменений.</li>
+                  <li><strong>Ссылка на группу в замене</strong> — <code>\1</code> в строке замены <code>re.sub()</code> подставляет текст первой группы, <code>\2</code> второй.</li>
+                  <li><strong>Группа</strong> — часть шаблона в круглых скобках; <code>.group(1)</code> возвращает текст первой группы, <code>.group()</code> все совпадение.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>В шаблоне группа берет ключ со знаком <code>=</code>, а в строке замены он возвращается ссылкой <code>\1</code> после черты.</li><li>Сверьтесь с примером: для ввода <code>OS=Danio rerio OX=7955 GN=ins</code>, <code>OS</code> программа печатает <code>Danio rerio</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_06_star_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-advanced" role="tabpanel" aria-labelledby="ex-star-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Сложнее продвинутого упражнения.</p></div>
+            <article class="task task-star" id="ex-star-advanced-task" data-level="star" data-variant="advanced">
+              <h3>Задача со звездочкой 8.6. Кодоны до стопа</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Найдите первый участок, который начинается кодоном ATG и кончается стоп-кодоном TAA, TAG или TGA в той же рамке считывания, ближайшим к ATG. Выведите, сколько кодонов стоит между ATG и стоп-кодоном, или -1, если такого участка нет. Если у первого ATG нет стоп-кодона в его рамке, участок ищут от следующего ATG; этим задача отличается от задачи со звездочкой 8.1. Решите задачу одним вызовом <code>re.search()</code>, без циклов: рамку задает группа из трех точек с ленивым квантификатором.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: последовательность из букв A, C, G, T длиной от 1 до 1000.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое число.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">ATGCTGAAATAG</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">2</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">После ATG тройки читаются от него: <code>CTG</code>, <code>AAA</code>, <code>TAG</code>. TGA с позиции Python 4 стоит не в рамке. Между ATG и TAG два кодона.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>ATGCTGAAATAG</pre></td><td><pre>2</pre></td></tr>
+                <tr><td><pre>ATGCC</pre></td><td><pre>-1</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Группа <code>(...)</code> описывает ровно три символа, и квантификатор после нее повторяет кодоны целиком, поэтому стоп-кодон после них стоит в рамке ATG. Ленивый квантификатор берет как можно меньше кодонов и останавливается на ближайшем стоп-кодоне. Если у ATG нет стоп-кодона в рамке, поиск переходит к следующему ATG.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Кодон</strong> — три подряд идущие буквы, которые читаются вместе; кодоны берут подряд от начала рамки считывания, без перекрытия.</li>
+                  <li><strong>Рамка считывания</strong> — способ разбить последовательность на кодоны: тройки берут подряд от выбранной буквы, например от первой буквы ATG.</li>
+                  <li><strong>Стоп-кодон</strong> — кодон TAA, TAG или TGA, на котором чтение гена заканчивается.</li>
+                  <li><strong>Группа</strong> — часть шаблона в круглых скобках; <code>.group(1)</code> возвращает текст первой группы, <code>.group()</code> все совпадение.</li>
+                  <li><strong>Ленивый квантификатор</strong> — <code>*?</code> и <code>+?</code> берут как можно меньше символов.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Группа повторов кодонов может быть пустой: <code>ATGTAA</code> дает 0.</li><li>В <code>.group(1)</code> попадают все кодоны между ATG и стоп-кодоном.</li><li>Сверьтесь с примером: для ввода <code>ATGCTGAAATAG</code> программа печатает <code>2</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_06_star_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="then">
+        <h2 class="block-title"><span class="i i-upload" aria-hidden="true"></span>Сдача работы</h2>
+        <ol class="submit-steps">
+          <li>В папке <code>projects_8</code> создайте папку <code>t8_06</code> и сохраните в нее решения упражнений этой страницы для своего уровня: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t8_06_1_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t8_06_1_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t8_06_1_advanced.py</code>.</span></li>
+          <li>Задача со звездочкой необязательная и в зачет не входит. Если вы ее решили, сохраните решение в ту же папку: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t8_06_star_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t8_06_star_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t8_06_star_advanced.py</code>.</span></li>
+          <li>Загрузите папку <code>t8_06</code> в свой репозиторий внутрь папки <code>projects_8</code> и отправьте изменения до срока. Итоговая проверка добавляет закрытые тесты, которых нет на странице: программа должна правильно работать на любых допустимых входных данных, а не только на примерах.</li>
+        </ol>
+        <p class="submit-choose">Нажмите «Выбрать уровень» в верхней панели и выберите уровень, согласованный с преподавателем: здесь останутся только имена файлов вашего уровня и появится структура папок.</p>
+        <p class="submit-tree-title">Итоговая структура папок должна выглядеть так (вместо <code>prokhorova_vp</code> имя вашей личной папки):</p>
+<pre class="tree" data-level="basic">prokhorova_vp/
+└── projects_8/
+    └── t8_06/
+        └── t8_06_1_basic.py</pre>
+<pre class="tree" data-level="medium">prokhorova_vp/
+└── projects_8/
+    └── t8_06/
+        └── t8_06_1_medium.py</pre>
+<pre class="tree" data-level="advanced">prokhorova_vp/
+└── projects_8/
+    └── t8_06/
+        └── t8_06_1_advanced.py</pre>
+      </section>
+      <nav class="pager pager-cards" aria-label="Переход между страницами">
+        <a class="pcard pcard-prev" href="t8_05.html"><span class="pcard-dir">← Назад</span><span class="pcard-title">05 Совпадения и замена</span></a>
+        <a class="pcard pcard-next" href="t8_07.html"><span class="pcard-dir">Дальше →</span><span class="pcard-title">07 FASTA и мотивы</span></a>
+      </nav>
+    </main>
+    </div>
+    <footer class="site-footer">
+      <p>Материалы учебного курса «Язык программирования Python».</p>
+      <p>Академический университет им.&nbsp;Ж.&nbsp;И.&nbsp;Алферова</p>
+      <p>Санкт-Петербург, 2026</p>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

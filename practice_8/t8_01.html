@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ru" data-theory-default="full" data-theory="full" data-home="../index.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>Шаблон и поиск. Практика 8. Python</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="../site-config.js"></script>
+  <script src="theme.js"></script>
+  <script src="data/practice.js"></script>
+  <script src="data/t8_01.js"></script>
+  <script src="checker.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+<div class="site">
+  <aside class="sidebar">
+    <p class="sidebar-title">Python · Практика 8</p>
+    <nav aria-label="Страницы практики">
+      <ul class="menu">
+        <li><a href="t8_00.html"><span class="menu-title"><span class="menu-code">00</span><span class="menu-name">Обзор практики</span></span></a></li>
+        <li class="menu-sub"><a class="current" aria-current="page" href="t8_01.html"><span class="menu-title"><span class="menu-code">01</span><span class="menu-name">Шаблон и поиск</span></span></a><ul class="menu-anchors" aria-label="Разделы и упражнения страницы"><li class="anc-group">Разделы</li><li><a href="#s1" data-section="s1"><span class="anc-num">1.</span> <span class="anc-text">Шаблон и регулярное выражение</span></a></li><li><a href="#s2" data-section="s2"><span class="anc-num">2.</span> <span class="anc-text">Объект совпадения</span></a></li><li class="anc-group">Упражнения</li><li><a class="anc-ex" href="#ex-1" data-ex-link="ex-1"><svg class="anc-ex-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="nb-cover nb-stroke" d="M1.2 8.6v12.2c3.8-.9 7.3-.4 10.8 1.4 3.5-1.8 7-2.3 10.8-1.4V8.6z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M3.4 5.3c3-.8 6-.3 8.6 1.5v12.3c-2.6-1.7-5.6-2.2-8.6-1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M12 6.8c2.6-1.8 5.6-2.3 8.6-1.5v12.4c-3-.8-6-.3-8.6 1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-line" d="M5.3 8.6h1.5M7.9 8.8h2.1M5.3 11h4.7M5.3 13.4h1.6M7.9 13.6h2.1" stroke-width="1.1" stroke-linecap="round" fill="none"/><path class="nb-pencil nb-stroke" d="M14.7 14.2l4.4-7.7 1.8 1-4.4 7.7z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-eraser nb-stroke" d="M19.1 6.5l.8-1.3a1.05 1.05 0 0 1 1.8 1l-.8 1.3z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-tip nb-stroke" d="M14.7 14.2l-.3 2.2 2.1-1.2z" stroke-width="1" stroke-linejoin="round"/></svg><span class="anc-ex-text"><span class="anc-ex-num">8.1.1</span> <span class="anc-ex-title" data-variant="basic">Позиция мотива</span><span class="anc-ex-title" data-variant="medium">Какой мотив раньше</span><span class="anc-ex-title" data-variant="advanced">Расстояние между вхождениями</span></span></a></li><li><a class="anc-star" href="#ex-star" data-ex-link="ex-star"><span class="anc-star-ic" aria-hidden="true">★</span><span class="anc-ex-text"><span class="anc-ex-num">8.1</span> <span class="anc-ex-title" data-variant="basic">Вырезать мотив</span><span class="anc-ex-title" data-variant="medium">Все позиции мотива</span><span class="anc-ex-title" data-variant="advanced">Длина гена</span></span></a></li></ul></li>
+        <li class="menu-sub"><a href="t8_02.html"><span class="menu-title"><span class="menu-code">02</span><span class="menu-name">Классы символов</span></span></a></li>
+        <li class="menu-sub"><a href="t8_03.html"><span class="menu-title"><span class="menu-code">03</span><span class="menu-name">Квантификаторы и якоря</span></span></a></li>
+        <li class="menu-sub"><a href="t8_04.html"><span class="menu-title"><span class="menu-code">04</span><span class="menu-name">Группы и альтернатива</span></span></a></li>
+        <li class="menu-sub"><a href="t8_05.html"><span class="menu-title"><span class="menu-code">05</span><span class="menu-name">Совпадения и замена</span></span></a></li>
+        <li class="menu-sub"><a href="t8_06.html"><span class="menu-title"><span class="menu-code">06</span><span class="menu-name">Жадные шаблоны</span></span></a></li>
+        <li class="menu-sub"><a href="t8_07.html"><span class="menu-title"><span class="menu-code">07</span><span class="menu-name">FASTA и мотивы</span></span></a></li>
+      </ul>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="page-header">
+      <span class="page-number" aria-hidden="true">01</span>
+      <p class="page-path"><span>Практика 8</span><span class="page-path-sep" aria-hidden="true">›</span><span>Регулярные выражения</span></p>
+      <h1>Шаблон и поиск</h1>
+      <p class="page-meta"><span class="page-time" title="Время на страницу"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>20 минут</span><span class="page-author" title="Автор"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1-4 4-5.8 7.5-5.8s6.5 1.8 7.5 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ерофеев&nbsp;А.&nbsp;И.</span></p>
+    </header>
+    <div class="page-body">
+    <main class="content">
+
+      <p class="goal-line"><span class="i i-target" aria-hidden="true"></span>Подключать модуль <code>re</code>, искать первое совпадение функцией <code>re.search()</code> и брать из объекта совпадения текст, границы и начало.</p>
+
+      <section class="subsection" id="s1">
+        <h2>1. Шаблон и регулярное выражение</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>До сих пор вы искали в строке конкретный текст: <code>"ATG" in seq</code>, <code>seq.find("ATG")</code>. Часто нужно найти не конкретную строку, а любую строку нужного вида: номер доступа, которого вы заранее не знаете, или участок «G, любая буква, C».</p>
+        <p class="definition"><span class="term">Шаблон</span> (pattern)&nbsp;— правило, которому должна отвечать строка.</p>
+        <p class="definition"><span class="term">Регулярное выражение</span> (regular expression)&nbsp;— запись шаблона строкой символов.</p>
+        <p>Обычные символы шаблона совпадают сами с собой: шаблон <code>GENE</code> находит текст GENE. Особый смысл есть у метасимволов <code>. ^ $ * + ? { } [ ] \ | ( )</code>; их разбирают страницы 02–04. С регулярными выражениями в Python работает модуль <code>re</code>; его подключают так же, как модуль <code>collections</code> в практике 6: <code>import re</code>.</p>
+        <p class="th-full">Шаблон описывает не одну строку, а множество строк: все, которые подходят под правило. Документация Python называет регулярные выражения маленьким языком внутри Python: у этого языка свои правила записи, и программа на Python передает ему шаблон строкой.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 1. Метод <code>split()</code> и <code>re.search()</code></h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">first_search.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln">h <span class="tok-op">=</span> <span class="tok-str">"&gt;sp|P12345|GENE_HUMAN"</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(h.split(<span class="tok-str">"|"</span>)[<span class="tok-num">1</span>])      <span class="tok-out"># → P12345</span></span>
+<span class="ln">m <span class="tok-op">=</span> re.search(<span class="tok-str">"GENE"</span>, h)</span>
+<span class="ln"><span class="tok-builtin">print</span>(m)</span>
+<span class="ln"><span class="tok-builtin">print</span>(m.group())            <span class="tok-out"># → GENE</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(m.span(), m.start())  <span class="tok-out"># → (11, 15) 11</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(re.search(<span class="tok-str">"XYZ"</span>, h))  <span class="tok-out"># → None</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>P12345
+&lt;re.Match object; span=(11, 15), match='GENE'&gt;
+GENE
+(11, 15) 11
+None</pre></div>
+          </div>
+          <div class="analysis"><p>Заголовок <code>&gt;sp|P12345|GENE_HUMAN</code> придуман для примеров практики: имени записи GENE_HUMAN в UniProt нет, а номер P12345 принадлежит другому белку. Строка 4 берет номер доступа методом <code>split()</code>: способ работает, пока формат заголовка точно известен. Строка 5 ищет шаблон <code>GENE</code>. Функция <code>re.search()</code> возвращает не строку и не число, а объект совпадения: строка 6 печатает его целиком. Строки 7 и 8 берут из него найденный текст, границы и начало. Строка 9 ищет текст, которого в заголовке нет, и получает <code>None</code>.</p></div>
+        </article>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Замените в строке 5 шаблон <code>"GENE"</code> на <code>"HUMAN"</code> и запустите: в выводе должны появиться <code>HUMAN</code> и <code>(16, 21) 16</code>.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">first_search.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln">h <span class="tok-op">=</span> <span class="tok-str">"&gt;sp|P12345|GENE_HUMAN"</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(h.split(<span class="tok-str">"|"</span>)[<span class="tok-num">1</span>])      <span class="tok-out"># → P12345</span></span>
+<span class="ln">m <span class="tok-op">=</span> re.search(<span class="tok-str">"GENE"</span>, h)</span>
+<span class="ln"><span class="tok-builtin">print</span>(m)</span>
+<span class="ln"><span class="tok-builtin">print</span>(m.group())            <span class="tok-out"># → GENE</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(m.span(), m.start())  <span class="tok-out"># → (11, 15) 11</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(re.search(<span class="tok-str">"XYZ"</span>, h))  <span class="tok-out"># → None</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>P12345
+&lt;re.Match object; span=(11, 15), match='GENE'&gt;
+GENE
+(11, 15) 11
+None</pre></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="subsection" id="s2">
+        <h2>2. Объект совпадения</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p class="rule">Функция <code>re.search(шаблон, строка)</code> просматривает строку слева направо и останавливается на первом совпадении. Если совпадение найдено, она возвращает объект совпадения, если нет, возвращает <code>None</code>.</p>
+        <p class="definition"><span class="term">Объект совпадения</span> (match object)&nbsp;— результат удачного поиска, из которого методами берут подробности.</p>
+        <p>Метод <code>.group()</code> возвращает найденный текст, <code>.span()</code> пару «начало, конец», <code>.start()</code> только начало. Конец, как в срезах, не включается: совпадение со <code>.span()</code>, равным <code>(2, 4)</code>, это срез <code>s[2:4]</code>.</p>
+        <p class="rule">У <code>None</code> методов совпадения нет. Поэтому результат <code>re.search()</code> сначала проверяют условием <code>if m is None:</code> или <code>if m is not None:</code>, а методы вызывают только в ветви, где совпадение найдено.</p>
+        <p class="th-full">Пока шаблон состоит из одних обычных символов, <code>re.search()</code> ищет то же, что оператор <code>in</code> и метод <code>find()</code>, и выгоды нет. Для поиска фиксированного текста методы строк проще и быстрее. Выгода появится на странице 02, когда в шаблоне появятся классы символов.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 2. Первое совпадение</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">span.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln">m <span class="tok-op">=</span> re.search(<span class="tok-str">"GC"</span>, <span class="tok-str">"ATGCGC"</span>)</span>
+<span class="ln"><span class="tok-builtin">print</span>(m.span())   <span class="tok-out"># → (2, 4)</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(m.group())  <span class="tok-out"># → GC</span></span></code></pre></div>
+            <div class="output-block predict"><span class="output-label">Вывод</span><pre>(2, 4)
+GC</pre></div>
+          </div>
+          <div class="analysis"><p>Поиск идет слева направо: в позиции Python 2 стоит G, за ней C, и <code>re.search()</code> останавливается. Второе вхождение GC с позиции Python 4 не ищется. Конец 4 не включается, поэтому найденный текст равен срезу <code>"ATGCGC"[2:4]</code>.</p></div>
+        </article>
+        <article class="example th-full">
+          <h3>Пример 3. Проверка на None</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">check_none.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln">seq <span class="tok-op">=</span> <span class="tok-str">"GATTACA"</span></span>
+<span class="ln"><span class="tok-kw">for</span> motif <span class="tok-kw">in</span> [<span class="tok-str">"TA"</span>, <span class="tok-str">"GC"</span>]:</span>
+<span class="ln">    m <span class="tok-op">=</span> re.search(motif, seq)</span>
+<span class="ln">    <span class="tok-kw">if</span> m <span class="tok-kw">is</span> <span class="tok-const">None</span>:</span>
+<span class="ln">        <span class="tok-builtin">print</span>(motif, <span class="tok-str">"нет"</span>)          <span class="tok-out"># → GC нет</span></span>
+<span class="ln">    <span class="tok-kw">else</span>:</span>
+<span class="ln">        <span class="tok-builtin">print</span>(motif, m.start() <span class="tok-op">+</span> <span class="tok-num">1</span>)  <span class="tok-out"># → TA 4</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>TA 4
+GC нет</pre></div>
+          </div>
+          <div class="analysis"><p>Для мотива TA поиск находит совпадение с позиции Python 3, и программа печатает позицию, считая буквы с 1. Мотива GC в строке нет: <code>re.search()</code> возвращает <code>None</code>, и срабатывает ветвь <code>if</code>. Метод <code>.start()</code> вызывается только в ветви <code>else</code>.</p></div>
+        </article>
+        <div class="mistake">
+          <p class="mistake-caption">Типичная ошибка: метод у результата без проверки</p>
+          <div class="code-block code-wrong"><span class="code-label">Неверно: нет проверки</span><pre><code><span class="ln">m <span class="tok-op">=</span> re.search(<span class="tok-str">"XYZ"</span>, h)</span>
+<span class="ln"><span class="tok-builtin">print</span>(m.group())</span></code></pre></div>
+          <div class="code-block code-right"><span class="code-label">Верно</span><pre><code><span class="ln">m <span class="tok-op">=</span> re.search(<span class="tok-str">"XYZ"</span>, h)</span>
+<span class="ln"><span class="tok-kw">if</span> m <span class="tok-kw">is</span> <span class="tok-kw">not</span> <span class="tok-const">None</span>:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(m.group())</span></code></pre></div>
+          <p>Если совпадения нет, <code>m</code> равно <code>None</code>, и вызов <code>m.group()</code> останавливает программу ошибкой <code>AttributeError</code>: у значения <code>None</code> нет метода <code>group()</code>. Строки выше ошибки при этом уже выполнены, поэтому часть вывода успевает напечататься.</p>
+        </div>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Замените в строке 3 строку <code>"ATGCGC"</code> на <code>"GCATGC"</code> и запустите: первая строка вывода должна стать <code>(0, 2)</code>.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">span.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln">m <span class="tok-op">=</span> re.search(<span class="tok-str">"GC"</span>, <span class="tok-str">"ATGCGC"</span>)</span>
+<span class="ln"><span class="tok-builtin">print</span>(m.span())   <span class="tok-out"># → (2, 4)</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(m.group())  <span class="tok-out"># → GC</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>(2, 4)
+GC</pre></div>
+          </div>
+        </div>
+
+        <div class="step step-task">Задача</div>
+        <div class="level-tabs ex-variants" id="ex-1" data-exercise="ex-1">
+          <div class="tabs-list" role="tablist" aria-label="Уровень упражнения">
+            <button class="tab" type="button" role="tab" id="ex-1-tab-basic" aria-controls="ex-1-basic" data-level="basic" data-task="t8_01_1_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-medium" aria-controls="ex-1-medium" data-level="medium" data-task="t8_01_1_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-advanced" aria-controls="ex-1-advanced" data-level="advanced" data-task="t8_01_1_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-1-basic" role="tabpanel" aria-labelledby="ex-1-tab-basic">
+            <div class="panel-head"><p class="panel-note">Повторить разобранное в примере.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="basic"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-basic-task" data-level="exercise" data-variant="basic">
+              <h3>Упражнение 8.1.1. Позиция мотива</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает последовательность и мотив и ищет первое вхождение мотива функцией <code>re.search()</code>; шаблоном служит сам мотив. Выведите позицию начала первого вхождения, считая буквы с 1, или слово <code>нет</code>, если мотива в последовательности нет.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Две строки: последовательность из букв A, C, G, T длиной от 1 до 1000 и мотив из этих же букв длиной от 1 до 10.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое число или слово <code>нет</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">GATTACA<br>TA</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">4</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В <code>GATTACA</code> мотив <code>TA</code> впервые стоит на месте четвертой и пятой букв. Метод <code>.start()</code> возвращает 3, потому что Python считает с нуля; к нему прибавляется 1.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>GATTACA
+TA</pre></td><td><pre>4</pre></td></tr>
+                <tr><td><pre>ACGT
+GG</pre></td><td><pre>нет</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>В задачах Rosalind позиции букв считают с 1, а Python считает с нуля. Функция <code>re.search()</code> возвращает объект совпадения, из которого берут начало методом <code>.start()</code>, или <code>None</code>, если мотива нет. Проверка на <code>None</code> стоит раньше, чем вызов метода.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Мотив</strong> — короткий участок последовательности определенного вида; его ищут в последовательности.</li>
+                  <li><strong>Позиция с 1</strong> — номер буквы, если первая буква последовательности имеет номер 1, как в задачах Rosalind; позиция в Python на 1 меньше.</li>
+                  <li><strong>Функция <code>re.search()</code></strong> — ищет первое совпадение шаблона в строке и возвращает объект совпадения или <code>None</code>.</li>
+                  <li><strong>Объект совпадения</strong> — результат <code>re.search()</code> при удачном поиске: <code>.group()</code> дает найденный текст, <code>.span()</code> начало и конец, <code>.start()</code> начало.</li>
+                  <li><strong>Значение <code>None</code></strong> — результат поиска без совпадения; его проверяют условием <code>if m is None:</code> или <code>if m is not None:</code>.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Подключите модуль первой строкой: <code>import re</code>.</li><li>Сохраните результат <code>re.search(motif, seq)</code> в переменной и проверьте ее условием <code>if match is None:</code>.</li><li>Позиция с 1 на единицу больше, чем <code>match.start()</code>.</li><li>Сверьтесь с примером: для ввода <code>GATTACA</code>, <code>TA</code> программа печатает <code>4</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_01_1_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-medium" role="tabpanel" aria-labelledby="ex-1-tab-medium">
+            <div class="panel-head"><p class="panel-note">Применить самостоятельно.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="medium"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-medium-task" data-level="exercise" data-variant="medium">
+              <h3>Упражнение 8.1.1. Какой мотив раньше</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает последовательность и два разных мотива одинаковой длины. Найдите первое вхождение каждого мотива функцией <code>re.search()</code> и выведите тот мотив, который начинается раньше. Если в последовательности есть только один из мотивов, выведите его. Если нет ни одного, выведите слово <code>нет</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Три строки: последовательность из букв A, C, G, T длиной от 1 до 1000 и два разных мотива из этих же букв одной длины от 1 до 10.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Один мотив или слово <code>нет</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">GATTACA<br>ACA<br>TTA</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">TTA</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В <code>GATTACA</code> мотив <code>ACA</code> начинается с позиции Python 4, а <code>TTA</code> с позиции 2. Раньше начинается <code>TTA</code>.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>GATTACA
+ACA
+TTA</pre></td><td><pre>TTA</pre></td></tr>
+                <tr><td><pre>ACGT
+GG
+TT</pre></td><td><pre>нет</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Мотивы ищут в одной и той же последовательности и сравнивают, где каждый появляется впервые. Объект совпадения есть, только если мотив найден, поэтому сначала разбирают случаи с <code>None</code>, а начала сравнивают, когда найдены оба. Два разных мотива одной длины не могут начинаться в одной позиции.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Мотив</strong> — короткий участок последовательности определенного вида; его ищут в последовательности.</li>
+                  <li><strong>Функция <code>re.search()</code></strong> — ищет первое совпадение шаблона в строке и возвращает объект совпадения или <code>None</code>.</li>
+                  <li><strong>Объект совпадения</strong> — результат <code>re.search()</code> при удачном поиске: <code>.group()</code> дает найденный текст, <code>.span()</code> начало и конец, <code>.start()</code> начало.</li>
+                  <li><strong>Значение <code>None</code></strong> — результат поиска без совпадения; его проверяют условием <code>if m is None:</code> или <code>if m is not None:</code>.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Сохраните оба результата <code>re.search()</code> в двух переменных.</li><li>Разберите четыре случая: нет обоих, есть только первый, есть только второй, есть оба.</li><li>Сверьтесь с примером: для ввода <code>GATTACA</code>, <code>ACA</code>, <code>TTA</code> программа печатает <code>TTA</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_01_1_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-advanced" role="tabpanel" aria-labelledby="ex-1-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Нужно придумать, как применить изученное.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="advanced"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-advanced-task" data-level="exercise" data-variant="advanced">
+              <h3>Упражнение 8.1.1. Расстояние между вхождениями</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает последовательность и мотив. Выведите, на сколько позиций второе вхождение мотива сдвинуто относительно первого. Вхождения могут перекрываться: в <code>AAAA</code> мотив <code>AA</code> входит с позиций Python 0, 1 и 2, и ответ равен 1. Если вхождение одно или мотива нет, выведите знак <code>-</code>. Ищите вхождения функцией <code>re.search()</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Две строки: последовательность из букв A, C, G, T длиной от 1 до 1000 и мотив из этих же букв длиной от 1 до 10.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое число или знак <code>-</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">GATATATG<br>ATA</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">2</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В <code>GATATATG</code> мотив <code>ATA</code> впервые начинается с позиции Python 1. Следующее вхождение ищут, начиная со следующей буквы: оно начинается с позиции Python 3. Разность равна 2.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>GATATATG
+ATA</pre></td><td><pre>2</pre></td></tr>
+                <tr><td><pre>ACGT
+CG</pre></td><td><pre>-</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p><code>re.search()</code> всегда находит первое вхождение. Чтобы найти следующее, поиск повторяют в хвосте строки, который начинается сразу за началом первого вхождения, а к найденному началу прибавляют длину отрезанной части.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Мотив</strong> — короткий участок последовательности определенного вида; его ищут в последовательности.</li>
+                  <li><strong>Вхождение с перекрытием</strong> — следующее вхождение может начаться внутри предыдущего: в AAAA подстрока AA входит три раза.</li>
+                  <li><strong>Функция <code>re.search()</code></strong> — ищет первое совпадение шаблона в строке и возвращает объект совпадения или <code>None</code>.</li>
+                  <li><strong>Объект совпадения</strong> — результат <code>re.search()</code> при удачном поиске: <code>.group()</code> дает найденный текст, <code>.span()</code> начало и конец, <code>.start()</code> начало.</li>
+                  <li><strong>Значение <code>None</code></strong> — результат поиска без совпадения; его проверяют условием <code>if m is None:</code> или <code>if m is not None:</code>.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Срез <code>seq[first + 1:]</code> начинается со следующей буквы после начала первого вхождения.</li><li>Начало в срезе отсчитывается от начала среза.</li><li>Сверьтесь с примером: для ввода <code>GATATATG</code>, <code>ATA</code> программа печатает <code>2</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_01_1_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="step step-star">Задача со звездочкой</div>
+        <p class="star-intro">Необязательная задача, в зачет не входит. За решение дается дополнительный опыт в игровом режиме.</p>
+        <div class="level-tabs star-variants" id="ex-star" data-star="ex-star">
+          <div class="tabs-list" role="tablist" aria-label="Уровень задачи со звездочкой">
+            <button class="tab" type="button" role="tab" id="ex-star-tab-basic" aria-controls="ex-star-basic" data-level="basic" data-task="t8_01_star_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-medium" aria-controls="ex-star-medium" data-level="medium" data-task="t8_01_star_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-advanced" aria-controls="ex-star-advanced" data-level="advanced" data-task="t8_01_star_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-star-basic" role="tabpanel" aria-labelledby="ex-star-tab-basic">
+            <div class="panel-head"><p class="panel-note">Сложнее базового упражнения.</p></div>
+            <article class="task task-star" id="ex-star-basic-task" data-level="star" data-variant="basic">
+              <h3>Задача со звездочкой 8.1. Вырезать мотив</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает последовательность и мотив. Удалите из последовательности первое вхождение мотива и выведите то, что осталось. Границы вхождения возьмите методом <code>.span()</code> объекта совпадения. Если мотива нет, выведите последовательность без изменений; если вхождение занимает всю строку, выведите знак <code>-</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Две строки: последовательность из букв A, C, G, T длиной от 1 до 1000 и мотив из этих же букв длиной от 1 до 10.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одна строка.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">GATTACA<br>TTA</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">GACA</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В <code>GATTACA</code> мотив <code>TTA</code> занимает позиции Python со 2 до 5, конец не включается. Остаются срезы <code>GA</code> и <code>CA</code>.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>GATTACA
+TTA</pre></td><td><pre>GACA</pre></td></tr>
+                <tr><td><pre>ACGT
+GG</pre></td><td><pre>ACGT</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Метод <code>.span()</code> возвращает начало и конец совпадения парой чисел, конец не включается, как в срезе. Поэтому части строки до вхождения и после него получаются срезами с этими числами.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Мотив</strong> — короткий участок последовательности определенного вида; его ищут в последовательности.</li>
+                  <li><strong>Функция <code>re.search()</code></strong> — ищет первое совпадение шаблона в строке и возвращает объект совпадения или <code>None</code>.</li>
+                  <li><strong>Метод <code>.span()</code></strong> — возвращает кортеж из начала и конца совпадения; конец, как в срезе, не включается.</li>
+                  <li><strong>Значение <code>None</code></strong> — результат поиска без совпадения; его проверяют условием <code>if m is None:</code> или <code>if m is not None:</code>.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Распакуйте пару: <code>begin, end = match.span()</code>.</li><li>Сверьтесь с примером: для ввода <code>GATTACA</code>, <code>TTA</code> программа печатает <code>GACA</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_01_star_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-medium" role="tabpanel" aria-labelledby="ex-star-tab-medium">
+            <div class="panel-head"><p class="panel-note">Сложнее среднего упражнения.</p></div>
+            <article class="task task-star" id="ex-star-medium-task" data-level="star" data-variant="medium">
+              <h3>Задача со звездочкой 8.1. Все позиции мотива</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает последовательность и мотив. Выведите через пробел позиции всех вхождений мотива, считая буквы с 1. Вхождения могут перекрываться. Если мотива нет, выведите слово <code>нет</code>. Ищите вхождения функцией <code>re.search()</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Две строки: последовательность из букв A, C, G, T длиной от 1 до 1000 и мотив из этих же букв длиной от 1 до 10.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Позиции через пробел или слово <code>нет</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">GATATATGCATATACTT<br>ATAT</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">2 4 10</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В <code>GATATATGCATATACTT</code> мотив <code>ATAT</code> начинается с букв 2, 4 и 10. Вхождения с букв 2 и 4 перекрываются.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>GATATATGCATATACTT
+ATAT</pre></td><td><pre>2 4 10</pre></td></tr>
+                <tr><td><pre>ACGT
+TT</pre></td><td><pre>нет</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Задача Rosalind SUBS: найти все позиции мотива, считая с 1. Поиск повторяют в цикле <code>while</code>: каждый раз отрезают строку сразу за началом найденного вхождения и помнят, сколько букв уже отрезано.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Мотив</strong> — короткий участок последовательности определенного вида; его ищут в последовательности.</li>
+                  <li><strong>Вхождение с перекрытием</strong> — следующее вхождение может начаться внутри предыдущего: в AAAA подстрока AA входит три раза.</li>
+                  <li><strong>Позиция с 1</strong> — номер буквы, если первая буква последовательности имеет номер 1, как в задачах Rosalind; позиция в Python на 1 меньше.</li>
+                  <li><strong>Функция <code>re.search()</code></strong> — ищет первое совпадение шаблона в строке и возвращает объект совпадения или <code>None</code>.</li>
+                  <li><strong>Значение <code>None</code></strong> — результат поиска без совпадения; его проверяют условием <code>if m is None:</code> или <code>if m is not None:</code>.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Храните смещение: сколько букв от начала строки уже пропущено.</li><li>Цикл заканчивается, когда <code>re.search()</code> возвращает <code>None</code>.</li><li>Сверьтесь с примером: для ввода <code>GATATATGCATATACTT</code>, <code>ATAT</code> программа печатает <code>2 4 10</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_01_star_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-advanced" role="tabpanel" aria-labelledby="ex-star-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Сложнее продвинутого упражнения.</p></div>
+            <article class="task task-star" id="ex-star-advanced-task" data-level="star" data-variant="advanced">
+              <h3>Задача со звездочкой 8.1. Длина гена</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Ген начинается первым старт-кодоном ATG и кончается первым стоп-кодоном TAA, TAG или TGA, который стоит в той же рамке считывания: расстояние от начала ATG до начала стоп-кодона делится на 3. Выведите длину гена вместе со старт- и стоп-кодоном. Если ATG нет или после него нет стоп-кодона в той же рамке, выведите 0. Ищите кодоны функцией <code>re.search()</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: последовательность из букв A, C, G, T длиной от 1 до 1000.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое число.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">CCATGTAAGG</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">6</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">ATG стоит в позиции Python 2. TAA в позиции Python 5 стоит в той же рамке: расстояние 5 − 2 = 3 делится на 3. Длина гена от начала ATG до конца TAA: 3 + 3 = 6.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>CCATGTAAGG</pre></td><td><pre>6</pre></td></tr>
+                <tr><td><pre>ATGCTGAAAATAG</pre></td><td><pre>0</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Стоп-кодон завершает ген, только если стоит в той же рамке, что и старт-кодон: кодоны читаются тройками от ATG. Тройка TGA, которая начинается внутри кодона, ген не обрывает. Поэтому для каждого стоп-кодона перебирают его вхождения, пока не найдется вхождение в рамке, и из трех ответов берут ближайший.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Кодон</strong> — три подряд идущие буквы, которые читаются вместе; кодоны берут подряд от начала рамки считывания, без перекрытия.</li>
+                  <li><strong>Рамка считывания</strong> — способ разбить последовательность на кодоны: тройки берут подряд от выбранной буквы, например от первой буквы ATG.</li>
+                  <li><strong>Старт-кодон</strong> — кодон ATG, с которого начинается чтение гена.</li>
+                  <li><strong>Стоп-кодон</strong> — кодон TAA, TAG или TGA, на котором чтение гена заканчивается.</li>
+                  <li><strong>Функция <code>re.search()</code></strong> — ищет первое совпадение шаблона в строке и возвращает объект совпадения или <code>None</code>.</li>
+                  <li><strong>Значение <code>None</code></strong> — результат поиска без совпадения; его проверяют условием <code>if m is None:</code> или <code>if m is not None:</code>.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Каждый из трех стоп-кодонов ищите отдельно циклом <code>while</code>, сдвигая начало поиска на одну букву за найденное вхождение.</li><li>Поиск стоп-кодона начинайте сразу после ATG: срез <code>seq[begin + 3:]</code>.</li><li>Сверьтесь с примером: для ввода <code>CCATGTAAGG</code> программа печатает <code>6</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_01_star_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="then">
+        <h2 class="block-title"><span class="i i-upload" aria-hidden="true"></span>Сдача работы</h2>
+        <ol class="submit-steps">
+          <li>Внутри личной папки создайте папку <code>projects_8</code>: в ней будут все работы практики 8.</li>
+          <li>В папке <code>projects_8</code> создайте папку <code>t8_01</code> и сохраните в нее решения упражнений этой страницы для своего уровня: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t8_01_1_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t8_01_1_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t8_01_1_advanced.py</code>.</span></li>
+          <li>Задача со звездочкой необязательная и в зачет не входит. Если вы ее решили, сохраните решение в ту же папку: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t8_01_star_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t8_01_star_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t8_01_star_advanced.py</code>.</span></li>
+          <li>Загрузите папку <code>t8_01</code> в свой репозиторий внутрь папки <code>projects_8</code> и отправьте изменения до срока. Итоговая проверка добавляет закрытые тесты, которых нет на странице: программа должна правильно работать на любых допустимых входных данных, а не только на примерах.</li>
+        </ol>
+        <p class="submit-choose">Нажмите «Выбрать уровень» в верхней панели и выберите уровень, согласованный с преподавателем: здесь останутся только имена файлов вашего уровня и появится структура папок.</p>
+        <p class="submit-tree-title">Итоговая структура папок должна выглядеть так (вместо <code>prokhorova_vp</code> имя вашей личной папки):</p>
+<pre class="tree" data-level="basic">prokhorova_vp/
+└── projects_8/
+    └── t8_01/
+        └── t8_01_1_basic.py</pre>
+<pre class="tree" data-level="medium">prokhorova_vp/
+└── projects_8/
+    └── t8_01/
+        └── t8_01_1_medium.py</pre>
+<pre class="tree" data-level="advanced">prokhorova_vp/
+└── projects_8/
+    └── t8_01/
+        └── t8_01_1_advanced.py</pre>
+      </section>
+      <nav class="pager pager-cards" aria-label="Переход между страницами">
+        <a class="pcard pcard-prev" href="t8_00.html"><span class="pcard-dir">← Назад</span><span class="pcard-title">00 Обзор практики</span></a>
+        <a class="pcard pcard-next" href="t8_02.html"><span class="pcard-dir">Дальше →</span><span class="pcard-title">02 Классы символов</span></a>
+      </nav>
+    </main>
+    </div>
+    <footer class="site-footer">
+      <p>Материалы учебного курса «Язык программирования Python».</p>
+      <p>Академический университет им.&nbsp;Ж.&nbsp;И.&nbsp;Алферова</p>
+      <p>Санкт-Петербург, 2026</p>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

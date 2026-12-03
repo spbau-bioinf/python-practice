@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ru" data-theory-default="full" data-theory="full" data-home="../index.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>FASTA и мотивы. Практика 8. Python</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="../site-config.js"></script>
+  <script src="theme.js"></script>
+  <script src="data/practice.js"></script>
+  <script src="data/t8_07.js"></script>
+  <script src="checker.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+<div class="site">
+  <aside class="sidebar">
+    <p class="sidebar-title">Python · Практика 8</p>
+    <nav aria-label="Страницы практики">
+      <ul class="menu">
+        <li><a href="t8_00.html"><span class="menu-title"><span class="menu-code">00</span><span class="menu-name">Обзор практики</span></span></a></li>
+        <li class="menu-sub"><a href="t8_01.html"><span class="menu-title"><span class="menu-code">01</span><span class="menu-name">Шаблон и поиск</span></span></a></li>
+        <li class="menu-sub"><a href="t8_02.html"><span class="menu-title"><span class="menu-code">02</span><span class="menu-name">Классы символов</span></span></a></li>
+        <li class="menu-sub"><a href="t8_03.html"><span class="menu-title"><span class="menu-code">03</span><span class="menu-name">Квантификаторы и якоря</span></span></a></li>
+        <li class="menu-sub"><a href="t8_04.html"><span class="menu-title"><span class="menu-code">04</span><span class="menu-name">Группы и альтернатива</span></span></a></li>
+        <li class="menu-sub"><a href="t8_05.html"><span class="menu-title"><span class="menu-code">05</span><span class="menu-name">Совпадения и замена</span></span></a></li>
+        <li class="menu-sub"><a href="t8_06.html"><span class="menu-title"><span class="menu-code">06</span><span class="menu-name">Жадные шаблоны</span></span></a></li>
+        <li class="menu-sub"><a class="current" aria-current="page" href="t8_07.html"><span class="menu-title"><span class="menu-code">07</span><span class="menu-name">FASTA и мотивы</span></span></a><ul class="menu-anchors" aria-label="Разделы и упражнения страницы"><li class="anc-group">Разделы</li><li><a href="#s1" data-section="s1"><span class="anc-num">1.</span> <span class="anc-text">Заголовок UniProt</span></a></li><li><a href="#s2" data-section="s2"><span class="anc-num">2.</span> <span class="anc-text">Мотивы PROSITE</span></a></li><li class="anc-group">Упражнения</li><li><a class="anc-ex" href="#ex-1" data-ex-link="ex-1"><svg class="anc-ex-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="nb-cover nb-stroke" d="M1.2 8.6v12.2c3.8-.9 7.3-.4 10.8 1.4 3.5-1.8 7-2.3 10.8-1.4V8.6z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M3.4 5.3c3-.8 6-.3 8.6 1.5v12.3c-2.6-1.7-5.6-2.2-8.6-1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M12 6.8c2.6-1.8 5.6-2.3 8.6-1.5v12.4c-3-.8-6-.3-8.6 1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-line" d="M5.3 8.6h1.5M7.9 8.8h2.1M5.3 11h4.7M5.3 13.4h1.6M7.9 13.6h2.1" stroke-width="1.1" stroke-linecap="round" fill="none"/><path class="nb-pencil nb-stroke" d="M14.7 14.2l4.4-7.7 1.8 1-4.4 7.7z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-eraser nb-stroke" d="M19.1 6.5l.8-1.3a1.05 1.05 0 0 1 1.8 1l-.8 1.3z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-tip nb-stroke" d="M14.7 14.2l-.3 2.2 2.1-1.2z" stroke-width="1" stroke-linejoin="round"/></svg><span class="anc-ex-text"><span class="anc-ex-num">8.7.1</span> <span class="anc-ex-title" data-variant="basic">Номера доступа из файла</span><span class="anc-ex-title" data-variant="medium">Длины белков</span><span class="anc-ex-title" data-variant="advanced">Гены организма</span></span></a></li><li><a class="anc-ex" href="#ex-2" data-ex-link="ex-2"><svg class="anc-ex-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="nb-cover nb-stroke" d="M1.2 8.6v12.2c3.8-.9 7.3-.4 10.8 1.4 3.5-1.8 7-2.3 10.8-1.4V8.6z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M3.4 5.3c3-.8 6-.3 8.6 1.5v12.3c-2.6-1.7-5.6-2.2-8.6-1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M12 6.8c2.6-1.8 5.6-2.3 8.6-1.5v12.4c-3-.8-6-.3-8.6 1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-line" d="M5.3 8.6h1.5M7.9 8.8h2.1M5.3 11h4.7M5.3 13.4h1.6M7.9 13.6h2.1" stroke-width="1.1" stroke-linecap="round" fill="none"/><path class="nb-pencil nb-stroke" d="M14.7 14.2l4.4-7.7 1.8 1-4.4 7.7z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-eraser nb-stroke" d="M19.1 6.5l.8-1.3a1.05 1.05 0 0 1 1.8 1l-.8 1.3z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-tip nb-stroke" d="M14.7 14.2l-.3 2.2 2.1-1.2z" stroke-width="1" stroke-linejoin="round"/></svg><span class="anc-ex-text"><span class="anc-ex-num">8.7.2</span> <span class="anc-ex-title" data-variant="basic">Первый мотив гликозилирования</span><span class="anc-ex-title" data-variant="medium">Все мотивы с перекрытием</span><span class="anc-ex-title" data-variant="advanced">Паттерн PROSITE</span></span></a></li><li><a class="anc-star" href="#ex-star" data-ex-link="ex-star"><span class="anc-star-ic" aria-hidden="true">★</span><span class="anc-ex-text"><span class="anc-ex-num">8.7</span> <span class="anc-ex-title" data-variant="basic">Сайт с кодами IUPAC</span><span class="anc-ex-title" data-variant="medium">Белки с мотивом</span><span class="anc-ex-title" data-variant="advanced">Позиции мотива по записям</span></span></a></li></ul></li>
+      </ul>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="page-header">
+      <span class="page-number" aria-hidden="true">07</span>
+      <p class="page-path"><span>Практика 8</span><span class="page-path-sep" aria-hidden="true">›</span><span>Регулярные выражения</span></p>
+      <h1>FASTA и мотивы</h1>
+      <p class="page-meta"><span class="page-time" title="Время на страницу"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>35 минут</span><span class="page-author" title="Автор"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1-4 4-5.8 7.5-5.8s6.5 1.8 7.5 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ерофеев&nbsp;А.&nbsp;И.</span></p>
+    </header>
+    <div class="page-body">
+    <main class="content">
+
+      <p class="goal-line"><span class="i i-target" aria-hidden="true"></span>Разбирать заголовки FASTA базы UniProt по полям, переводить паттерны PROSITE и коды IUPAC в регулярные выражения и находить все вхождения мотива.</p>
+
+      <section class="subsection" id="s1">
+        <h2>1. Заголовок UniProt</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>Файл FASTA из базы UniProt состоит из записей. Запись начинается строкой-заголовком со знаком &gt;, под ней идут строки последовательности. Заголовок устроен по полям:</p>
+        <div class="output-block"><span class="output-label">Заголовок</span><pre>&gt;sp|P01308|INS_HUMAN Insulin OS=Homo sapiens OX=9606 GN=INS PE=1 SV=1</pre></div>
+        <div class="table-wrap"><table class="data"><thead><tr><th>Поле</th><th>Пример</th><th>Часть шаблона</th></tr></thead><tbody><tr><td>база: <code>sp</code> (Swiss-Prot) или <code>tr</code> (TrEMBL)</td><td><code>sp</code></td><td><code>^&gt;(sp|tr)</code></td></tr><tr><td>разделитель</td><td><code>|</code></td><td><code>\|</code></td></tr><tr><td>номер доступа</td><td><code>P01308</code></td><td><code>([^|]+)</code></td></tr><tr><td>имя записи: белок (у базы tr номер доступа) и вид</td><td><code>INS_HUMAN</code></td><td><code>(\w+)</code></td></tr><tr><td>организм</td><td><code>OS=Homo sapiens</code></td><td><code>OS=(.+?) [A-Z]{2}=</code></td></tr><tr><td>имя гена</td><td><code>GN=INS</code></td><td><code>GN=(\S+)</code></td></tr></tbody></table></div>
+        <p class="rule">Якорь <code>^</code> относится к началу всего текста, поэтому текст файла сначала делят на строки методом <code>splitlines()</code> и проверяют каждую строку отдельно. Строки последовательности не начинаются со знака &gt;: для них <code>re.search()</code> возвращает <code>None</code>, и условие <code>if</code> их пропускает.</p>
+        <p>Для номера доступа шаблон <code>[^|]+</code> надежнее, чем <code>\w+</code>: он берет все до черты, в том числе дефис в номере изоформы <code>Q4R572-2</code>.</p>
+        <p class="th-full">UniProt публикует и полный шаблон номера доступа; его разбирает задача со звездочкой 8.4:</p>
+        <div class="code-block th-full"><span class="code-label">Шаблон UniProt</span><pre><code>accession <span class="tok-op">=</span> <span class="tok-str">r"[OPQ][0-9][A-Z0-9]{3}[0-9]|[A-NR-Z][0-9]([A-Z][A-Z0-9]{2}[0-9]){1,2}"</span></code></pre></div>
+        <p class="th-full">Такой шаблон нужен, когда номер ищут в свободном тексте, например во фразе статьи, где места номера заранее неизвестно. В заголовке место номера задано чертами, и достаточно взять все между ними.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 1. Номера и имена из всех заголовков</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">headers.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln">fasta <span class="tok-op">=</span> <span class="tok-str">"""&gt;sp|P01308|INS_HUMAN Insulin</span></span>
+<span class="ln"><span class="tok-str">MALWMRLLPLLALLALWGPDPAAA</span></span>
+<span class="ln"><span class="tok-str">&gt;sp|P12345|GENE_HUMAN</span></span>
+<span class="ln"><span class="tok-str">MKNNSTAQ"""</span></span>
+<span class="ln">pattern <span class="tok-op">=</span> <span class="tok-str">r"^&gt;(sp|tr)\|([^|]+)\|(\w+)"</span></span>
+<span class="ln"><span class="tok-kw">for</span> line <span class="tok-kw">in</span> fasta.splitlines():</span>
+<span class="ln">    match <span class="tok-op">=</span> re.search(pattern, line)</span>
+<span class="ln">    <span class="tok-kw">if</span> match <span class="tok-kw">is</span> <span class="tok-kw">not</span> <span class="tok-const">None</span>:</span>
+<span class="ln">        <span class="tok-builtin">print</span>(match.group(<span class="tok-num">2</span>), match.group(<span class="tok-num">3</span>))</span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>P01308 INS_HUMAN
+P12345 GENE_HUMAN</pre></div>
+          </div>
+          <div class="analysis"><p>Метод <code>splitlines()</code> делит текст на четыре строки. Для заголовков шаблон совпадает, и строка 11 печатает вторую и третью группы: номер доступа и имя записи. Для строк последовательности <code>re.search()</code> возвращает <code>None</code>, и строка 11 не выполняется.</p></div>
+        </article>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Замените в строке 11 вывод на <code>match.group(1)</code> и запустите: обе строки вывода должны стать <code>sp</code>.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">headers.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln">fasta <span class="tok-op">=</span> <span class="tok-str">"""&gt;sp|P01308|INS_HUMAN Insulin</span></span>
+<span class="ln"><span class="tok-str">MALWMRLLPLLALLALWGPDPAAA</span></span>
+<span class="ln"><span class="tok-str">&gt;sp|P12345|GENE_HUMAN</span></span>
+<span class="ln"><span class="tok-str">MKNNSTAQ"""</span></span>
+<span class="ln">pattern <span class="tok-op">=</span> <span class="tok-str">r"^&gt;(sp|tr)\|([^|]+)\|(\w+)"</span></span>
+<span class="ln"><span class="tok-kw">for</span> line <span class="tok-kw">in</span> fasta.splitlines():</span>
+<span class="ln">    match <span class="tok-op">=</span> re.search(pattern, line)</span>
+<span class="ln">    <span class="tok-kw">if</span> match <span class="tok-kw">is</span> <span class="tok-kw">not</span> <span class="tok-const">None</span>:</span>
+<span class="ln">        <span class="tok-builtin">print</span>(match.group(<span class="tok-num">2</span>), match.group(<span class="tok-num">3</span>))</span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>P01308 INS_HUMAN
+P12345 GENE_HUMAN</pre></div>
+          </div>
+        </div>
+
+        <div class="step step-task">Задача</div>
+        <div class="level-tabs ex-variants" id="ex-1" data-exercise="ex-1">
+          <div class="tabs-list" role="tablist" aria-label="Уровень упражнения">
+            <button class="tab" type="button" role="tab" id="ex-1-tab-basic" aria-controls="ex-1-basic" data-level="basic" data-task="t8_07_1_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-medium" aria-controls="ex-1-medium" data-level="medium" data-task="t8_07_1_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-advanced" aria-controls="ex-1-advanced" data-level="advanced" data-task="t8_07_1_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-1-basic" role="tabpanel" aria-labelledby="ex-1-tab-basic">
+            <div class="panel-head"><p class="panel-note">Повторить разобранное в примере.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="basic"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-basic-task" data-level="exercise" data-variant="basic">
+              <h3>Упражнение 8.7.1. Номера доступа из файла</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает строки файла FASTA из базы UniProt. Выведите номера доступа всех заголовков по одному в строке. Номер доступа может кончаться дефисом и номером изоформы; выводите его целиком: <code>Q4R572-2</code>. Номер возьмите группой, без метода <code>split()</code>. Строки последовательностей пропускайте: для них <code>re.search()</code> вернет <code>None</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>В первой строке целое число <code>n</code> от 1 до 100. В следующих <code>n</code> строках строки файла FASTA длиной до 200 символов: заголовки UniProt и строки белковых последовательностей. Первая строка файла&nbsp;— заголовок.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Номера доступа, каждый на отдельной строке.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">4<br>&gt;sp|P01308|INS_HUMAN Insulin<br>MALWMRLLPL<br>&gt;sp|Q4R572-2|1433B_MACFA Isoform Short<br>MDKSELV</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">P01308<br>Q4R572-2</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Строка <code>MALWMRLLPL</code> не начинается со знака &gt; и пропускается. У второго заголовка номер <code>Q4R572-2</code>: класс <code>[^|]+</code> берет все до черты вместе с дефисом.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>4
+&gt;sp|P01308|INS_HUMAN Insulin
+MALWMRLLPL
+&gt;sp|Q4R572-2|1433B_MACFA Isoform Short
+MDKSELV</pre></td><td><pre>P01308
+Q4R572-2</pre></td></tr>
+                <tr><td><pre>2
+&gt;tr|A0A142MW14|A0A142MW14_CANEN Maturase K
+MGEYEVYLEL</pre></td><td><pre>A0A142MW14</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Номер доступа в заголовке стоит между первой и второй чертой. Класс <code>\w+</code> не взял бы дефис в номере изоформы, а класс <code>[^|]+</code> берет все символы до ближайшей черты, какими бы они ни были.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовая запись последовательностей: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Белковая последовательность</strong> — запись белка строкой заглавных латинских букв; каждая буква обозначает одну аминокислоту.</li>
+                  <li><strong>Заголовок UniProt</strong> — заголовок FASTA базы UniProt: база (sp или tr), номер доступа и имя записи через вертикальную черту, дальше название белка и поля вида <code>OS=Homo sapiens</code>.</li>
+                  <li><strong>Номер доступа</strong> — постоянный идентификатор записи в базе данных, например P01308 в UniProt.</li>
+                  <li><strong>Номер изоформы</strong> — число после дефиса в конце номера доступа: в <code>Q4R572-2</code> это 2; так UniProt обозначает вариант того же белка.</li>
+                  <li><strong>Класс с отрицанием</strong> — <code>[^ACGT]</code> совпадает с одним любым символом, кроме перечисленных.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Строка-заголовок начинается со знака &gt; и названия базы: <code>^&gt;(sp|tr)\|</code>.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно его вывод.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_07_1_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-medium" role="tabpanel" aria-labelledby="ex-1-tab-medium">
+            <div class="panel-head"><p class="panel-note">Применить самостоятельно.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="medium"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-medium-task" data-level="exercise" data-variant="medium">
+              <h3>Упражнение 8.7.1. Длины белков</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает строки файла FASTA из базы UniProt. Последовательность записи может занимать несколько строк. Для каждой записи выведите через пробел номер доступа и длину белковой последовательности: сколько букв во всех ее строках. Номер доступа может кончаться дефисом и номером изоформы, например <code>Q4R572-2</code>; выводите его целиком. Заголовки распознавайте функцией <code>re.search()</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>В первой строке целое число <code>n</code> от 1 до 100. В следующих <code>n</code> строках строки файла FASTA длиной до 200 символов: заголовки UniProt и строки белковых последовательностей. Первая строка файла&nbsp;— заголовок.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>По строке на запись: номер доступа и длина через пробел.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">5<br>&gt;sp|P01308|INS_HUMAN Insulin<br>MALWMRLLPL<br>LALLALW<br>&gt;sp|P12345|GENE_HUMAN<br>MKNNSTAQ</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">P01308 17<br>P12345 8</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Первая запись: строки <code>MALWMRLLPL</code> и <code>LALLALW</code>, 10 + 7 = 17 букв. Вторая запись: одна строка из 8 букв.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>5
+&gt;sp|P01308|INS_HUMAN Insulin
+MALWMRLLPL
+LALLALW
+&gt;sp|P12345|GENE_HUMAN
+MKNNSTAQ</pre></td><td><pre>P01308 17
+P12345 8</pre></td></tr>
+                <tr><td><pre>1
+&gt;sp|P1|A_B</pre></td><td><pre>P1 0</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>В файле FASTA строка последовательности обычно не длиннее 60 букв, поэтому белок записан несколькими строками подряд, до следующего заголовка. Строку относят к той записи, чей заголовок встретился последним.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовая запись последовательностей: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Заголовок FASTA</strong> — строка, которая начинается со знака <code>&gt;</code> и описывает последовательность под ней.</li>
+                  <li><strong>Заголовок UniProt</strong> — заголовок FASTA базы UniProt: база (sp или tr), номер доступа и имя записи через вертикальную черту, дальше название белка и поля вида <code>OS=Homo sapiens</code>.</li>
+                  <li><strong>Номер доступа</strong> — постоянный идентификатор записи в базе данных, например P01308 в UniProt.</li>
+                  <li><strong>Номер изоформы</strong> — число после дефиса в конце номера доступа: в <code>Q4R572-2</code> это 2; так UniProt обозначает вариант того же белка.</li>
+                  <li><strong>Белковая последовательность</strong> — запись белка строкой заглавных латинских букв; каждая буква обозначает одну аминокислоту.</li>
+                  <li><strong>Функция <code>re.search()</code></strong> — ищет первое совпадение шаблона в строке и возвращает объект совпадения или <code>None</code>.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Заведите два списка: номера доступа и длины. Заголовок добавляет в них по элементу, строка последовательности увеличивает последнюю длину.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно его вывод.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_07_1_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-advanced" role="tabpanel" aria-labelledby="ex-1-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Нужно придумать, как применить изученное.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="advanced"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-advanced-task" data-level="exercise" data-variant="advanced">
+              <h3>Упражнение 8.7.1. Гены организма</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает название организма и строки файла FASTA из базы UniProt. Выведите через пробел имена генов (значения поля GN) из тех записей, у которых поле OS совпадает с названием организма целиком. Поле GN есть не в каждом заголовке: такие записи пропускайте. После поля OS в заголовке всегда стоит поле OX. Если подходящих имен нет, выведите слово <code>нет</code>. Ищите поля функцией <code>re.search()</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>В первой строке название организма. Во второй строке целое число <code>n</code> от 1 до 100. В следующих <code>n</code> строках строки файла FASTA длиной до 200 символов.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Имена генов через пробел или слово <code>нет</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">Homo sapiens<br>5<br>&gt;sp|P01308|INS_HUMAN Insulin OS=Homo sapiens OX=9606 GN=INS PE=1 SV=1<br>MALW<br>&gt;sp|P01326|INS2_MOUSE Insulin-2 OS=Mus musculus OX=10090 GN=Ins2 PE=1 SV=1<br>&gt;sp|P0DOX5|IGG1_HUMAN Immunoglobulin gamma-1 heavy chain OS=Homo sapiens OX=9606 PE=1 SV=2<br>MK</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">INS</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">У первой записи организм <code>Homo sapiens</code> и ген INS. У второй организм <code>Mus musculus</code>. У третьей организм подходит, но поля GN нет.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>Homo sapiens
+5
+&gt;sp|P01308|INS_HUMAN Insulin OS=Homo sapiens OX=9606 GN=INS PE=1 SV=1
+MALW
+&gt;sp|P01326|INS2_MOUSE Insulin-2 OS=Mus musculus OX=10090 GN=Ins2 PE=1 SV=1
+&gt;sp|P0DOX5|IGG1_HUMAN Immunoglobulin gamma-1 heavy chain OS=Homo sapiens OX=9606 PE=1 SV=2
+MK</pre></td><td><pre>INS</pre></td></tr>
+                <tr><td><pre>Mus musculus
+1
+&gt;sp|P01308|INS_HUMAN Insulin OS=Homo sapiens OX=9606 GN=INS PE=1 SV=1</pre></td><td><pre>нет</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Название организма состоит из нескольких слов, поэтому его берут ленивым квантификатором до следующего поля. Имя гена не содержит пробелов. Поле GN необязательное: у части белков ген неизвестен, и такие записи нужно пропустить, не останавливая программу.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовая запись последовательностей: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Заголовок UniProt</strong> — заголовок FASTA базы UniProt: база (sp или tr), номер доступа и имя записи через вертикальную черту, дальше название белка и поля вида <code>OS=Homo sapiens</code>.</li>
+                  <li><strong>Поля заголовка UniProt</strong> — пары ключ=значение после названия белка: OS (организм), OX (номер вида в таксономии), GN (имя гена), PE и SV (служебные числа).</li>
+                  <li><strong>Имя гена</strong> — короткое обозначение гена буквами и цифрами без пробелов, например BRCA1, Ins2, rpsD.</li>
+                  <li><strong>Ленивый квантификатор</strong> — <code>*?</code> и <code>+?</code> берут как можно меньше символов.</li>
+                  <li><strong>Значение <code>None</code></strong> — результат поиска без совпадения; его проверяют условием <code>if m is None:</code> или <code>if m is not None:</code>.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Ищите поля OS и GN двумя отдельными вызовами <code>re.search()</code>.</li><li>Сравните название организма целиком: <code>Homo sapiens</code> и <code>Homo sapiens neanderthalensis</code> разные организмы.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно его вывод.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_07_1_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="subsection" id="s2">
+        <h2>2. Мотивы PROSITE</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p class="definition"><span class="term">Мотив</span> (motif)&nbsp;— короткий участок последовательности определенного вида.</p>
+        <p>База PROSITE описывает мотивы белков своей записью, паттернами. Паттерн переводится в регулярное выражение Python по таблице.</p>
+        <div class="table-wrap"><table class="data"><thead><tr><th>PROSITE</th><th>Смысл</th><th>Python</th></tr></thead><tbody><tr><td><code>[ST]</code></td><td>S или T</td><td><code>[ST]</code></td></tr><tr><td><code>{P}</code></td><td>любая буква, кроме P</td><td><code>[^P]</code></td></tr><tr><td><code>x</code></td><td>любая буква</td><td><code>.</code></td></tr><tr><td><code>x(2,4)</code></td><td>от 2 до 4 любых букв</td><td><code>.{2,4}</code></td></tr><tr><td><code>&lt;</code>, <code>&gt;</code></td><td>начало и конец последовательности</td><td><code>^</code>, <code>$</code></td></tr><tr><td><code>-</code></td><td>разделитель элементов</td><td>убрать</td></tr></tbody></table></div>
+        <p>Коды IUPAC для нуклеотидов переводятся так же: R (A или G) становится классом <code>[AG]</code>, Y (C или T) классом <code>[CT]</code>, N классом <code>[ACGT]</code>.</p>
+        <p class="rule"><code>re.findall()</code> находит только неперекрывающиеся совпадения: следующий поиск начинается после конца предыдущего. Чтобы найти все вхождения, в том числе перекрывающиеся, мотив проверяют в каждой позиции: <code>re.match(шаблон, seq[index:])</code> ищет совпадение в начале среза, который начинается с позиции <code>index</code>.</p>
+        <p class="th-full">Позиции в задачах Rosalind считают с 1, поэтому к началу совпадения прибавляют единицу. Перекрытия встречаются и у нуклеотидных мотивов: <code>ATAT</code> в <code>GATATATGCATATACTT</code> стоит с позиций 2, 4 и 10, а <code>re.findall()</code> находит только два совпадения.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 2. Мотив N-гликозилирования</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">glycosylation.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln">seq <span class="tok-op">=</span> <span class="tok-str">"MKNNSTAQ"</span></span>
+<span class="ln">pattern <span class="tok-op">=</span> <span class="tok-str">r"N[^P][ST][^P]"</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(re.findall(pattern, seq))  <span class="tok-out"># → ['NNST']</span></span>
+<span class="ln">match <span class="tok-op">=</span> re.search(pattern, seq)</span>
+<span class="ln"><span class="tok-builtin">print</span>(match.start() <span class="tok-op">+</span> <span class="tok-num">1</span>)         <span class="tok-out"># → 3</span></span></code></pre></div>
+            <div class="output-block predict"><span class="output-label">Вывод</span><pre>['NNST']
+3</pre></div>
+          </div>
+          <div class="analysis"><p>Паттерн <code>N-{P}-[ST]-{P}</code> в Python записан как <code>N[^P][ST][^P]</code>. <code>re.findall()</code> нашла <code>NNST</code>, а следующий поиск начался после него, с буквы A: мотив <code>NSTA</code>, который начинается с четвертой буквы, потерян. Строка 7 печатает позицию первого мотива, считая с 1.</p></div>
+        </article>
+        <article class="example">
+          <h3>Пример 3. Проверка каждой позиции</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">overlaps.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln">seq <span class="tok-op">=</span> <span class="tok-str">"MKNNSTAQ"</span></span>
+<span class="ln">pattern <span class="tok-op">=</span> <span class="tok-str">r"N[^P][ST][^P]"</span></span>
+<span class="ln">positions <span class="tok-op">=</span> []</span>
+<span class="ln"><span class="tok-kw">for</span> index <span class="tok-kw">in</span> <span class="tok-builtin">range</span>(<span class="tok-builtin">len</span>(seq)):</span>
+<span class="ln">    <span class="tok-kw">if</span> re.match(pattern, seq[index:]) <span class="tok-kw">is</span> <span class="tok-kw">not</span> <span class="tok-const">None</span>:</span>
+<span class="ln">        positions.append(index <span class="tok-op">+</span> <span class="tok-num">1</span>)</span>
+<span class="ln"><span class="tok-builtin">print</span>(positions)  <span class="tok-out"># → [3, 4]</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>[3, 4]</pre></div>
+          </div>
+          <div class="analysis"><p>Цикл передает в <code>re.match()</code> срезы, которые начинаются с каждой позиции. Мотив совпадает в начале среза с позиции Python 2 и с позиции 3, и в список попадают обе позиции, считая с 1.</p></div>
+        </article>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Замените в строке 3 белок на <code>"NGTGNNST"</code> и запустите: в выводе должен появиться список <code>[1, 5]</code>.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">overlaps.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> re</span>
+<span class="ln"></span>
+<span class="ln">seq <span class="tok-op">=</span> <span class="tok-str">"MKNNSTAQ"</span></span>
+<span class="ln">pattern <span class="tok-op">=</span> <span class="tok-str">r"N[^P][ST][^P]"</span></span>
+<span class="ln">positions <span class="tok-op">=</span> []</span>
+<span class="ln"><span class="tok-kw">for</span> index <span class="tok-kw">in</span> <span class="tok-builtin">range</span>(<span class="tok-builtin">len</span>(seq)):</span>
+<span class="ln">    <span class="tok-kw">if</span> re.match(pattern, seq[index:]) <span class="tok-kw">is</span> <span class="tok-kw">not</span> <span class="tok-const">None</span>:</span>
+<span class="ln">        positions.append(index <span class="tok-op">+</span> <span class="tok-num">1</span>)</span>
+<span class="ln"><span class="tok-builtin">print</span>(positions)  <span class="tok-out"># → [3, 4]</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>[3, 4]</pre></div>
+          </div>
+        </div>
+
+        <div class="step step-task">Задача</div>
+        <div class="level-tabs ex-variants" id="ex-2" data-exercise="ex-2">
+          <div class="tabs-list" role="tablist" aria-label="Уровень упражнения">
+            <button class="tab" type="button" role="tab" id="ex-2-tab-basic" aria-controls="ex-2-basic" data-level="basic" data-task="t8_07_2_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-2-tab-medium" aria-controls="ex-2-medium" data-level="medium" data-task="t8_07_2_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-2-tab-advanced" aria-controls="ex-2-advanced" data-level="advanced" data-task="t8_07_2_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-2-basic" role="tabpanel" aria-labelledby="ex-2-tab-basic">
+            <div class="panel-head"><p class="panel-note">Повторить разобранное в примере.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="basic"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-2-basic-task" data-level="exercise" data-variant="basic">
+              <h3>Упражнение 8.7.2. Первый мотив гликозилирования</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Мотив N-гликозилирования записан в PROSITE паттерном <code>N-{P}-[ST]-{P}</code>: буква N, любая буква, кроме P, буква S или T, любая буква, кроме P. Переведите паттерн в регулярное выражение Python, запись <code>{P}</code> переведите классом с отрицанием, и выведите позицию начала первого мотива в белке, считая с 1, или 0, если мотива нет. Ищите мотив функцией <code>re.search()</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: белковая последовательность из заглавных латинских букв длиной от 1 до 1000.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое число.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">MKNKSAQ</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">3</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Участок <code>NKSA</code> начинается с буквы 3: N, затем K (не P), затем S, затем A (не P).</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>MKNKSAQ</pre></td><td><pre>3</pre></td></tr>
+                <tr><td><pre>MKNPSAQ</pre></td><td><pre>0</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>К аминокислоте N в таком участке клетка присоединяет цепочку сахаров. В PROSITE запись <code>{P}</code> значит «кроме P», а в Python фигурные скобки задают число повторов, поэтому <code>{P}</code> переводят в класс с отрицанием <code>[^P]</code>.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Белковая последовательность</strong> — запись белка строкой заглавных латинских букв; каждая буква обозначает одну аминокислоту.</li>
+                  <li><strong>Мотив N-гликозилирования</strong> — участок белка из четырех букв: N, любая, кроме P, затем S или T, затем любая, кроме P; паттерн PROSITE <code>N-{P}-[ST]-{P}</code>. Здесь N обозначает аминокислоту аспарагин, а не неизвестный нуклеотид, как в записи ДНК.</li>
+                  <li><strong>Паттерн PROSITE</strong> — запись мотива белка в базе PROSITE: элементы через дефис, <code>x</code> означает любую букву, <code>{P}</code> любую, кроме P, <code>[ST]</code> одну из букв S и T.</li>
+                  <li><strong>Класс с отрицанием</strong> — <code>[^ACGT]</code> совпадает с одним любым символом, кроме перечисленных.</li>
+                  <li><strong>Позиция с 1</strong> — номер буквы, если первая буква последовательности имеет номер 1, как в задачах Rosalind; позиция в Python на 1 меньше.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Дефисы PROSITE в шаблон не переносятся.</li><li>Сверьтесь с примером: для ввода <code>MKNKSAQ</code> программа печатает <code>3</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_07_2_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-2-medium" role="tabpanel" aria-labelledby="ex-2-tab-medium">
+            <div class="panel-head"><p class="panel-note">Применить самостоятельно.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="medium"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-2-medium-task" data-level="exercise" data-variant="medium">
+              <h3>Упражнение 8.7.2. Все мотивы с перекрытием</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Выведите через пробел позиции начала всех мотивов N-гликозилирования <code>N-{P}-[ST]-{P}</code> в белке, считая с 1. Мотивы могут перекрываться: <code>NNSTA</code> содержит мотивы с позиций 1 и 2. Если мотивов нет, выведите слово <code>нет</code>. Проверяйте каждую позицию функцией <code>re.match()</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: белковая последовательность из заглавных латинских букв длиной от 1 до 1000.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Позиции через пробел или слово <code>нет</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">MKNNSTAQ</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">3 4</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">С буквы 3 стоит <code>NNST</code>, с буквы 4 <code>NSTA</code>. <code>re.findall()</code> нашла бы только первый: поиск продолжается после конца совпадения.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>MKNNSTAQ</pre></td><td><pre>3 4</pre></td></tr>
+                <tr><td><pre>MKNPSAQ</pre></td><td><pre>нет</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Задача Rosalind MPRT просит все позиции мотива, в том числе перекрывающиеся. <code>re.findall()</code> их пропускает, поэтому мотив проверяют в каждой позиции отдельно: <code>re.match()</code> ищет совпадение только в начале строки, а срез <code>seq[index:]</code> начинается с нужной позиции.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Белковая последовательность</strong> — запись белка строкой заглавных латинских букв; каждая буква обозначает одну аминокислоту.</li>
+                  <li><strong>Мотив N-гликозилирования</strong> — участок белка из четырех букв: N, любая, кроме P, затем S или T, затем любая, кроме P; паттерн PROSITE <code>N-{P}-[ST]-{P}</code>. Здесь N обозначает аминокислоту аспарагин, а не неизвестный нуклеотид, как в записи ДНК.</li>
+                  <li><strong>Вхождение с перекрытием</strong> — следующее вхождение может начаться внутри предыдущего: в AAAA подстрока AA входит три раза.</li>
+                  <li><strong>Функция <code>re.match()</code></strong> — ищет совпадение только в начале строки.</li>
+                  <li><strong>Позиция с 1</strong> — номер буквы, если первая буква последовательности имеет номер 1, как в задачах Rosalind; позиция в Python на 1 меньше.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Срез, который начинается с позиции <code>index</code>, передайте в <code>re.match()</code>.</li><li>Сверьтесь с примером: для ввода <code>MKNNSTAQ</code> программа печатает <code>3 4</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_07_2_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-2-advanced" role="tabpanel" aria-labelledby="ex-2-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Нужно придумать, как применить изученное.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="advanced"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-2-advanced-task" data-level="exercise" data-variant="advanced">
+              <h3>Упражнение 8.7.2. Паттерн PROSITE</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает паттерн PROSITE и белок. Элементы паттерна разделены дефисами. Элементом служит заглавная буква, буквы в квадратных скобках (одна из них), буквы в фигурных скобках (любая, кроме них) или <code>x</code> (любая буква). После элемента может стоять число повторов в круглых скобках: <code>x(2)</code> или <code>x(2,4)</code>. Переведите паттерн в регулярное выражение функцией <code>re.sub()</code> и выведите позицию начала первого совпадения, считая с 1, или 0. Ищите совпадение функцией <code>re.search()</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Две строки: паттерн PROSITE длиной до 100 символов и белковая последовательность из заглавных латинских букв длиной от 1 до 1000.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое число.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">C-x(2,4)-C-x(3)-[LIVMFYWC]<br>MKCKKCAAALQ</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">3</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Паттерн <code>C-x(2,4)-C-x(3)-[LIVMFYWC]</code> переводится в <code>C.{2,4}C.{3}[LIVMFYWC]</code>. Совпадение <code>CKKCAAAL</code> начинается с буквы 3.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>C-x(2,4)-C-x(3)-[LIVMFYWC]
+MKCKKCAAALQ</pre></td><td><pre>3</pre></td></tr>
+                <tr><td><pre>N-{P}-[ST]-{P}
+MKNPSAQ</pre></td><td><pre>0</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>База PROSITE хранит тысячи мотивов белков в своей записи. Каждому правилу записи соответствует регулярное выражение Python, и перевод делается несколькими заменами по шаблонам. Ссылка на группу переносит буквы и числа из старой записи в новую.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Белковая последовательность</strong> — запись белка строкой заглавных латинских букв; каждая буква обозначает одну аминокислоту.</li>
+                  <li><strong>Паттерн PROSITE</strong> — запись мотива белка в базе PROSITE: элементы через дефис, <code>x</code> означает любую букву, <code>{P}</code> любую, кроме P, <code>[ST]</code> одну из букв S и T.</li>
+                  <li><strong>Функция <code>re.sub()</code></strong> — заменяет все совпадения шаблона и возвращает новую строку; если совпадений нет, строка возвращается без изменений.</li>
+                  <li><strong>Ссылка на группу в замене</strong> — <code>\1</code> в строке замены <code>re.sub()</code> подставляет текст первой группы, <code>\2</code> второй.</li>
+                  <li><strong>Экранирование</strong> — обратная косая черта перед метасимволом: <code>\|</code> ищет саму черту, <code>\.</code> саму точку.</li>
+                  <li><strong>Квантификатор</strong> — повторяет элемент слева: <code>*</code> 0 и более раз, <code>+</code> 1 и более, <code>?</code> 0 или 1, <code>{n}</code> ровно n раз, <code>{n,m}</code> от n до m раз.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>В первом аргументе <code>re.sub()</code> скобки PROSITE экранируйте: <code>\(</code>, <code>\{</code>. В строке замены экранировать их не нужно.</li><li>Порядок замен важен: фигурные скобки PROSITE переводят раньше, чем круглые превращаются в фигурные.</li><li>Сверьтесь с примером: для ввода <code>C-x(2,4)-C-x(3)-[LIVMFYWC]</code>, <code>MKCKKCAAALQ</code> программа печатает <code>3</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_07_2_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="step step-star">Задача со звездочкой</div>
+        <p class="star-intro">Необязательная задача, в зачет не входит. За решение дается дополнительный опыт в игровом режиме.</p>
+        <div class="level-tabs star-variants" id="ex-star" data-star="ex-star">
+          <div class="tabs-list" role="tablist" aria-label="Уровень задачи со звездочкой">
+            <button class="tab" type="button" role="tab" id="ex-star-tab-basic" aria-controls="ex-star-basic" data-level="basic" data-task="t8_07_star_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-medium" aria-controls="ex-star-medium" data-level="medium" data-task="t8_07_star_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-advanced" aria-controls="ex-star-advanced" data-level="advanced" data-task="t8_07_star_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-star-basic" role="tabpanel" aria-labelledby="ex-star-tab-basic">
+            <div class="panel-head"><p class="panel-note">Сложнее базового упражнения.</p></div>
+            <article class="task task-star" id="ex-star-basic-task" data-level="star" data-variant="basic">
+              <h3>Задача со звездочкой 8.7. Сайт с кодами IUPAC</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Сайт фермента записан буквами A, C, G, T и кодами IUPAC: R означает A или G, Y означает C или T, N любую из четырех букв. Переведите сайт в шаблон функцией <code>re.sub()</code> и выведите число неперекрывающихся вхождений сайта в последовательность. Найдите вхождения функцией <code>re.findall()</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Две строки: сайт из букв A, C, G, T, R, Y, N длиной от 1 до 10 и последовательность из букв A, C, G, T длиной от 1 до 1000.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое число.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">GANTC<br>GAATCCGACTC</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">2</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Сайт <code>GANTC</code> переводится в <code>GA[ACGT]TC</code>. В строке два вхождения: <code>GAATC</code> и <code>GACTC</code>.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>GANTC
+GAATCCGACTC</pre></td><td><pre>2</pre></td></tr>
+                <tr><td><pre>GARTC
+GACTC</pre></td><td><pre>0</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Фермент HinfI разрезает ДНК на участках вида GANTC, где на третьем месте может стоять любая буква. Код IUPAC обозначает несколько букв сразу и в шаблоне превращается в класс символов.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Сайт рестрикции</strong> — короткая последовательность ДНК, которую узнает фермент рестрикции и в которой он разрезает молекулу.</li>
+                  <li><strong>Нуклеотид</strong> — звено цепи ДНК или РНК; в записи последовательности ДНК это одна из букв A, C, G, T.</li>
+                  <li><strong>Код IUPAC</strong> — буква, обозначающая несколько нуклеотидов сразу: R значит A или G, Y значит C или T, N значит любой нуклеотид.</li>
+                  <li><strong>Класс символов</strong> — <code>[ACGT]</code> совпадает с одним символом из перечисленных, <code>[0-9]</code> с одним символом из диапазона.</li>
+                  <li><strong>Функция <code>re.sub()</code></strong> — заменяет все совпадения шаблона и возвращает новую строку; если совпадений нет, строка возвращается без изменений.</li>
+                  <li><strong>Функция <code>re.findall()</code></strong> — возвращает список всех совпадений шаблона, каждое строкой; если совпадений нет, список пустой.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Каждую букву кода замените своим классом.</li><li>Сверьтесь с примером: для ввода <code>GANTC</code>, <code>GAATCCGACTC</code> программа печатает <code>2</code>.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_07_star_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-medium" role="tabpanel" aria-labelledby="ex-star-tab-medium">
+            <div class="panel-head"><p class="panel-note">Сложнее среднего упражнения.</p></div>
+            <article class="task task-star" id="ex-star-medium-task" data-level="star" data-variant="medium">
+              <h3>Задача со звездочкой 8.7. Белки с мотивом</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает строки файла FASTA из базы UniProt; последовательность каждой записи занимает одну строку. Выведите через пробел номера доступа белков, в последовательности которых есть мотив N-гликозилирования <code>N-{P}-[ST]-{P}</code>, в порядке записей. Номер доступа может кончаться дефисом и номером изоформы, например <code>Q4R572-2</code>; выводите его целиком. Если таких белков нет, выведите слово <code>нет</code>. Ищите заголовки и мотив функцией <code>re.search()</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>В первой строке целое число <code>n</code> от 1 до 100. В следующих <code>n</code> строках строки файла FASTA длиной до 200 символов: заголовки UniProt и строки белковых последовательностей. Первая строка файла&nbsp;— заголовок. За каждым заголовком идет ровно одна строка последовательности.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Номера доступа через пробел или слово <code>нет</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">4<br>&gt;sp|P01308|INS_HUMAN Insulin<br>MALWMRLLPL<br>&gt;sp|P12345|GENE_HUMAN<br>MKNKSAQ</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">P12345</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В последовательности первого белка мотива нет, у второго есть <code>NKSA</code>.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>4
+&gt;sp|P01308|INS_HUMAN Insulin
+MALWMRLLPL
+&gt;sp|P12345|GENE_HUMAN
+MKNKSAQ</pre></td><td><pre>P12345</pre></td></tr>
+                <tr><td><pre>2
+&gt;sp|P1|A_B NAST
+MKNPSA</pre></td><td><pre>нет</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Задача Rosalind MPRT ищет белки с мотивом в наборе записей UniProt. Номер доступа берется из заголовка, а мотив ищется в строке под ним, поэтому номер последнего заголовка нужно запомнить до следующей строки.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовая запись последовательностей: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Белковая последовательность</strong> — запись белка строкой заглавных латинских букв; каждая буква обозначает одну аминокислоту.</li>
+                  <li><strong>Заголовок UniProt</strong> — заголовок FASTA базы UniProt: база (sp или tr), номер доступа и имя записи через вертикальную черту, дальше название белка и поля вида <code>OS=Homo sapiens</code>.</li>
+                  <li><strong>Номер доступа</strong> — постоянный идентификатор записи в базе данных, например P01308 в UniProt.</li>
+                  <li><strong>Номер изоформы</strong> — число после дефиса в конце номера доступа: в <code>Q4R572-2</code> это 2; так UniProt обозначает вариант того же белка.</li>
+                  <li><strong>Мотив N-гликозилирования</strong> — участок белка из четырех букв: N, любая, кроме P, затем S или T, затем любая, кроме P; паттерн PROSITE <code>N-{P}-[ST]-{P}</code>. Здесь N обозначает аминокислоту аспарагин, а не неизвестный нуклеотид, как в записи ДНК.</li>
+                  <li><strong>Паттерн PROSITE</strong> — запись мотива белка в базе PROSITE: элементы через дефис, <code>x</code> означает любую букву, <code>{P}</code> любую, кроме P, <code>[ST]</code> одну из букв S и T.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Шаблон мотива не должен найти совпадение в строке заголовка: проверяйте мотив только в строках последовательности.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно его вывод.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_07_star_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-advanced" role="tabpanel" aria-labelledby="ex-star-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Сложнее продвинутого упражнения.</p></div>
+            <article class="task task-star" id="ex-star-advanced-task" data-level="star" data-variant="advanced">
+              <h3>Задача со звездочкой 8.7. Позиции мотива по записям</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает строки файла FASTA из базы UniProt; последовательность записи может занимать несколько строк. Для каждого белка, в котором есть мотив N-гликозилирования <code>N-{P}-[ST]-{P}</code>, выведите одной строкой номер доступа и через пробел позиции всех мотивов, считая с 1, в том числе перекрывающихся. Номер доступа может кончаться дефисом и номером изоформы, например <code>Q4R572-2</code>; выводите его целиком. Белки без мотива не выводите. Проверяйте каждую позицию функцией <code>re.match()</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>В первой строке целое число <code>n</code> от 1 до 100. В следующих <code>n</code> строках строки файла FASTA длиной до 200 символов: заголовки UniProt и строки белковых последовательностей. Первая строка файла&nbsp;— заголовок. Хотя бы у одного белка мотив есть.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>По строке на белок с мотивом: номер доступа и позиции через пробел.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">5<br>&gt;sp|P12345|GENE_HUMAN<br>MKNN<br>STAQ<br>&gt;sp|P01308|INS_HUMAN<br>MALW</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">P12345 3 4</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Последовательность первой записи <code>MKNNSTAQ</code> склеена из двух строк, мотивы с букв 3 и 4. Мотив NSTA пересекает границу строк файла.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>5
+&gt;sp|P12345|GENE_HUMAN
+MKNN
+STAQ
+&gt;sp|P01308|INS_HUMAN
+MALW</pre></td><td><pre>P12345 3 4</pre></td></tr>
+                <tr><td><pre>4
+&gt;sp|A|a
+NGTG
+&gt;tr|B|b
+NNST</pre></td><td><pre>A 1
+B 1</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Это задача Rosalind MPRT в формате курса: белки берут из UniProt, мотив проверяют в каждой позиции. Мотив может пересекать границу строк файла, поэтому строки последовательности сначала склеивают, а ищут потом.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовая запись последовательностей: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Заголовок UniProt</strong> — заголовок FASTA базы UniProt: база (sp или tr), номер доступа и имя записи через вертикальную черту, дальше название белка и поля вида <code>OS=Homo sapiens</code>.</li>
+                  <li><strong>Номер доступа</strong> — постоянный идентификатор записи в базе данных, например P01308 в UniProt.</li>
+                  <li><strong>Номер изоформы</strong> — число после дефиса в конце номера доступа: в <code>Q4R572-2</code> это 2; так UniProt обозначает вариант того же белка.</li>
+                  <li><strong>Белковая последовательность</strong> — запись белка строкой заглавных латинских букв; каждая буква обозначает одну аминокислоту.</li>
+                  <li><strong>Мотив N-гликозилирования</strong> — участок белка из четырех букв: N, любая, кроме P, затем S или T, затем любая, кроме P; паттерн PROSITE <code>N-{P}-[ST]-{P}</code>. Здесь N обозначает аминокислоту аспарагин, а не неизвестный нуклеотид, как в записи ДНК.</li>
+                  <li><strong>Вхождение с перекрытием</strong> — следующее вхождение может начаться внутри предыдущего: в AAAA подстрока AA входит три раза.</li>
+                  <li><strong>Функция <code>re.match()</code></strong> — ищет совпадение только в начале строки.</li>
+                  <li><strong>Позиция с 1</strong> — номер буквы, если первая буква последовательности имеет номер 1, как в задачах Rosalind; позиция в Python на 1 меньше.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <ol class="hint-steps"><li>Соберите последовательности записей целиком, прежде чем искать мотив.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно его вывод.</li></ol>
+              </details>
+              <div class="checker" data-split data-file="t8_07_star_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="then">
+        <h2 class="block-title"><span class="i i-upload" aria-hidden="true"></span>Сдача работы</h2>
+        <ol class="submit-steps">
+          <li>В папке <code>projects_8</code> создайте папку <code>t8_07</code> и сохраните в нее решения упражнений этой страницы для своего уровня: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t8_07_1_basic.py</code> и <code>t8_07_2_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t8_07_1_medium.py</code> и <code>t8_07_2_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t8_07_1_advanced.py</code> и <code>t8_07_2_advanced.py</code>.</span></li>
+          <li>Задача со звездочкой необязательная и в зачет не входит. Если вы ее решили, сохраните решение в ту же папку: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t8_07_star_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t8_07_star_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t8_07_star_advanced.py</code>.</span></li>
+          <li>Загрузите папку <code>t8_07</code> в свой репозиторий внутрь папки <code>projects_8</code> и отправьте изменения до срока. Итоговая проверка добавляет закрытые тесты, которых нет на странице: программа должна правильно работать на любых допустимых входных данных, а не только на примерах.</li>
+        </ol>
+        <p class="submit-choose">Нажмите «Выбрать уровень» в верхней панели и выберите уровень, согласованный с преподавателем: здесь останутся только имена файлов вашего уровня и появится структура папок.</p>
+        <p class="submit-tree-title">Итоговая структура папок должна выглядеть так (вместо <code>prokhorova_vp</code> имя вашей личной папки):</p>
+<pre class="tree" data-level="basic">prokhorova_vp/
+└── projects_8/
+    └── t8_07/
+        ├── t8_07_1_basic.py
+        └── t8_07_2_basic.py</pre>
+<pre class="tree" data-level="medium">prokhorova_vp/
+└── projects_8/
+    └── t8_07/
+        ├── t8_07_1_medium.py
+        └── t8_07_2_medium.py</pre>
+<pre class="tree" data-level="advanced">prokhorova_vp/
+└── projects_8/
+    └── t8_07/
+        ├── t8_07_1_advanced.py
+        └── t8_07_2_advanced.py</pre>
+      </section>
+      <nav class="pager pager-cards" aria-label="Переход между страницами">
+        <a class="pcard pcard-prev" href="t8_06.html"><span class="pcard-dir">← Назад</span><span class="pcard-title">06 Жадные шаблоны</span></a>
+      </nav>
+    </main>
+    </div>
+    <footer class="site-footer">
+      <p>Материалы учебного курса «Язык программирования Python».</p>
+      <p>Академический университет им.&nbsp;Ж.&nbsp;И.&nbsp;Алферова</p>
+      <p>Санкт-Петербург, 2026</p>
+    </footer>
+  </div>
+</div>
+</body>
+</html>
