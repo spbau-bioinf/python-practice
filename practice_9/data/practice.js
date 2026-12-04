@@ -366,7 +366,7 @@ window.PRACTICE_MANIFEST = {
      "level": "star",
      "section": "s2",
      "id": "ex-star-basic-task",
-     "title": "Задача со звездочкой 9.5. Длина не меньше 1",
+     "title": "Задача со звездочкой 9.5. Проверка кодонов",
      "group": "ex-star",
      "variant": "basic"
     },
@@ -592,7 +592,7 @@ window.PRACTICE_MANIFEST = {
      "level": "exercise",
      "section": "s3",
      "id": "ex-1-advanced-task",
-     "title": "Упражнение 9.8.1. Программа целиком",
+     "title": "Упражнение 9.8.1. Сводка по нескольким файлам",
      "group": "ex-1",
      "variant": "advanced"
     }
@@ -878,7 +878,7 @@ window.PRACTICE_MANIFEST = {
     "file": "t9_08_1_advanced.py",
     "page": "t9_08.html",
     "id": "ex-1-advanced-task",
-    "title": "Упражнение 9.8.1. Программа целиком",
+    "title": "Упражнение 9.8.1. Сводка по нескольким файлам",
     "group": "ex-1",
     "variant": "advanced"
    }
@@ -1073,7 +1073,7 @@ window.PRACTICE_MANIFEST = {
    "file": "t9_08_1_advanced.py",
    "page": "t9_08.html",
    "id": "ex-1-advanced-task",
-   "title": "Упражнение 9.8.1. Программа целиком",
+   "title": "Упражнение 9.8.1. Сводка по нескольким файлам",
    "group": "ex-1",
    "variant": "advanced"
   }
@@ -1179,7 +1179,7 @@ window.PRACTICE_MANIFEST = {
    "file": "t9_05_star_basic.py",
    "page": "t9_05.html",
    "id": "ex-star-basic-task",
-   "title": "Задача со звездочкой 9.5. Длина не меньше 1",
+   "title": "Задача со звездочкой 9.5. Проверка кодонов",
    "group": "ex-star",
    "variant": "basic"
   },
