@@ -113,7 +113,7 @@
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>Выведите все позиции, на которых в последовательности стоит заданная буква. Позиции считаются с 1, как в задачах Rosalind. Если буквы нет, выведите слово <code>нет</code>.</p>
-              </div>
+              <p>Номер и букву получайте сразу функцией <code>enumerate()</code>.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -167,12 +167,16 @@ T</pre></td><td><pre>нет</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте обе строки: <code>seq = input()</code>, <code>letter = input()</code>; заведите <code>positions = []</code>.</li>
-                  <li>Перебирайте буквы с номерами: <code>enumerate(seq, start=1)</code> дает пары <code>index, base</code>.</li>
-                  <li>Совпавшие номера дописывайте строками: при <code>base == letter</code> вызовите <code>positions.append(str(index))</code>.</li>
-                  <li>Если positions непуст, напечатайте <code>" ".join(positions)</code>, иначе слово <code>нет</code>; сверьтесь с примером: GATATATGCATAT и A дают 2 4 6 10 12, а CCGG и T — нет.</li>
-                </ol>
+                <p class="hint-idea">Функция <code>enumerate()</code> дает номер и букву сразу, а с <code>start=1</code> нумерация идет с 1, как в Rosalind. Номера совпавших букв копите строками, чтобы потом соединить их через пробел.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте обе строки: <code>seq = input()</code>, <code>letter = input()</code>; заведите <code>positions = []</code>.</li>
+                      <li>Перебирайте буквы с номерами: <code>enumerate(seq, start=1)</code> дает пары <code>index, base</code>.</li>
+                      <li>Совпавшие номера дописывайте строками: при <code>base == letter</code> вызовите <code>positions.append(str(index))</code>.</li>
+                      <li>Если positions непуст, напечатайте <code>" ".join(positions)</code>, иначе слово <code>нет</code>; сверьтесь с примером: GATATATGCATAT и A дают 2 4 6 10 12, а CCGG и T — нет.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_05_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -240,12 +244,16 @@ GG</pre></td><td><pre>нет</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор и мотив: <code>seqs = input().split()</code>, <code>motif = input()</code>; заведите <code>numbers = []</code>.</li>
-                  <li>Перебирайте последовательности с номерами: <code>enumerate(seqs, start=1)</code> дает пары <code>index, sequence</code>.</li>
-                  <li>Подходящие номера дописывайте: при <code>motif in sequence</code> вызовите <code>numbers.append(str(index))</code>.</li>
-                  <li>Напечатайте <code>" ".join(numbers)</code> или слово <code>нет</code>; сверьтесь с примером: ATGCAT GGATCC TTAGCA CATG и мотив CAT дают 1 4, а AAAA CCCC и GG — нет.</li>
-                </ol>
+                <p class="hint-idea">Это та же схема, что с позициями буквы, только перебираются последовательности набора, а условие проверяет, входит ли мотив в последовательность.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите набор, прочитайте мотив и заведите пустой список номеров.</li>
+                      <li>Перебирайте последовательности с номерами функцией <code>enumerate()</code> с нумерацией с 1.</li>
+                      <li>Если мотив входит в последовательность (оператор <code>in</code>), допишите ее номер строкой.</li>
+                      <li>Выведите номера через пробел или слово нет; сверьтесь с примером: ATGCAT GGATCC TTAGCA CATG и мотив CAT дают 1 4.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_05_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -317,12 +325,16 @@ GG</pre></td><td><pre>нет</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте прочтение, оценки и порог: <code>seq = input()</code>, <code>scores = input().split()</code>, <code>quality = int(input())</code>.</li>
-                  <li>Заведите <code>last = -1</code> и перебирайте оценки с номерами: <code>for index, score in enumerate(scores):</code>.</li>
-                  <li>При <code>int(score) &gt;= quality</code> запоминайте номер: <code>last = index</code> — после цикла там последняя хорошая буква.</li>
-                  <li>Обрежьте прочтение срезом <code>seq[:last + 1]</code> (пустой срез замените словом пусто) и напечатайте число удаленных букв; сверьтесь с примером: ACGTTACG с оценками 40 38 35 30 12 25 10 8 при quality = 20 дает ACGTTA и 2.</li>
-                </ol>
+                <p class="hint-idea">Обрезка оставляет все буквы до последней хорошей включительно. Значит, нужен индекс последней буквы с оценкой не меньше порога; если такой нет, удобно считать этот индекс равным <code>-1</code>, и тогда срез даст пустую строку.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте прочтение, разберите оценки в список и прочитайте порог числом; индекс последней хорошей буквы начните с <code>-1</code>.</li>
+                      <li>Перебирайте оценки с индексами функцией <code>enumerate()</code>.</li>
+                      <li>Если оценка, переведенная в число, не меньше порога, запомните ее индекс; после цикла там окажется последняя хорошая буква.</li>
+                      <li>Обрежьте прочтение срезом до этого индекса включительно и посчитайте удаленные буквы: длина прочтения минус длина остатка; пустой остаток выведите словом пусто. Сверьтесь с примером: ACGTTACG с оценками 40 38 35 30 12 25 10 8 при quality = 20 дает ACGTTA и 2.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_05_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -433,7 +445,7 @@ GG</pre></td><td><pre>нет</pre></td></tr>
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>Пример раздела считает позиции, где буквы двух строк различаются. Посчитайте наоборот: сколько позиций, где буквы совпадают.</p>
-              </div>
+              <p>Обходите две последовательности парами букв функцией <code>zip()</code>.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -486,12 +498,16 @@ TGCA</pre></td><td><pre>0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте обе строки: <code>first = input()</code>, <code>second = input()</code>; заведите <code>same = 0</code>.</li>
-                  <li>Перебирайте пары букв: <code>zip(first, second)</code> дает пары <code>first_base, second_base</code>.</li>
-                  <li>При <code>first_base == second_base</code> увеличьте счетчик.</li>
-                  <li>Выведите same; сверьтесь с примером: GAGCCTACTA и CATCGTAATG дают 5, а ACGT и TGCA — 0.</li>
-                </ol>
+                <p class="hint-idea">Функция <code>zip()</code> идет по двум строкам сразу и на каждом шаге дает пару букв с одинаковым индексом. Остается посчитать пары, в которых буквы равны.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте обе строки: <code>first = input()</code>, <code>second = input()</code>; заведите <code>same = 0</code>.</li>
+                      <li>Перебирайте пары букв: <code>zip(first, second)</code> дает пары <code>first_base, second_base</code>.</li>
+                      <li>При <code>first_base == second_base</code> увеличьте счетчик.</li>
+                      <li>Выведите same; сверьтесь с примером: GAGCCTACTA и CATCGTAATG дают 5, а ACGT и TGCA — 0.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_05_2_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -505,7 +521,7 @@ TGCA</pre></td><td><pre>0</pre></td></tr>
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>Выведите позиции, на которых буквы двух последовательностей одинаковой длины различаются. Позиции считаются с 1. Если различий нет, выведите слово <code>нет</code>.</p>
-              </div>
+              <p>Обходите две последовательности парами букв функцией <code>zip()</code>, а номера позиций получайте функцией <code>enumerate()</code> с <code>start=1</code>.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -559,12 +575,16 @@ ACGT</pre></td><td><pre>нет</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте обе строки: <code>first = input()</code>, <code>second = input()</code>; заведите <code>positions = []</code>.</li>
-                  <li>Перебирайте столбцы с номерами: <code>enumerate</code> по парам <code>zip(first, second)</code> с <code>start=1</code> дает номер и пару <code>first_base, second_base</code>.</li>
-                  <li>Различия копите: при <code>first_base != second_base</code> вызовите <code>positions.append(str(index))</code>.</li>
-                  <li>Напечатайте <code>" ".join(positions)</code> или слово <code>нет</code>; сверьтесь с примером: GAGCCTACTA и CATCGTAATG дают 1 3 5 8 10, а одинаковые ACGT — нет.</li>
-                </ol>
+                <p class="hint-idea">Объедините два знакомых приема: <code>zip()</code> дает пары букв, а <code>enumerate()</code> поверх него добавляет номер позиции. Номера пар с разными буквами копите строками.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте обе строки и заведите пустой список позиций.</li>
+                      <li>Перебирайте результат <code>enumerate()</code> поверх <code>zip()</code> двух строк с нумерацией с 1; пару букв разложите в заголовке цикла на два имени, взяв их в скобки.</li>
+                      <li>Если буквы пары различаются, допишите номер строкой.</li>
+                      <li>Выведите позиции через пробел или слово нет; сверьтесь с примером: GAGCCTACTA и CATCGTAATG дают 1 3 5 8 10.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_05_2_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -578,7 +598,7 @@ ACGT</pre></td><td><pre>нет</pre></td></tr>
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>Два прочтения, возможно разной длины, записали друг под другом так, что их последние буквы стоят в одном столбце: выровняли по правому краю. Сравниваются только столбцы, где есть буквы обоих прочтений. Посчитайте, во скольких таких столбцах буквы различаются.</p>
-              </div>
+              <p>Сравнивайте буквы парами функцией <code>zip()</code>.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -631,12 +651,16 @@ ACGT</pre></td><td><pre>0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте обе строки: <code>first = input()</code>, <code>second = input()</code>; заведите <code>distance = 0</code>.</li>
-                  <li>Разверните обе строки: <code>first[::-1]</code> и <code>second[::-1]</code> — теперь zip сравнивает столбцы с конца.</li>
-                  <li>В цикле по <code>zip(first[::-1], second[::-1])</code> увеличивайте distance при <code>first_base != second_base</code>.</li>
-                  <li>Выведите distance; сверьтесь с примером: TTACGTA и ACGAA дают 1, а две одинаковые ACGT — 0.</li>
-                </ol>
+                <p class="hint-idea">Функция <code>zip()</code> выравнивает строки по левому краю и останавливается на конце короткой. Если обе строки развернуть, правые края станут левыми, и <code>zip()</code> сравнит как раз нужные столбцы.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте обе строки и заведите счетчик различий, равный нулю.</li>
+                      <li>Разверните обе строки срезом с шагом <code>-1</code>.</li>
+                      <li>Перебирайте пары букв развернутых строк функцией <code>zip()</code> и увеличивайте счетчик, когда буквы различаются.</li>
+                      <li>Выведите счетчик; сверьтесь с примером: TTACGTA и ACGAA дают 1.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_05_2_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -709,12 +733,16 @@ ACGT</pre></td><td><pre>0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор и номер: <code>seqs = input().split()</code>, <code>position = int(input())</code>.</li>
-                  <li>Соберите столбцы: <code>list(zip(*seqs))</code> — каждый элемент списка это столбец из букв.</li>
-                  <li>Возьмите столбец с номером position: он лежит по индексу <code>position - 1</code>.</li>
-                  <li>Склейте буквы без пробелов: <code>"".join(column)</code>; сверьтесь с примером: ATCC GGGC ATGG при position = 2 дают TGT, а ACGT TTTT при position = 4 — TT.</li>
-                </ol>
+                <p class="hint-idea">Вызов <code>zip()</code> со звездочкой перед списком передает все последовательности сразу и дает их столбцы по порядку. Нужный столбец берите по индексу на единицу меньше номера и склейте его буквы без пробелов.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте набор и номер: <code>seqs = input().split()</code>, <code>position = int(input())</code>.</li>
+                      <li>Соберите столбцы: <code>list(zip(*seqs))</code> — каждый элемент списка это столбец из букв.</li>
+                      <li>Возьмите столбец с номером position: он лежит по индексу <code>position - 1</code>.</li>
+                      <li>Склейте буквы без пробелов: <code>"".join(column)</code>; сверьтесь с примером: ATCC GGGC ATGG при position = 2 дают TGT, а ACGT TTTT при position = 4 — TT.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_05_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -780,12 +808,16 @@ ACGT</pre></td><td><pre>0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор: <code>seqs = input().split()</code>; заведите <code>columns = []</code>.</li>
-                  <li>Перебирайте столбцы: <code>for col in zip(*seqs):</code>.</li>
-                  <li>Склеивайте буквы столбца: <code>columns.append("".join(col))</code>.</li>
-                  <li>Напечатайте <code>" ".join(columns)</code>; сверьтесь с примером: ATCC GGGC ATGG дают AGA TGT CGG CCG, а одна строка ACGT — столбцы A C G T.</li>
-                </ol>
+                <p class="hint-idea">Столбцы набора по порядку дает <code>zip()</code> со звездочкой перед списком. Каждый столбец это кортеж букв: склейте его в строку, а строки столбцов выведите через пробел.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите набор и заведите пустой список столбцов.</li>
+                      <li>Перебирайте столбцы функцией <code>zip()</code> со звездочкой перед списком набора.</li>
+                      <li>Склейте буквы каждого столбца без пробелов методом <code>join()</code> и допишите строку в список.</li>
+                      <li>Выведите список столбцов через пробел; сверьтесь с примером: ATCC GGGC ATGG дают AGA TGT CGG CCG.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_05_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -853,12 +885,16 @@ ACGT</pre></td><td><pre>0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор и порог: <code>seqs = input().split()</code>, <code>distance = int(input())</code>; заведите <code>best = 0</code> и <code>best_count = -1</code>.</li>
-                  <li>Перебирайте последовательности с номерами: <code>for index, sequence in enumerate(seqs):</code>.</li>
-                  <li>Для каждой считайте соседей: во внутреннем цикле <code>enumerate(seqs)</code> получайте <code>other_index</code> и <code>other_sequence</code>, пропускайте <code>index == other_index</code>, расстояние считайте циклом по <code>zip(sequence, other_sequence)</code>, а подходящие (<code>difference &lt;= distance</code>) увеличивают <code>count</code>.</li>
-                  <li>При <code>count &gt; best_count</code> запоминайте index и count; выведите <code>best + 1</code> и best_count; сверьтесь с примером: ACGT ACGA TCGA TTTT при distance = 1 дают 2 2, а AAAA CCCC при distance = 0 — 1 0.</li>
-                </ol>
+                <p class="hint-idea">Для каждой последовательности посчитайте соседей отдельно: сравните ее со всеми остальными по индексу, а не по значению, ведь одинаковые последовательности с разными номерами тоже соседи. Расстояние Хэмминга считает <code>zip()</code> по парам букв, а лучшую последовательность меняйте только при строго большем числе соседей.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите набор, прочитайте порог числом; заведите индекс лучшей последовательности и ее число соседей <code>-1</code>.</li>
+                      <li>Перебирайте последовательности с индексами функцией <code>enumerate()</code>; для каждой заведите счетчик соседей.</li>
+                      <li>Во внутреннем цикле, тоже с <code>enumerate()</code>, пропускайте элемент с тем же индексом; для остальных посчитайте различия по парам букв из <code>zip()</code> и, если их не больше порога, увеличьте счетчик.</li>
+                      <li>Если счетчик строго больше лучшего, запомните индекс и счетчик; выведите номер (индекс плюс один) и число соседей. Сверьтесь с примером: ACGT ACGA TCGA TTTT при distance = 1 дают 2 2.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_05_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

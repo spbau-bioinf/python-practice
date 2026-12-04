@@ -237,12 +237,16 @@ TT</pre></td><td><pre>3</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте обе строки: <code>text = input()</code>, <code>motif = input()</code>; заведите <code>count = 0</code>.</li>
-                  <li>Внешний цикл перебирает начала: <code>start</code> пробегает <code>range(len(text) - len(motif) + 1)</code>.</li>
-                  <li>Внутренний сравнивает буквы: <code>for offset in range(len(motif)):</code> — при несовпадении <code>text[start + offset] != motif[offset]</code> выходите через break.</li>
-                  <li>Ветка <code>else</code> у внутреннего цикла увеличивает count; выведите count; сверьтесь с примером: ACGACGTACG и ACG дают 3, а TTTT и TT — тоже 3.</li>
-                </ol>
+                <p class="hint-idea">Внешний цикл перебирает места, где мотив мог бы начаться, внутренний сравнивает его буквы с буквами текста. Ветка <code>else</code> у внутреннего цикла выполняется, только если он не прервался <code>break</code>, то есть все буквы совпали.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте обе строки: <code>text = input()</code>, <code>motif = input()</code>; заведите <code>count = 0</code>.</li>
+                      <li>Внешний цикл перебирает начала: <code>start</code> пробегает <code>range(len(text) - len(motif) + 1)</code>.</li>
+                      <li>Внутренний сравнивает буквы: <code>for offset in range(len(motif)):</code> — при несовпадении <code>text[start + offset] != motif[offset]</code> выходите через break.</li>
+                      <li>Ветка <code>else</code> у внутреннего цикла увеличивает count; выведите count; сверьтесь с примером: ACGACGTACG и ACG дают 3, а TTTT и TT — тоже 3.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_08_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -309,12 +313,16 @@ CC</pre></td><td><pre>0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте обе строки: <code>text = input()</code>, <code>motif = input()</code>; заведите <code>count = 0</code>.</li>
-                  <li>Внешний цикл перебирает начала: <code>start</code> пробегает <code>range(len(text) - len(motif) + 1)</code>; внутри заводите <code>diff = 0</code>.</li>
-                  <li>Внутренний цикл сравнивает буквы: <code>for offset in range(len(motif)):</code> — каждое несовпадение увеличивает diff.</li>
-                  <li>После внутреннего цикла при <code>diff &lt;= 1</code> увеличьте count; сверьтесь с примером: ACGTTCGAACG и ACG дают 3, а AAAA и CC — 0.</li>
-                </ol>
+                <p class="hint-idea">Схема та же, что в базовом варианте, но внутренний цикл не прерывается на первом несовпадении, а считает все различия. Подходит место, где различий не больше одного.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте текст и мотив; заведите счетчик подходящих мест.</li>
+                      <li>Внешним циклом переберите все возможные начала мотива в тексте; для каждого заведите счетчик различий.</li>
+                      <li>Внутренним циклом сравните буквы мотива с буквами текста и считайте несовпадения.</li>
+                      <li>После внутреннего цикла, если различий не больше одного, увеличьте счетчик мест; сверьтесь с примером: ACGTTCGAACG и ACG дают 3.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_08_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -381,12 +389,16 @@ CC</pre></td><td><pre>0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте последовательность и kmer_length: <code>seq = input()</code>, <code>kmer_length = int(input())</code>; заведите <code>best = None</code> и <code>best_count = 0</code>.</li>
-                  <li>Внешний цикл берет k-мер: <code>index</code> пробегает <code>range(len(seq) - kmer_length + 1)</code>, в теле присвойте <code>kmer</code> срез <code>seq[index:index + kmer_length]</code>.</li>
-                  <li>Внутренний цикл считает его вхождения: для каждого начала сравните срез длиной <code>kmer_length</code> с <code>kmer</code>.</li>
-                  <li>При <code>count &gt; best_count</code> запомните kmer и счет; выведите оба через пробел; сверьтесь с примером: первый пример дает GCAT 3, а AAAA при kmer_length = 2 — AA 3.</li>
-                </ol>
+                <p class="hint-idea">Для каждого k-мера посчитайте, сколько раз он встречается: это внутренний цикл по всем началам. Запоминайте k-мер, только если его счет строго больше лучшего, тогда при равенстве останется тот, что встретился раньше.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность и длину; заведите лучший k-мер и лучший счет.</li>
+                      <li>Внешним циклом перебирайте начала и вырезайте k-мер срезом.</li>
+                      <li>Внутренним циклом переберите все начала и посчитайте, сколько раз срез той же длины совпадает с этим k-мером.</li>
+                      <li>Если счет строго больше лучшего, запомните k-мер и счет; выведите оба. Сверьтесь с примером: AAAA при длине 2 дает AA 3.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_08_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -486,12 +498,16 @@ TT 0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте последовательность: <code>seq = input()</code>.</li>
-                  <li>Переберите пары двумя циклами: <code>for first_base in "ACGT":</code> и вложенным <code>for second_base in "ACGT":</code>.</li>
-                  <li>Для пары посчитайте совпадения соседей: при <code>seq[index] == first_base</code> и <code>seq[index + 1] == second_base</code> увеличьте счетчик; цикл идет по <code>range(len(seq) - 1)</code>.</li>
-                  <li>Напечатайте пару и счет через пробел; сверьтесь с примером: AAAC дает AA 2, AC 1, а остальные пары — 0.</li>
-                </ol>
+                <p class="hint-idea">Шестнадцать пар в нужном порядке дают два вложенных цикла по строке «ACGT». Для каждой пары пройдите по соседним буквам последовательности и посчитайте совпадения.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность: <code>seq = input()</code>.</li>
+                      <li>Переберите пары двумя циклами: <code>for first_base in "ACGT":</code> и вложенным <code>for second_base in "ACGT":</code>.</li>
+                      <li>Для пары посчитайте совпадения соседей: при <code>seq[index] == first_base</code> и <code>seq[index + 1] == second_base</code> увеличьте счетчик; цикл идет по <code>range(len(seq) - 1)</code>.</li>
+                      <li>Напечатайте пару и счет через пробел; сверьтесь с примером: AAAC дает AA 2, AC 1, а остальные пары — 0.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_08_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -558,12 +574,16 @@ TT 0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте последовательность и site_length: <code>seq = input()</code>, <code>site_length = int(input())</code>; заведите <code>count = 0</code>.</li>
-                  <li>Внешний цикл перебирает начала: <code>index</code> пробегает <code>range(len(seq) - site_length + 1)</code>; внутри заводите <code>ok = True</code>.</li>
-                  <li>Внутренний цикл сравнивает пары с двух концов: буква <code>seq[index + offset]</code> и буква <code>seq[index + site_length - 1 - offset]</code>.</li>
-                  <li>Пара допустима, только если она AT, TA, CG или GC; иначе <code>ok = False</code> и break; после цикла при ok увеличьте count; сверьтесь с примером: GAATTCGAATTC при site_length = 6 дает 3.</li>
-                </ol>
+                <p class="hint-idea">Участок совпадает со своей обратной комплементарной цепью, если каждая буква образует пару AT или CG с буквой, симметричной ей с другого конца участка. Проверяйте пары с двух концов к середине и прерывайте проверку на первой неподходящей паре.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность и длину участка; заведите счетчик.</li>
+                      <li>Внешним циклом перебирайте начала участков; для каждого заведите флаг «подходит».</li>
+                      <li>Внутренним циклом берите пары букв: смещение от начала и такое же смещение от конца. Если пара не из AT, TA, CG, GC, опустите флаг и выйдите командой <code>break</code>.</li>
+                      <li>Если флаг остался поднятым, увеличьте счетчик; выведите его. Сверьтесь с примером: GAATTCGAATTC при длине 6 дает 3.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_08_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -630,12 +650,16 @@ CCTTTGG</pre></td><td><pre>TTTG</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте обе строки: <code>first = input()</code>, <code>second = input()</code>; заведите <code>best = ""</code>.</li>
-                  <li>Переберите начала в обеих строках: <code>for index in range(len(first)):</code> и вложенным <code>for second_index in range(len(second)):</code>.</li>
-                  <li>Продлевайте совпадение, пока <code>index + match_length</code> меньше <code>len(first)</code> и <code>second_index + match_length</code> меньше <code>len(second)</code>, а буквы <code>first[index + match_length]</code> и <code>second[second_index + match_length]</code> равны. На каждом шаге увеличивайте <code>match_length</code>.</li>
-                  <li>При <code>match_length &gt; len(best)</code> запишите <code>best = first[index:index + match_length]</code>; пустой best замените дефисом; сверьтесь с примером: GATTACA и TAGACCA дают GA, а ACGTTTGCA и CCTTTGG — TTTG.</li>
-                </ol>
+                <p class="hint-idea">Переберите все пары начал: одно в первой строке, другое во второй. Для каждой пары продлевайте совпадение, пока буквы равны и строки не кончились; самое длинное совпадение запоминайте, заменяя только строго более длинным.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте две строки; заведите лучший участок, пустую строку.</li>
+                      <li>Двумя вложенными циклами переберите начало в первой строке и начало во второй.</li>
+                      <li>Для пары начал увеличивайте длину совпадения циклом <code>while</code>, пока обе строки не кончились и следующие буквы равны.</li>
+                      <li>Если длина больше длины лучшего, запомните участок срезом первой строки; пустой ответ замените дефисом. Сверьтесь с примером: GATTACA и TAGACCA дают GA.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_08_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

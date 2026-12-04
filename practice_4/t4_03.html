@@ -184,12 +184,16 @@ i = 4</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте target: <code>target = int(input())</code>.</li>
-                  <li>Заведите <code>cells = 1</code> и <code>hours = 0</code>.</li>
-                  <li>Цикл идет, пока клеток меньше цели: <code>while cells &lt; target:</code> — внутри удвойте <code>cells = cells * 2</code> и добавьте час.</li>
-                  <li>Выведите hours; сверьтесь с примером: при target = 100 получается 7, а при target = 1 — 0.</li>
-                </ol>
+                <p class="hint-idea">Цикл <code>while</code> повторяет тело, пока условие истинно. Условие здесь «клеток меньше цели», а в теле число клеток удваивается и добавляется час. Если цель уже достигнута, цикл не выполнится ни разу.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте target: <code>target = int(input())</code>.</li>
+                      <li>Заведите <code>cells = 1</code> и <code>hours = 0</code>.</li>
+                      <li>Цикл идет, пока клеток меньше цели: <code>while cells &lt; target:</code> — внутри удвойте <code>cells = cells * 2</code> и добавьте час.</li>
+                      <li>Выведите hours; сверьтесь с примером: при target = 100 получается 7, а при target = 1 — 0.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_03_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -203,7 +207,7 @@ i = 4</pre></div>
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>Сколько раз целое число <code>number</code> можно разделить на 2 нацело, прежде чем получится нечетное число? Например, 48 делится 4 раза: 48, 24, 12, 6, 3.</p>
-              </div>
+              <p>Решите задачу циклом <code>while</code>.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -254,12 +258,16 @@ i = 4</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте number: <code>number = int(input())</code>.</li>
-                  <li>Заведите счетчик <code>count = 0</code>.</li>
-                  <li>Делите, пока число четное: <code>while number % 2 == 0:</code> — внутри <code>number = number // 2</code> и <code>count = count + 1</code>.</li>
-                  <li>Выведите count; сверьтесь с примером: 48 дает 4, а 7 — 0.</li>
-                </ol>
+                <p class="hint-idea">Делить на 2 можно, пока число четное: это и есть условие цикла <code>while</code>. Каждый проход делит число и увеличивает счетчик.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте число и заведите счетчик, равный нулю.</li>
+                      <li>Повторяйте, пока остаток от деления числа на 2 равен нулю.</li>
+                      <li>В теле цикла разделите число на 2 целочисленно и увеличьте счетчик.</li>
+                      <li>Выведите счетчик; сверьтесь с примером: 48 дает 4, а 7 дает 0.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_03_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -273,7 +281,7 @@ i = 4</pre></div>
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>В двоичной системе число записывается по степеням двойки: 6 = 1 · 4 + 1 · 2 + 0 · 1, поэтому двоичная запись числа 6 это 110. Компьютер хранит числа именно так. Выведите двоичную запись числа number без ведущих нулей. Функции <code>bin()</code>, <code>format()</code> и запись <code>f"{number:b}"</code> не используйте.</p>
-              </div>
+              <p>Решите задачу циклом <code>while</code>.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -324,12 +332,16 @@ i = 4</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте number: <code>number = int(input())</code>.</li>
-                  <li>Ноль — особый случай: <code>if number == 0: bits = "0"</code>, иначе заведите пустую строку <code>bits = ""</code>.</li>
-                  <li>В цикле <code>while number &gt; 0:</code> припишите слева младшую цифру: <code>bits = str(number % 2) + bits</code>, затем отбросьте ее: <code>number = number // 2</code>.</li>
-                  <li>Выведите bits; сверьтесь с примером: 6 дает 110, а 1 — 1.</li>
-                </ol>
+                <p class="hint-idea">Последняя двоичная цифра числа равна остатку от деления на 2, а целочисленное деление на 2 ее отбрасывает. Цифры получаются от младших к старшим, поэтому дописывайте каждую новую слева. Ноль разберите отдельно.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте число; если оно равно нулю, ответ «0».</li>
+                      <li>Иначе заведите пустую строку и повторяйте циклом <code>while</code>, пока число больше нуля.</li>
+                      <li>В теле допишите слева остаток от деления на 2 (переведенный в строку) и разделите число на 2 целочисленно.</li>
+                      <li>Выведите строку; сверьтесь с примером: 6 дает 110.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_03_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -492,12 +504,16 @@ done</pre></td><td><pre>3</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Заведите счетчик <code>count = 0</code>.</li>
-                  <li>Читайте в бесконечном цикле: <code>while True:</code> — первой строкой тела <code>line = input()</code>.</li>
-                  <li>При стоп-слове выходите: <code>if line == "done": break</code>, иначе увеличьте счетчик.</li>
-                  <li>Выведите count; сверьтесь с примером: GATTACA, ACGT, TTT и done дают 3, а одна строка done — 0.</li>
-                </ol>
+                <p class="hint-idea">Заранее неизвестно, сколько будет строк, поэтому цикл бесконечный, <code>while True</code>, а выход из него делает <code>break</code> при стоп-слове. Считать строку нужно только после проверки, что это не done.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Заведите счетчик <code>count = 0</code>.</li>
+                      <li>Читайте в бесконечном цикле: <code>while True:</code> — первой строкой тела <code>line = input()</code>.</li>
+                      <li>При стоп-слове выходите: <code>if line == "done": break</code>, иначе увеличьте счетчик.</li>
+                      <li>Выведите count; сверьтесь с примером: GATTACA, ACGT, TTT и done дают 3, а одна строка done — 0.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_03_2_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -511,7 +527,7 @@ done</pre></td><td><pre>3</pre></td></tr>
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>Программа получает длины прочтений по одной в строке; после последнего прочтения стоит 0. Выведите суммарную длину всех прочтений.</p>
-              </div>
+              <p>Решите задачу циклом <code>while</code>.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -565,12 +581,16 @@ done</pre></td><td><pre>3</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Заведите сумму <code>total = 0</code>.</li>
-                  <li>Читайте в бесконечном цикле: <code>while True:</code> — первой строкой тела <code>length = int(input())</code>.</li>
-                  <li>При нуле выходите: <code>if length == 0: break</code>, иначе прибавьте длину к сумме.</li>
-                  <li>Выведите total; сверьтесь с примером: 150, 100, 250 и 0 дают 500, а один нуль — 0.</li>
-                </ol>
+                <p class="hint-idea">Это та же схема, что со стоп-словом, только стоп-сигнал здесь число 0. Читайте числа в бесконечном цикле, выходите при нуле, а остальные прибавляйте к сумме.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Заведите сумму, равную нулю.</li>
+                      <li>В цикле <code>while True</code> прочитайте число.</li>
+                      <li>Если оно равно нулю, выйдите командой <code>break</code>, иначе прибавьте его к сумме.</li>
+                      <li>После цикла выведите сумму; сверьтесь с примером: 150, 100, 250 и 0 дают 500.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_03_2_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -585,7 +605,7 @@ done</pre></td><td><pre>3</pre></td></tr>
                 <p class="todo-title">Условие задачи</p>
                 <p>Фрагменты ДНК упаковывают в ячейки вместимостью <code>capacity</code>. Фрагменты поступают по одному в порядке ввода, и каждый целиком кладут в текущую ячейку, если там хватает свободного места; иначе открывают новую ячейку, а остаток прежней пропадает. Сколько ячеек понадобится?</p>
                 <p><strong>Рекомендуемые имена.</strong> <code>capacity</code> для вместимости ячейки, <code>length</code> для длины фрагмента, <code>cells</code> для числа ячеек. Переменные записывают строчными буквами; заглавные буквы оставляют для констант.</p>
-              </div>
+              <p>Решите задачу циклом <code>while</code>.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -644,12 +664,16 @@ done</pre></td><td><pre>1</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте вместимость: <code>capacity = int(input())</code>; заведите <code>cells = 0</code> и <code>free = 0</code>.</li>
-                  <li>Читайте в бесконечном цикле: <code>while True:</code> — первой строкой тела <code>line = input()</code>, при <code>line == "done"</code> выходите через break.</li>
-                  <li>Длину фрагмента читайте числом: <code>length = int(line)</code>; если <code>length &gt; free</code>, откройте ячейку: <code>cells = cells + 1</code> и <code>free = capacity</code>.</li>
-                  <li>Уменьшите свободное место: <code>free = free - length</code>; выведите cells; сверьтесь с примером: при вместимости 1000 фрагменты 300, 400, 200 и 500 занимают 2 ячейки.</li>
-                </ol>
+                <p class="hint-idea">Храните, сколько свободного места осталось в текущей ячейке. Фрагмент, который не помещается, открывает новую ячейку: свободного места становится столько, какова вместимость. В самом начале ячеек нет, и свободного места ноль.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте вместимость; заведите число ячеек и свободное место, оба равны нулю.</li>
+                      <li>Читайте строки в цикле <code>while True</code> до строки done; длину фрагмента переведите в число.</li>
+                      <li>Если фрагмент больше свободного места, откройте новую ячейку: увеличьте счетчик ячеек, а свободное место сделайте равным вместимости.</li>
+                      <li>Уменьшите свободное место на длину фрагмента; после цикла выведите число ячеек. Сверьтесь с примером из таблицы.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_03_2_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -719,12 +743,16 @@ done</pre></td><td><pre>1</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте номер: <code>number = int(input())</code>.</li>
-                  <li>Заведите сумму <code>total = 0</code>.</li>
-                  <li>В цикле <code>while number &gt; 0:</code> прибавьте последнюю цифру <code>number % 10</code> и отбросьте ее: <code>number = number // 10</code>.</li>
-                  <li>Выведите total; сверьтесь с примером: 2024 дает 8, а 0 — 0.</li>
-                </ol>
+                <p class="hint-idea">Последняя цифра числа равна остатку от деления на 10, а целочисленное деление на 10 ее отбрасывает. Повторяйте эти два шага, пока от числа что-то осталось.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте номер: <code>number = int(input())</code>.</li>
+                      <li>Заведите сумму <code>total = 0</code>.</li>
+                      <li>В цикле <code>while number &gt; 0:</code> прибавьте последнюю цифру <code>number % 10</code> и отбросьте ее: <code>number = number // 10</code>.</li>
+                      <li>Выведите total; сверьтесь с примером: 2024 дает 8, а 0 — 0.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_03_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -789,12 +817,16 @@ done</pre></td><td><pre>1</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку и разберите числа: <code>data = input().split()</code>, затем <code>target_month = int(data[0])</code> и <code>offspring = int(data[1])</code>.</li>
-                  <li>Заведите два прошлых значения: <code>older = 1</code>, <code>young = 1</code>, и месяц <code>month = 2</code>.</li>
-                  <li>В цикле <code>while month &lt; target_month:</code> считайте новое: <code>born = young + offspring * older</code>, затем сдвиньте: <code>older = young</code>, <code>young = born</code>, <code>month = month + 1</code>.</li>
-                  <li>Выведите young; сверьтесь с примером: target_month = 5 и offspring = 3 дают 19, а target_month = 1 — 1.</li>
-                </ol>
+                <p class="hint-idea">Каждое следующее число пар считается из двух предыдущих, поэтому весь ряд хранить не нужно: достаточно двух переменных, которые на каждом шаге сдвигаются вперед.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку и разберите из нее два числа: номер месяца и число новых пар.</li>
+                      <li>Заведите две переменные для двух последних месяцев (обе 1) и номер текущего месяца, равный 2.</li>
+                      <li>Пока номер месяца меньше нужного, посчитайте новое число пар по формуле из условия, сдвиньте две переменные вперед и увеличьте номер месяца.</li>
+                      <li>Выведите число пар последнего месяца; первые два месяца дают 1. Сверьтесь с примером: 5 и 3 дают 19.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_03_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -861,12 +893,16 @@ G</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку: <code>seq = input()</code>; заведите счетчик <code>passes = 0</code>.</li>
-                  <li>Один проход — цепочка замен в заданном порядке: четыре вызова <code>replace</code> подряд, пары <code>"AT"</code>, <code>"TA"</code>, <code>"CG"</code>, <code>"GC"</code> заменяются на пустую строку.</li>
-                  <li>Если <code>new == seq</code>, выходите через break; иначе запомните new в seq и увеличьте счетчик проходов.</li>
-                  <li>Пустой остаток замените дефисом и напечатайте сначала passes, затем остаток; сверьтесь с примером: AATTG дает 2 и G, а GCGC — 1 и дефис.</li>
-                </ol>
+                <p class="hint-idea">Один проход состоит из четырех замен <code>replace()</code> подряд в заданном порядке. Повторяйте проходы в цикле, пока проход меняет строку; сравните строку до и после прохода, чтобы понять, пора ли остановиться.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку и заведите счетчик проходов.</li>
+                      <li>В цикле <code>while True</code> получите новую строку: четыре замены <code>replace()</code> в порядке AT, TA, CG, GC на пустую строку.</li>
+                      <li>Если новая строка равна прежней, выйдите командой <code>break</code>; иначе сохраните ее и увеличьте счетчик.</li>
+                      <li>Выведите счетчик и остаток (дефис, если строка пустая); сверьтесь с примером: AATTG дает 2 и G.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_03_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

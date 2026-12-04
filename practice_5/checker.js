@@ -3200,6 +3200,7 @@
         return;
       }
       if (undoReset) { undoReset = null; hideToast(); }
+      if (code.trim() !== template.trim()) openPlan(file);   /* версия 139 */
       var id = ++actionId;
       var tests = spec.tests.concat(spec.extra || []).map(function (t) { return { input: t.input || "", set: t.set || null }; });
       run.disabled = true;
@@ -3884,6 +3885,47 @@
     });
   }
 
+
+  /* версия 139: подсказка в два уровня. Пошаговый план (details.hint-plan внутри подсказки) открывается
+     после первой проверки с кодом, отличным от шаблона поля, или если задача уже решена. Без хранилища
+     и без проверки в браузере (нет Worker) план не запирается. */
+  var PLAN_KEY = "practice-html-hintplan";
+  function planMap() { try { return JSON.parse(window.localStorage.getItem(PLAN_KEY) || "{}") || {}; } catch (e) { return null; } }
+  function unlockPlan(d) {
+    d.classList.remove("is-locked");
+    var n = d.querySelector(".hint-plan-lock");
+    if (n) n.parentNode.removeChild(n);
+  }
+  function openPlan(file) {
+    var m = planMap();
+    if (m && !m[file]) { m[file] = true; try { window.localStorage.setItem(PLAN_KEY, JSON.stringify(m)); } catch (e) { /* хранилище недоступно */ } }
+    Array.prototype.forEach.call(document.querySelectorAll(".checker[data-file]"), function (c) {
+      if (c.getAttribute("data-file") !== file) return;
+      var art = c.closest("article");
+      if (art) Array.prototype.forEach.call(art.querySelectorAll("details.hint-plan.is-locked"), unlockPlan);
+    });
+  }
+  function setupHintPlans() {
+    var m = planMap(), p = loadProgress();
+    if (!m) return;
+    Array.prototype.forEach.call(document.querySelectorAll("details.hint-plan"), function (d) {
+      var art = d.closest("article"), c = art && art.querySelector(".checker[data-file]");
+      if (!c) return;
+      var file = c.getAttribute("data-file");
+      if (m[file] || taskState(p, file) === "solved") return;
+      d.open = false;
+      d.classList.add("is-locked");
+      var sum = d.querySelector("summary");
+      if (!sum) return;
+      sum.appendChild(el("span", "hint-plan-lock", "откроется после первой проверки"));
+      sum.addEventListener("click", function (e) {
+        if (!d.classList.contains("is-locked")) return;
+        e.preventDefault();
+        showToast("Пошаговый план откроется после первой проверки: напишите свое решение по идее и нажмите «Проверить»");
+      });
+    });
+  }
+
   function init() {
     Array.prototype.forEach.call(document.querySelectorAll(".level-tabs"), setupTabs);
     Array.prototype.forEach.call(document.querySelectorAll(".output-block.predict"), setupPredict);
@@ -3900,6 +3942,7 @@
     document.documentElement.addEventListener("practice:settings", refreshMv);
     Array.prototype.forEach.call(document.querySelectorAll("article.example"), setupStepper);
     if (typeof Worker === "undefined" || typeof Blob === "undefined") { addCopyButtons(); return; }
+    setupHintPlans();
     var blocks = document.querySelectorAll(".checker");
     for (var i = 0; i < blocks.length; i++) {
       var fb = blocks[i].querySelector(".checker-fallback");

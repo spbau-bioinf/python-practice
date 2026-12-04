@@ -262,12 +262,16 @@ True</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку: <code>primer = input()</code>.</li>
-                  <li>Защитное условие — строка не пустая: <code>primer != ""</code>.</li>
-                  <li>Последняя буква — <code>primer[-1]</code>; она подходит, если это G или C: <code>primer[-1] == "G" or primer[-1] == "C"</code>.</li>
-                  <li>Соедините защитное условие с проверкой конца оператором and и выведите результат; сверьтесь с примером: ATTGCCAGTTCAGGCAAC дает True, а пустая строка — False.</li>
-                </ol>
+                <p class="hint-idea">У пустой строки нет последнего символа: обращение к нему дает ошибку. Защитное условие ставят первым в <code>and</code>: если строка пустая, вторая часть не вычисляется.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку: <code>primer = input()</code>.</li>
+                      <li>Защитное условие — строка не пустая: <code>primer != ""</code>.</li>
+                      <li>Последняя буква — <code>primer[-1]</code>; она подходит, если это G или C: <code>primer[-1] == "G" or primer[-1] == "C"</code>.</li>
+                      <li>Соедините защитное условие с проверкой конца оператором and и выведите результат; сверьтесь с примером: ATTGCCAGTTCAGGCAAC дает True, а пустая строка — False.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_03_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -336,12 +340,16 @@ C</pre></td><td><pre>False</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте последовательность, номер позиции и букву: <code>seq = input()</code>, <code>position = int(input())</code>, <code>base = input()</code>.</li>
-                  <li>Позиции с номером position соответствует индекс <code>position - 1</code>.</li>
-                  <li>Сначала граница: позиция не за концом, <code>position &lt;= len(seq)</code>.</li>
-                  <li>Затем буква: <code>seq[position - 1] == base</code>; соедините условия оператором and и выведите результат; сверьтесь с примером: буква G в позиции 4 строки ATGGCTTAC дает True, а позиция 7 в строке ATGC — False.</li>
-                </ol>
+                <p class="hint-idea">Если позиция за концом строки, обращение по индексу даст ошибку. Сначала проверьте, что позиция в пределах длины, и соедините это с проверкой буквы через <code>and</code>: вторая часть выполнится, только если первая истинна.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность, номер позиции и букву.</li>
+                      <li>Первое условие: номер позиции не больше длины строки.</li>
+                      <li>Второе условие: символ с индексом, на единицу меньшим номера позиции, равен букве.</li>
+                      <li>Соедините условия оператором <code>and</code> в этом порядке и выведите результат; сверьтесь с примером: позиция 7 в строке ATGC дает False.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_03_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -407,12 +415,16 @@ C</pre></td><td><pre>False</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте последовательность и порог: <code>seq = input()</code>, <code>limit = float(input())</code>.</li>
-                  <li>Число букв G и C: <code>gc = seq.count("G") + seq.count("C")</code>.</li>
-                  <li>Защитное условие: <code>len(seq) &gt; 0</code>; после него доля <code>gc / len(seq) * 100 &gt; limit</code> безопасна.</li>
-                  <li>Выведите результат; сверьтесь с примером: GCGCATGC при пороге 60 дает True, а пустой участок — False.</li>
-                </ol>
+                <p class="hint-idea">Делить на длину пустой строки нельзя: это ошибка деления на ноль. Поставьте проверку длины первой в <code>and</code>, и деление выполнится только для непустой строки.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность и порог.</li>
+                      <li>Посчитайте буквы G и C методом <code>count()</code>.</li>
+                      <li>Защитное условие: длина больше нуля; после него в <code>and</code> поставьте сравнение доли G и C в процентах с порогом.</li>
+                      <li>Выведите результат; сверьтесь с примером: GCGCATGC при пороге 60 дает True, а пустой участок дает False.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_03_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -482,12 +494,16 @@ C</pre></td><td><pre>False</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку: <code>base = input()</code>.</li>
-                  <li>Ровно одна буква — это <code>len(base) == 1</code>.</li>
-                  <li>Буква допустима, если она из алфавита: <code>base in "ACGT"</code>.</li>
-                  <li>Соедините условия оператором and и выведите результат; сверьтесь с примером: T дает True, а GT — False.</li>
-                </ol>
+                <p class="hint-idea">Строка подходит, если в ней ровно один символ и этот символ есть в строке «ACGT». Без проверки длины пустая строка и «GT» тоже нашлись бы в «ACGT» оператором <code>in</code>.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку: <code>base = input()</code>.</li>
+                      <li>Ровно одна буква — это <code>len(base) == 1</code>.</li>
+                      <li>Буква допустима, если она из алфавита: <code>base in "ACGT"</code>.</li>
+                      <li>Соедините условия оператором and и выведите результат; сверьтесь с примером: T дает True, а GT — False.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_03_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -553,12 +569,16 @@ C</pre></td><td><pre>False</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте последовательность: <code>seq = input()</code>.</li>
-                  <li>Последние три буквы: <code>last = seq[-3:]</code>; стоп-кодон — <code>last == "TAA"</code>, <code>last == "TAG"</code> или <code>last == "TGA"</code>.</li>
-                  <li>Начало — <code>seq.startswith("ATG")</code>, кратность длины — <code>len(seq) % 3 == 0</code>.</li>
-                  <li>Соедините три условия оператором and и выведите результат; сверьтесь с примером: ATGCCATGA дает True, а ATGCCTGA — False.</li>
-                </ol>
+                <p class="hint-idea">Все три правила проверяются независимо и соединяются <code>and</code>: начало, конец и кратность длины. Стоп-кодонов три, поэтому правило конца само состоит из трех вариантов через <code>or</code>.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность.</li>
+                      <li>Начало проверьте методом <code>startswith()</code>.</li>
+                      <li>Последние три буквы возьмите срезом и сравните с каждым из трех стоп-кодонов, соединив сравнения <code>or</code>; длину проверьте остатком от деления на 3.</li>
+                      <li>Соедините три правила оператором <code>and</code> (правило конца в скобках) и выведите результат; сверьтесь с примером из таблицы.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_03_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -625,12 +645,16 @@ C</pre></td><td><pre>False</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте последовательность и позицию: <code>seq = input()</code>, <code>position = int(input())</code>; индекс буквы — <code>index = position - 1</code>.</li>
-                  <li>Роль C: есть правая соседка (<code>index + 1 &lt; len(seq)</code>), текущая буква C, следующая G.</li>
-                  <li>Роль G: есть левая соседка (<code>index &gt;= 1</code> и <code>index &lt; len(seq)</code>), текущая буква G, предыдущая C.</li>
-                  <li>Соедините обе роли оператором or и выведите результат; сверьтесь с примером: в ACCGT позиция 3 — это C перед G, True; позиция 2 — C без соседки G, False.</li>
-                </ol>
+                <p class="hint-idea">Буква входит в пару CG в двух случаях: она C и справа стоит G, или она G и слева стоит C. В каждом случае сначала проверьте, что сосед существует, иначе обращение по индексу даст ошибку или возьмет символ с другого конца строки.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность и позицию; переведите позицию в индекс.</li>
+                      <li>Случай C: у буквы есть правый сосед, сама буква C, а сосед G; условия соедините <code>and</code> в этом порядке.</li>
+                      <li>Случай G: индекс не меньше 1 и меньше длины, сама буква G, а левый сосед C.</li>
+                      <li>Соедините два случая оператором <code>or</code> и выведите результат; сверьтесь с примером: в ACCGT позиция 3 дает True, позиция 2 дает False.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_03_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

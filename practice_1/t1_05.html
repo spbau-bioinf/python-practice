@@ -212,12 +212,16 @@ TypeError: can only concatenate str (not "int") to str</pre></div><div class="co
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте две строки: <code>length1 = input()</code> и <code>length2 = input()</code>.</li>
-                  <li>Сложить строки сразу нельзя: <code>'1200' + '350'</code> дает строку <code>'1200350'</code>.</li>
-                  <li>Превратите каждую строку в число функцией <code>int()</code>: <code>int(length1) + int(length2)</code>.</li>
-                  <li>Выведите сумму: <code>print(int(length1) + int(length2))</code>.</li>
-                </ol>
+                <p class="hint-idea">Длины пришли строками, а строки при сложении склеиваются. Превратите каждую строку в число функцией <code>int()</code> и только потом складывайте.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте две строки: <code>length1 = input()</code> и <code>length2 = input()</code>.</li>
+                      <li>Сложить строки сразу нельзя: <code>'1200' + '350'</code> дает строку <code>'1200350'</code>.</li>
+                      <li>Превратите каждую строку в число функцией <code>int()</code>: <code>int(length1) + int(length2)</code>.</li>
+                      <li>Выведите сумму: <code>print(int(length1) + int(length2))</code>.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_05_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -283,12 +287,16 @@ TypeError: can only concatenate str (not "int") to str</pre></div><div class="co
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте две строки: <code>motif = input()</code> и <code>times = input()</code>.</li>
-                  <li>Функция <code>int()</code> превращает строку <code>times</code> в число.</li>
-                  <li>Строку можно умножить на число: <code>motif * int(times)</code> повторяет мотив нужное число раз.</li>
-                  <li>Проверьте на примере: <code>'CAG' * 3</code> дает строку <code>'CAGCAGCAG'</code>.</li>
-                </ol>
+                <p class="hint-idea">Строку можно умножить на целое число, и она повторится нужное число раз. Число повторов пришло строкой, поэтому его нужно перевести в число.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте мотив и число повторов: оба приходят строками.</li>
+                      <li>Переведите число повторов в целое функцией <code>int()</code>.</li>
+                      <li>Умножьте мотив на это число и выведите результат.</li>
+                      <li>Сверьтесь с примером: мотив CAG, повторенный 3 раза, дает CAGCAGCAG.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_05_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -354,12 +362,16 @@ TypeError: can only concatenate str (not "int") to str</pre></div><div class="co
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте две строки: <code>plate = input()</code> и <code>well = input()</code>.</li>
-                  <li>Склейте строки: <code>plate + well</code> — при <code>'12'</code> и <code>'07'</code> получится <code>'1207'</code>.</li>
-                  <li>Превратите склейку в число и прибавьте единицу: <code>int(plate + well) + 1</code>.</li>
-                  <li>Склейка строк сохраняет ведущий ноль лунки: <code>'40' + '99'</code> — это <code>'4099'</code>.</li>
-                </ol>
+                <p class="hint-idea">Если сначала перевести номер лунки в число, ведущий ноль пропадет. Сначала соберите номер образца из двух строк, а потом переведите его в число и прибавьте единицу.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте номер планшета и номер лунки строками.</li>
+                      <li>Склейте две строки в номер образца: ведущий ноль лунки останется на месте.</li>
+                      <li>Переведите склейку в целое функцией <code>int()</code> и прибавьте 1.</li>
+                      <li>Сверьтесь с примером: 12 и 07 дают 1207, следующий номер 1208.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_05_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -452,12 +464,16 @@ ValueError: invalid literal for int() with base 10: '42.9'</pre></div><div class
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте число: <code>volume = float(input())</code>.</li>
-                  <li><code>int()</code> от вещественного числа отбрасывает дробную часть: <code>int(36.6)</code> дает <code>36</code>.</li>
-                  <li>Выведите результат: <code>print(int(volume))</code>.</li>
-                  <li>Сверьтесь с примером: 7.0 мкл записывают как 7 мкл.</li>
-                </ol>
+                <p class="hint-idea">Функция <code>int()</code> от вещественного числа отбрасывает дробную часть. Это и есть запись целых микролитров.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте число: <code>volume = float(input())</code>.</li>
+                      <li><code>int()</code> от вещественного числа отбрасывает дробную часть: <code>int(36.6)</code> дает <code>36</code>.</li>
+                      <li>Выведите результат: <code>print(int(volume))</code>.</li>
+                      <li>Сверьтесь с примером: 7.0 мкл записывают как 7 мкл.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_05_2_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -520,12 +536,16 @@ ValueError: invalid literal for int() with base 10: '42.9'</pre></div><div class
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку: <code>mass_text = input()</code>.</li>
-                  <li>Строку <code>'18.75'</code> нельзя сразу превратить в целое число: <code>int('18.75')</code> вызывает ошибку.</li>
-                  <li>Сначала превратите строку в вещественное число: <code>float(mass_text)</code>.</li>
-                  <li>Затем отбросьте дробную часть: <code>int(float(mass_text))</code>; строка <code>'7'</code> тоже подходит.</li>
-                </ol>
+                <p class="hint-idea">Строку с точкой функция <code>int()</code> не принимает. Переведите строку в два шага: сначала в вещественное число, затем в целое.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку с массой.</li>
+                      <li>Переведите строку в вещественное число функцией <code>float()</code>: так получится и из '18.75', и из '7'.</li>
+                      <li>Отбросьте дробную часть функцией <code>int()</code> и выведите результат.</li>
+                      <li>Сверьтесь с примером: '18.75' дает 18.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_05_2_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -591,12 +611,16 @@ ValueError: invalid literal for int() with base 10: '42.9'</pre></div><div class
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте две строки: <code>flag1 = input()</code> и <code>flag2 = input()</code>.</li>
-                  <li>Двоичную запись читают с основанием 2: <code>int(flag1, 2)</code>.</li>
-                  <li>Сложите два значения: <code>int(flag1, 2) + int(flag2, 2)</code>.</li>
-                  <li>Проверьте на примере: <code>int('1011', 2)</code> — это 11, <code>int('1', 2)</code> — 1, сумма 12.</li>
-                </ol>
+                <p class="hint-idea">Функция <code>int()</code> умеет читать запись не только в десятичной системе: у нее есть второй аргумент, основание системы счисления.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте два флага строками.</li>
+                      <li>Переведите каждую строку в число функцией <code>int()</code> с основанием 2 вторым аргументом.</li>
+                      <li>Сложите два значения и выведите сумму.</li>
+                      <li>Сверьтесь с примером: двоичные 1011 и 1 равны 11 и 1, сумма 12.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_05_2_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -683,12 +707,16 @@ True</pre></div></div><div class="analysis"><ol><li>Строки 1–2: ноль
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте две строки: <code>motif = input()</code> и <code>times = input()</code>.</li>
-                  <li><code>len(motif)</code> — число нуклеотидов в мотиве.</li>
-                  <li>Умножьте длину мотива на число повторов: <code>len(motif) * int(times)</code>.</li>
-                  <li>Проверьте на примере: <code>len('GT') * 4 = 8</code>.</li>
-                </ol>
+                <p class="hint-idea">Длина повтора равна длине мотива, умноженной на число повторов. Строить сам повтор не обязательно.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте две строки: <code>motif = input()</code> и <code>times = input()</code>.</li>
+                      <li><code>len(motif)</code> — число нуклеотидов в мотиве.</li>
+                      <li>Умножьте длину мотива на число повторов: <code>len(motif) * int(times)</code>.</li>
+                      <li>Проверьте на примере: <code>len('GT') * 4 = 8</code>.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_05_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -753,12 +781,16 @@ True</pre></div></div><div class="analysis"><ol><li>Строки 1–2: ноль
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте два числа: <code>first_run_reads = int(input())</code> и <code>second_run_reads = int(input())</code>.</li>
-                  <li>Всего прочтений <code>first_run_reads + second_run_reads</code> — это последний номер.</li>
-                  <li>Число цифр в числе — это длина его записи строкой: возьмите <code>str</code> от суммы прочтений, затем <code>len</code>.</li>
-                  <li>Проверьте на примере: 950 + 60 = 1010, в записи 4 цифры.</li>
-                </ol>
+                <p class="hint-idea">Число цифр в числе равно длине его записи строкой. Найдите последний номер и посчитайте, сколько символов в его записи.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте два целых числа: прочтения первого и второго прогона.</li>
+                      <li>Последний номер равен общему числу прочтений.</li>
+                      <li>Переведите его в строку функцией <code>str()</code> и найдите длину функцией <code>len()</code>.</li>
+                      <li>Сверьтесь с примером: 950 + 60 = 1010, в записи 4 цифры.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_05_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -823,12 +855,16 @@ True</pre></div></div><div class="analysis"><ol><li>Строки 1–2: ноль
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте два числа: <code>last_number = int(input())</code> и <code>read_number = int(input())</code>.</li>
-                  <li>Число цифр в <code>last_number</code> — это <code>len(str(last_number))</code>.</li>
-                  <li>Номер <code>read_number</code> короче на разницу длин записей: <code>len(str(last_number))</code> минус <code>len(str(read_number))</code>; столько нулей нужно дописать слева.</li>
-                  <li>Строка из нулей получается умножением <code>'0'</code> на их число; склейте нули и запись номера: <code>'0' * zeros_count</code> + <code>str(read_number)</code>.</li>
-                </ol>
+                <p class="hint-idea">Нулей нужно столько, на сколько запись номера короче записи последнего номера. Строку из одинаковых символов дает умножение строки на число.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте два целых числа: последний номер и номер прочтения.</li>
+                      <li>Найдите длины записей обоих чисел строками функциями <code>str()</code> и <code>len()</code>.</li>
+                      <li>Разность длин равна числу нулей; строку из нулей получите умножением строки '0' на это число.</li>
+                      <li>Склейте нули с записью номера и выведите результат.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_05_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

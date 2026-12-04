@@ -212,12 +212,16 @@ gene_00284728	32	53.1</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте последовательность и сразу приведите ее к заглавным: <code>seq = input().upper()</code>.</li>
-                  <li>Числа букв G и C: <code>seq.count("G")</code> и <code>seq.count("C")</code>.</li>
-                  <li>Доля в процентах: сумму <code>seq.count("G") + seq.count("C")</code> поделите на <code>len(seq)</code> и умножьте на <code>100</code>.</li>
-                  <li>Выведите с одним знаком после точки: <code>print(f"{gc:.1f}")</code>; сверьтесь с примером: GATTACA дает 28.6.</li>
-                </ol>
+                <p class="hint-idea">GC-состав считается по одной строке методом <code>count()</code>: число G плюс число C, деленное на длину. Строчные буквы метод не засчитает, поэтому сначала приведите последовательность к заглавным.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность и сразу приведите ее к заглавным: <code>seq = input().upper()</code>.</li>
+                      <li>Числа букв G и C: <code>seq.count("G")</code> и <code>seq.count("C")</code>.</li>
+                      <li>Доля в процентах: сумму <code>seq.count("G") + seq.count("C")</code> поделите на <code>len(seq)</code> и умножьте на <code>100</code>.</li>
+                      <li>Выведите с одним знаком после точки: <code>print(f"{gc:.1f}")</code>; сверьтесь с примером: GATTACA дает 28.6.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_09_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -286,12 +290,16 @@ atgc</pre></td><td><pre>seq1	4	50.0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку описания и последовательность: <code>header = input()</code>, <code>seq = input().upper()</code>.</li>
-                  <li>Уберите символ <code>&gt;</code>: <code>header.removeprefix("&gt;")</code>.</li>
-                  <li>Отделите идентификатор от комментария по первому пробелу: <code>.split(maxsplit=1)[0]</code>.</li>
-                  <li>Посчитайте GC-состав и выведите три колонки через <code>\t</code>: <code>f"{seq_id}\t{len(seq)}\t{gc:.1f}"</code>; сверьтесь с примером: chr2_frag, 18, 50.0.</li>
-                </ol>
+                <p class="hint-idea">Идентификатор записи стоит в строке описания между знаком > и первым пробелом. Уберите знак >, отрежьте комментарий, а потом соберите три колонки, разделенные табуляцией.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку описания и последовательность; последовательность сразу приведите к заглавным.</li>
+                      <li>Уберите знак > в начале описания методом <code>removeprefix()</code>.</li>
+                      <li>Возьмите идентификатор: часть описания до первого пробела, например первым элементом после <code>split()</code>.</li>
+                      <li>Посчитайте GC-состав и выведите идентификатор, длину и GC-состав с одним знаком через табуляцию <code>\t</code>.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_09_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -359,12 +367,16 @@ atgcatgcatgca</pre></td><td><pre>frag_7	13	46.2	50.0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте запись: <code>header = input()</code>, <code>seq = input().upper()</code>; идентификатор — как в предыдущем упражнении.</li>
-                  <li>Обычный GC-состав считается по всей длине, как раньше.</li>
-                  <li>Третьи позиции кодонов выбирает срез <code>third = seq[2::3]</code>.</li>
-                  <li>GC3 — это сумма <code>third.count("G") + third.count("C")</code>, деленная на <code>len(third)</code> и умноженная на <code>100</code>; выведите четыре колонки через <code>\t</code>; сверьтесь с примером: TP53_cds, 27, 59.3, 66.7.</li>
-                </ol>
+                <p class="hint-idea">Третьи позиции кодонов дает один срез с шагом 3, и для получившейся строки GC-состав считается так же, как для всей последовательности. Идентификатор и общий GC-состав берите так же, как в среднем варианте.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте запись и приведите последовательность к заглавным; найдите идентификатор, как в среднем варианте.</li>
+                      <li>Посчитайте GC-состав всей последовательности.</li>
+                      <li>Вырежьте третьи позиции кодонов срезом с шагом 3 от индекса 2 и посчитайте GC-состав этой строки.</li>
+                      <li>Выведите четыре колонки через табуляцию, проценты с одним знаком; сверьтесь с примером: TP53_cds, 27, 59.3, 66.7.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_09_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -434,12 +446,16 @@ atgcatgcatgca</pre></td><td><pre>frag_7	13	46.2	50.0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте последовательность: <code>seq = input().upper()</code>.</li>
-                  <li>Сосчитайте буквы по отдельности: <code>count_g = seq.count("G")</code>, <code>count_c = seq.count("C")</code>.</li>
-                  <li>Подставьте в формулу: разность <code>count_g - count_c</code>, деленную на сумму <code>count_g + count_c</code>.</li>
-                  <li>Выведите с тремя знаками после точки: разность <code>count_g - count_c</code>, деленную на сумму <code>count_g + count_c</code>, с форматом <code>:.3f</code>; сверьтесь с примером: GGGCATTgc дает 0.333.</li>
-                </ol>
+                <p class="hint-idea">Перекос считается по двум числам: гуанинов и цитозинов. Приведите последовательность к заглавным, посчитайте обе буквы методом <code>count()</code> и подставьте в формулу, не забыв скобки.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность: <code>seq = input().upper()</code>.</li>
+                      <li>Сосчитайте буквы по отдельности: <code>count_g = seq.count("G")</code>, <code>count_c = seq.count("C")</code>.</li>
+                      <li>Подставьте в формулу: разность <code>count_g - count_c</code>, деленную на сумму <code>count_g + count_c</code>.</li>
+                      <li>Выведите с тремя знаками после точки: разность <code>count_g - count_c</code>, деленную на сумму <code>count_g + count_c</code>, с форматом <code>:.3f</code>; сверьтесь с примером: GGGCATTgc дает 0.333.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_09_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -507,12 +523,16 @@ nnGC</pre></td><td><pre>s1	2	100.0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте запись: <code>header = input()</code>, <code>seq = input().upper()</code>; идентификатор — как в упражнении 2.9.1 среднего уровня.</li>
-                  <li>Число пропусков: <code>count_n = seq.count("N")</code>.</li>
-                  <li>Определенных нуклеотидов <code>len(seq) - count_n</code>, поэтому GC-состав — сумма <code>seq.count("G") + seq.count("C")</code>, деленная на это число и умноженная на <code>100</code>.</li>
-                  <li>Выведите три колонки через <code>\t</code>; сверьтесь с примером: ctg12, 3 пропуска, 55.6.</li>
-                </ol>
+                <p class="hint-idea">Буквы N не определены, поэтому делить нужно не на всю длину, а на число определенных нуклеотидов: длину без числа N.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте запись, приведите последовательность к заглавным и найдите идентификатор, как в упражнении 2.9.1 среднего уровня.</li>
+                      <li>Посчитайте число букв N методом <code>count()</code>.</li>
+                      <li>GC-состав: число G и C, деленное на длину без числа N и умноженное на 100.</li>
+                      <li>Выведите три колонки через табуляцию; сверьтесь с примером: ctg12, 3, 55.6.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_09_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -580,12 +600,16 @@ CcGg</pre></td><td><pre>p2	100.0	1.00</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте запись: <code>header = input()</code>, <code>seq = input().upper()</code>; идентификатор — как в упражнении 2.9.1 среднего уровня.</li>
-                  <li>Сосчитайте <code>count_c = seq.count("C")</code>, <code>count_g = seq.count("G")</code> и число пар <code>seq.count("CG")</code>.</li>
-                  <li>GC-состав — сумма <code>count_c + count_g</code>, деленная на <code>len(seq)</code> и умноженная на <code>100</code>; отношение — <code>seq.count("CG") * len(seq)</code>, деленное на <code>count_c * count_g</code>.</li>
-                  <li>Выведите три колонки: <code>f"{seq_id}\t{gc:.1f}\t{ratio:.2f}"</code>; сверьтесь с примером: isl_4, 63.2, 2.11.</li>
-                </ol>
+                <p class="hint-idea">Все величины формулы получаются методом <code>count()</code>: число букв C, число букв G и число пар CG как подстроки. Последовательность сначала приведите к заглавным, иначе строчные повторы не посчитаются.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте запись, приведите последовательность к заглавным и найдите идентификатор, как в упражнении 2.9.1 среднего уровня.</li>
+                      <li>Посчитайте буквы C и G и пары CG методом <code>count()</code>.</li>
+                      <li>GC-состав: сумма C и G, деленная на длину и умноженная на 100; отношение O/E: число пар, умноженное на длину и деленное на произведение чисел C и G.</li>
+                      <li>Выведите идентификатор, GC-состав с одним знаком и отношение с двумя знаками через табуляцию; сверьтесь с примером: isl_4, 63.2, 2.11.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_09_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

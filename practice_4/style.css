@@ -3949,3 +3949,33 @@ details.task-spoiler .definitions-title {
 .worked-example { overflow-wrap: anywhere; }
 @media (max-width: 560px) { .we-pair { grid-template-columns: minmax(0, 1fr); } }
 .worked-example code, .we-note code { white-space: normal; overflow-wrap: anywhere; }  /* код в пояснении переносится, а не вылезает за панель */
+
+/* Версия 138 (04.12.2026): разбор примера. Строка ввода и вывода не переносится по пробелам (в Firefox «TP53 393» в 6.1.2
+   разрывалась на две строки, а длинный «Ввод» сжимал колонку «Вывод»). Если «Ввод» и «Вывод» не помещаются рядом, «Вывод»
+   встает под «Ввод»; строка длиннее панели прокручивается вбок внутри своего окна. У подсветки нет боковых отступов:
+   из-за них Firefox считал ширину строки на 1–2 px меньше, чем рисовал */
+.worked-example .we-pair { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: clamp(12px, 3vw, 32px); row-gap: 10px; max-width: 100%; }
+.worked-example .we-side { display: block; min-width: 0; max-width: 100%; }
+.worked-example .we-side > .we-label { margin-bottom: 3px; }
+.worked-example .we-arrow { align-self: center; }
+.worked-example .we-seq { display: block; max-width: 100%; overflow-x: auto; white-space: pre; overflow-wrap: normal; word-break: normal; }
+.worked-example .we-hl, .worked-example .we-seg { padding: 0; }
+@media (max-width: 560px) {
+  .worked-example .we-pair { flex-direction: column; align-items: stretch; row-gap: 3px; }
+  .worked-example .we-arrow { align-self: center; transform: rotate(90deg); margin: 3px 0; }
+}
+
+/* Версия 139 (04.12.2026): подсказка в два уровня. Сверху идея без кода (p.hint-idea), ниже вложенный спойлер
+   «Пошаговый план» (details.hint-plan). Пока план заперт (.is-locked, до первой проверки), он приглушен и не раскрывается */
+details.task-spoiler .hint-idea { margin: 0.35rem 0 0.6rem; line-height: 1.55; }
+details.task-spoiler details.hint-plan {
+  margin: 0.35rem 0 0.75rem;
+  padding: 0.05rem 0.85rem 0.05rem;
+  border: var(--border-w) dashed var(--c-amber-border);
+  border-radius: var(--radius-sm);
+  background: var(--c-surface);
+}
+details.task-spoiler details.hint-plan > summary { padding: 0.45rem 0; font-weight: 600; color: var(--c-amber-text); cursor: pointer; }
+details.task-spoiler details.hint-plan.is-locked > summary { cursor: not-allowed; opacity: 0.75; }
+details.task-spoiler details.hint-plan .hint-plan-lock { margin-left: 0.5rem; font-weight: 400; font-size: 0.88em; color: var(--c-text-2); }
+details.task-spoiler details.hint-plan .hint-plan-lock::before { content: "· "; }

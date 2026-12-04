@@ -166,12 +166,16 @@ GAATTC</pre></td><td><pre>False</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте две строки: <code>seq = input()</code> и <code>motif = input()</code>.</li>
-                  <li>Ответ дает одна проверка: <code>motif in seq</code>.</li>
-                  <li>Выведите результат: <code>print(motif in seq)</code>.</li>
-                  <li>Сверьтесь с примером: GGATCC есть в CCGGATCCTA, а GAATTC в ACGTACGT нет.</li>
-                </ol>
+                <p class="hint-idea">Оператор <code>in</code> проверяет, есть ли подстрока в строке, и дает <code>True</code> или <code>False</code>. Одной такой проверки и хватает.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте две строки: <code>seq = input()</code> и <code>motif = input()</code>.</li>
+                      <li>Ответ дает одна проверка: <code>motif in seq</code>.</li>
+                      <li>Выведите результат: <code>print(motif in seq)</code>.</li>
+                      <li>Сверьтесь с примером: GGATCC есть в CCGGATCCTA, а GAATTC в ACGTACGT нет.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_03_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -239,12 +243,16 @@ CA
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку, мотив и число: <code>seq = input()</code>, <code>motif = input()</code>, <code>repeat_count = int(input())</code>.</li>
-                  <li>Повтор из repeat_count копий собирает оператор *: <code>motif * repeat_count</code>.</li>
-                  <li>Проверьте, входит ли этот повтор в последовательность: <code>motif * repeat_count in seq</code>.</li>
-                  <li>Выведите результат; сверьтесь с примером: CA, повторенный трижды, есть в GACACACAT.</li>
-                </ol>
+                <p class="hint-idea">Повтор из нескольких копий мотива можно построить умножением строки на число. Остается проверить, есть ли такой повтор в последовательности.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность, мотив и число копий.</li>
+                      <li>Постройте строку из нужного числа копий мотива подряд оператором <code>*</code>.</li>
+                      <li>Проверьте оператором <code>in</code>, входит ли эта строка в последовательность, и выведите результат.</li>
+                      <li>Сверьтесь с примером: CA, повторенный трижды, есть в GACACACAT.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_03_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -310,12 +318,16 @@ TTT</pre></td><td><pre>False</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте две строки: <code>seq = input()</code> и <code>motif = input()</code>.</li>
-                  <li>Вхождение через место разреза видно, если записать кольцо два раза подряд: <code>seq + seq</code>.</li>
-                  <li>Проверьте мотив в двойной записи: <code>motif in seq + seq</code>.</li>
-                  <li>Выведите результат; сверьтесь с примером: GAATTC переходит через разрез в TTCAGGAA.</li>
-                </ol>
+                <p class="hint-idea">Вхождение через место разреза становится обычным, если записать кольцо два раза подряд: тогда конец записи стоит прямо перед ее началом.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность и мотив.</li>
+                      <li>Склейте последовательность саму с собой.</li>
+                      <li>Проверьте оператором <code>in</code>, есть ли мотив в склейке, и выведите результат.</li>
+                      <li>Сверьтесь с примером: GAATTC переходит через разрез в TTCAGGAA.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_03_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -499,12 +511,16 @@ ATACGATCG</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку: <code>seq = input()</code>.</li>
-                  <li>Четвертый нуклеотид стоит по индексу 3, поэтому хвост после первого кодона — <code>seq[3:]</code>.</li>
-                  <li>Приклейте к хвосту новый кодон: <code>"ATG" + seq[3:]</code>.</li>
-                  <li>Выведите: <code>print("ATG" + seq[3:])</code>; сверьтесь с примером: GTGCCATAA превращается в ATGCCATAA.</li>
-                </ol>
+                <p class="hint-idea">Строку изменить нельзя, но можно собрать новую. Новый кодон приклеивается к хвосту последовательности, который начинается с четвертого нуклеотида.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку: <code>seq = input()</code>.</li>
+                      <li>Четвертый нуклеотид стоит по индексу 3, поэтому хвост после первого кодона — <code>seq[3:]</code>.</li>
+                      <li>Приклейте к хвосту новый кодон: <code>"ATG" + seq[3:]</code>.</li>
+                      <li>Выведите: <code>print("ATG" + seq[3:])</code>; сверьтесь с примером: GTGCCATAA превращается в ATGCCATAA.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_03_2_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -572,12 +588,16 @@ T</pre></td><td><pre>TCGA</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку, число и букву: <code>seq = input()</code>, <code>position = int(input())</code>, <code>replacement = input()</code>.</li>
-                  <li>Часть до позиции position — срез <code>seq[:position - 1]</code>, часть после нее — <code>seq[position:]</code>.</li>
-                  <li>Склейте три части: <code>seq[:position - 1]</code> + <code>replacement</code> + <code>seq[position:]</code>.</li>
-                  <li>Выведите результат; сверьтесь с примером: ATGCCATAG, position = 4, replacement = T дает ATGTCATAG.</li>
-                </ol>
+                <p class="hint-idea">Новая строка собирается из трех частей: все до заменяемой позиции, новая буква и все после нее. Позиция считается с 1, поэтому аккуратно переведите ее в границы срезов.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность, позицию и новую букву.</li>
+                      <li>Часть до позиции дает срез до индекса этой позиции; часть после начинается сразу за ней.</li>
+                      <li>Склейте три части и выведите результат.</li>
+                      <li>Сверьтесь с примером: ATGCCATAG, позиция 4, буква T дают ATGTCATAG.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_03_2_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -645,12 +665,16 @@ T</pre></td><td><pre>TCGA</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку и два числа: <code>seq = input()</code>, <code>start = int(input())</code>, <code>end = int(input())</code>.</li>
-                  <li>Участок с позиции start по позицию end включительно — срез <code>seq[start - 1:end]</code>.</li>
-                  <li>Копия встает сразу за участком, поэтому начало строки берется до позиции end: <code>seq[:end]</code>, а хвост — с позиции start: <code>seq[start - 1:]</code>.</li>
-                  <li>Выведите: <code>print(seq[:end] + seq[start - 1:])</code>; сверьтесь с примером: ATGCCGTA, start = 3, end = 5 дает ATGCCGCCGTA.</li>
-                </ol>
+                <p class="hint-idea">Копия встает сразу за участком. Удобно склеить две перекрывающиеся части исходной строки: все до конца участка и все с начала участка.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность и две позиции.</li>
+                      <li>Первая часть: строка от начала до конца участка включительно.</li>
+                      <li>Вторая часть: строка от начала участка до конца строки.</li>
+                      <li>Склейте части и выведите; сверьтесь с примером: ATGCCGTA, позиции 3 и 5, дают ATGCCGCCGTA.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_03_2_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -723,12 +747,16 @@ T</pre></td><td><pre>TCGA</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку и два числа: <code>seq = input()</code>, <code>start = int(input())</code>, <code>end = int(input())</code>.</li>
-                  <li>Часть до участка — срез <code>seq[:start - 1]</code>, часть после него — <code>seq[end:]</code>.</li>
-                  <li>Остается склеить эти две части: <code>seq[:start - 1] + seq[end:]</code>.</li>
-                  <li>Выведите результат; сверьтесь с примером: ATGCCGTTAGC без позиций 4–6 дает ATGTTAGC.</li>
-                </ol>
+                <p class="hint-idea">Делеция убирает участок, а остальное склеивается: нужна часть до участка и часть после него, обе получаются срезами.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку и два числа: <code>seq = input()</code>, <code>start = int(input())</code>, <code>end = int(input())</code>.</li>
+                      <li>Часть до участка — срез <code>seq[:start - 1]</code>, часть после него — <code>seq[end:]</code>.</li>
+                      <li>Остается склеить эти две части: <code>seq[:start - 1] + seq[end:]</code>.</li>
+                      <li>Выведите результат; сверьтесь с примером: ATGCCGTTAGC без позиций 4–6 дает ATGTTAGC.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_03_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -796,12 +824,16 @@ AAG</pre></td><td><pre>CTAGCAAAG</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку, число и кодон: <code>seq = input()</code>, <code>codon_number = int(input())</code>, <code>codon = input()</code>.</li>
-                  <li>Кодон codon_number начинается с индекса <code>3 * (codon_number - 1)</code> и занимает три нуклеотида до индекса <code>3 * codon_number</code>.</li>
-                  <li>Склейте часть до кодона, новый кодон и часть после него: <code>seq[:3 * (codon_number - 1)]</code> + <code>codon</code> + <code>seq[3 * codon_number:]</code>.</li>
-                  <li>Выведите результат; сверьтесь с примером: ATGAAACCCTGA, codon_number = 2, GGG дает ATGGGGCCCTGA.</li>
-                </ol>
+                <p class="hint-idea">Это та же замена части строки, что в точечной мутации, только заменяются три символа. Найдите границы кодона по его номеру и склейте три части.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность, номер кодона и новый кодон.</li>
+                      <li>Найдите индекс начала кодона по номеру: перед ним стоят все предыдущие кодоны по три нуклеотида.</li>
+                      <li>Склейте часть до кодона, новый кодон и часть после старого кодона.</li>
+                      <li>Выведите результат; сверьтесь с примером: ATGAAACCCTGA, кодон 2, GGG дают ATGGGGCCCTGA.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_03_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -870,12 +902,16 @@ AAGCTT
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку, мотив и позицию: <code>seq = input()</code>, <code>motif = input()</code>, <code>position = int(input())</code>.</li>
-                  <li>Вхождение, которое накрывает позицию position, начинается не позже position и не раньше position − motif_length + 1.</li>
-                  <li>Чтобы срез не вышел за начало строки, припишите спереди motif_length символов-заполнителей, которых нет в последовательности: <code>padded = "-" * motif_length + seq</code>.</li>
-                  <li>Вырежьте из дополненной строки срез от <code>position</code> длиной 2 · motif_length − 1 — правую границу дает <code>position + 2 * motif_length - 1</code>. Проверьте в нем мотив оператором <code>in</code>.</li>
-                </ol>
+                <p class="hint-idea">Вхождение мотива накрывает позицию, если начинается не дальше нее и не раньше, чем за длину мотива до нее. Все такие вхождения лежат внутри одного окна вокруг позиции: проверьте мотив в этом окне оператором <code>in</code>. Чтобы окно не вышло за начало строки, допишите слева символы, которых нет в последовательности.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность, мотив и позицию; найдите длину мотива.</li>
+                      <li>Допишите слева столько символов-заполнителей (например, дефисов), какова длина мотива.</li>
+                      <li>Вырежьте из дополненной строки окно: оно начинается с индекса, равного позиции, и имеет длину на единицу меньше удвоенной длины мотива.</li>
+                      <li>Проверьте мотив в окне оператором <code>in</code> и выведите результат.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_03_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

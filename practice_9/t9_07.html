@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ru" data-theory-default="full" data-theory="full" data-home="../index.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>Проверка данных. Практика 9. Python</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="../site-config.js"></script>
+  <script src="theme.js"></script>
+  <script src="data/practice.js"></script>
+  <script src="data/t9_07.js"></script>
+  <script src="checker.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+<div class="site">
+  <aside class="sidebar">
+    <p class="sidebar-title">Python · Практика 9</p>
+    <nav aria-label="Страницы практики">
+      <ul class="menu">
+        <li><a href="t9_00.html"><span class="menu-title"><span class="menu-code">00</span><span class="menu-name">Обзор практики</span></span></a></li>
+        <li class="menu-sub"><a href="t9_01.html"><span class="menu-title"><span class="menu-code">01</span><span class="menu-name">Чтение файла</span></span></a></li>
+        <li class="menu-sub"><a href="t9_02.html"><span class="menu-title"><span class="menu-code">02</span><span class="menu-name">Запись файла</span></span></a></li>
+        <li class="menu-sub"><a href="t9_03.html"><span class="menu-title"><span class="menu-code">03</span><span class="menu-name">CSV и TSV</span></span></a></li>
+        <li class="menu-sub"><a href="t9_04.html"><span class="menu-title"><span class="menu-code">04</span><span class="menu-name">Исключения</span></span></a></li>
+        <li class="menu-sub"><a href="t9_05.html"><span class="menu-title"><span class="menu-code">05</span><span class="menu-name"><code>raise</code> и <code>FastaError</code></span></span></a></li>
+        <li class="menu-sub"><a href="t9_06.html"><span class="menu-title"><span class="menu-code">06</span><span class="menu-name">Отладка, журнал</span></span></a></li>
+        <li class="menu-sub"><a class="current" aria-current="page" href="t9_07.html"><span class="menu-title"><span class="menu-code">07</span><span class="menu-name">Проверка данных</span></span></a><ul class="menu-anchors" aria-label="Разделы и упражнения страницы"><li class="anc-group">Разделы</li><li><a href="#s1" data-section="s1"><span class="anc-num">1.</span> <span class="anc-text">Чтение FASTA с проверкой</span></a></li><li><a href="#s2" data-section="s2"><span class="anc-num">2.</span> <span class="anc-text">Невидимый BOM</span></a></li><li><a href="#s3" data-section="s3"><span class="anc-num">3.</span> <span class="anc-text">Проверка каждой записи</span></a></li><li class="anc-group">Упражнения</li><li><a class="anc-ex" href="#ex-1" data-ex-link="ex-1"><svg class="anc-ex-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="nb-cover nb-stroke" d="M1.2 8.6v12.2c3.8-.9 7.3-.4 10.8 1.4 3.5-1.8 7-2.3 10.8-1.4V8.6z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M3.4 5.3c3-.8 6-.3 8.6 1.5v12.3c-2.6-1.7-5.6-2.2-8.6-1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M12 6.8c2.6-1.8 5.6-2.3 8.6-1.5v12.4c-3-.8-6-.3-8.6 1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-line" d="M5.3 8.6h1.5M7.9 8.8h2.1M5.3 11h4.7M5.3 13.4h1.6M7.9 13.6h2.1" stroke-width="1.1" stroke-linecap="round" fill="none"/><path class="nb-pencil nb-stroke" d="M14.7 14.2l4.4-7.7 1.8 1-4.4 7.7z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-eraser nb-stroke" d="M19.1 6.5l.8-1.3a1.05 1.05 0 0 1 1.8 1l-.8 1.3z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-tip nb-stroke" d="M14.7 14.2l-.3 2.2 2.1-1.2z" stroke-width="1" stroke-linejoin="round"/></svg><span class="anc-ex-text"><span class="anc-ex-num">9.7.1</span> <span class="anc-ex-title" data-variant="basic">Файл с BOM</span><span class="anc-ex-title" data-variant="medium">Пропуск плохих записей</span><span class="anc-ex-title" data-variant="advanced">Две линии проверки</span></span></a></li><li><a class="anc-star" href="#ex-star" data-ex-link="ex-star"><span class="anc-star-ic" aria-hidden="true">★</span><span class="anc-ex-text"><span class="anc-ex-num">9.7</span> <span class="anc-ex-title" data-variant="basic">Повтор как ошибка формата</span><span class="anc-ex-title" data-variant="medium">Проверка выравнивания</span><span class="anc-ex-title" data-variant="advanced">Отчет о проблемах</span></span></a></li></ul></li>
+        <li class="menu-sub"><a href="t9_08.html"><span class="menu-title"><span class="menu-code">08</span><span class="menu-name">Вся программа</span></span></a></li>
+      </ul>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="page-header">
+      <span class="page-number" aria-hidden="true">07</span>
+      <p class="page-path"><span>Практика 9</span><span class="page-path-sep" aria-hidden="true">›</span><span>Файлы и исключения</span></p>
+      <h1>Проверка данных</h1>
+      <p class="page-meta"><span class="page-time" title="Время на страницу"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>35 минут</span><span class="page-author" title="Автор"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1-4 4-5.8 7.5-5.8s6.5 1.8 7.5 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ерофеев&nbsp;А.&nbsp;И.</span></p>
+    </header>
+    <div class="page-body">
+    <main class="content">
+
+      <p class="goal-line"><span class="i i-target" aria-hidden="true"></span>Проверять входной файл на двух линиях: формат в функции <code>read_fasta()</code>, каждую запись в программе; читать файл с BOM в кодировке <code>utf-8-sig</code>.</p>
+
+      <section class="subsection" id="s1">
+        <h2>1. Чтение FASTA с проверкой</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>Программа, которая получила испорченные данные, должна сообщить об этом, а не выдать неверный результат. Проверку ставят до анализа, и у нее две линии.</p>
+        <p class="rule">Первая линия проверяет формат файла: это делает функция чтения и при ошибке бросает <code>FastaError</code>. Если формат неверен, продолжать не с чем. Вторая линия проверяет каждую запись: плохую запись пропускают с предупреждением в журнале, а остальные анализируют.</p>
+        <p>Функция <code>read_fasta()</code> идет по строкам файла. Заголовок начинает новую запись <code>[идентификатор, ""]</code>, строка последовательности приписывается к последней записи заглавными буквами. Если последовательность встретилась раньше первого заголовка, записи, к которой ее приписать, нет: это ошибка формата.</p>
+        <p>Файл открывают сразу в <code>try</code>, а не проверяют заранее, есть ли он: файл может пропасть между проверкой и открытием, а ошибка формата видна только при чтении. Такой подход называют «проще попросить прощения, чем разрешения» (EAFP).</p>
+        <p class="th-full">Функция чтения не перехватывает <code>FileNotFoundError</code> сама: она не знает, что делать без файла. Решает вызывающий код: напечатать сообщение, взять другой файл или завершить программу.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 1. Записи из файла</h3>
+          <p>Окно «Ввод и файлы» показывает файл <code>sequences.fasta</code> в папке программы.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">read_fasta.py</span><pre><code><span class="ln"><span class="tok-kw">class</span> FastaError(<span class="tok-builtin">ValueError</span>):</span>
+<span class="ln">    <span class="tok-kw">pass</span></span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-kw">def</span> read_fasta(path):</span>
+<span class="ln">    records <span class="tok-op">=</span> []</span>
+<span class="ln">    <span class="tok-kw">with</span> <span class="tok-builtin">open</span>(path, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8-sig"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">        <span class="tok-kw">for</span> line <span class="tok-kw">in</span> f:</span>
+<span class="ln">            line <span class="tok-op">=</span> line.strip()</span>
+<span class="ln">            <span class="tok-kw">if</span> line <span class="tok-op">==</span> <span class="tok-str">""</span>:</span>
+<span class="ln">                <span class="tok-kw">continue</span></span>
+<span class="ln">            <span class="tok-kw">if</span> line.startswith(<span class="tok-str">"&gt;"</span>):</span>
+<span class="ln">                records.append([line[<span class="tok-num">1</span>:], <span class="tok-str">""</span>])</span>
+<span class="ln">            <span class="tok-kw">elif</span> <span class="tok-kw">not</span> records:</span>
+<span class="ln">                <span class="tok-kw">raise</span> FastaError(<span class="tok-str">"нет '&gt;' в начале"</span>)</span>
+<span class="ln">            <span class="tok-kw">else</span>:</span>
+<span class="ln">                records[<span class="tok-op">-</span><span class="tok-num">1</span>][<span class="tok-num">1</span>] <span class="tok-op">+=</span> line.upper()</span>
+<span class="ln">    <span class="tok-kw">return</span> records</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-kw">for</span> name, seq <span class="tok-kw">in</span> read_fasta(<span class="tok-str">"sequences.fasta"</span>):</span>
+<span class="ln">    <span class="tok-builtin">print</span>(name, <span class="tok-builtin">len</span>(seq), seq[:<span class="tok-num">5</span>])</span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre><kbd class="user-input">=== sequences.fasta ===</kbd>
+<kbd class="user-input">&gt;seq1</kbd>
+<kbd class="user-input">ATGCGATCGATCGATCG</kbd>
+<kbd class="user-input">&gt;seq2</kbd>
+<kbd class="user-input">ATATGCGCGATAT</kbd>
+<kbd class="user-input">&gt;seq3</kbd>
+<kbd class="user-input">ggcgcgatatatgc</kbd>
+seq1 17 ATGCG
+seq2 13 ATATG
+seq3 14 GGCGC</pre></div>
+          </div>
+          <div class="analysis"><p>Запись <code>seq3</code> в файле записана строчными буквами, а в списке она заглавными: <code>upper()</code> в функции. Каждая запись&nbsp;— список из двух элементов, поэтому цикл распаковывает ее в <code>name</code> и <code>seq</code>.</p></div>
+        </article>
+        <article class="example th-full">
+          <h3>Пример 2. Пустая строка и пустая запись</h3>
+          <p>Окно «Ввод и файлы» показывает файл <code>t.fasta</code> в папке программы.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">empty_record.py</span><pre><code><span class="ln"><span class="tok-kw">class</span> FastaError(<span class="tok-builtin">ValueError</span>):</span>
+<span class="ln">    <span class="tok-kw">pass</span></span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-kw">def</span> read_fasta(path):</span>
+<span class="ln">    records <span class="tok-op">=</span> []</span>
+<span class="ln">    <span class="tok-kw">with</span> <span class="tok-builtin">open</span>(path, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8-sig"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">        <span class="tok-kw">for</span> line <span class="tok-kw">in</span> f:</span>
+<span class="ln">            line <span class="tok-op">=</span> line.strip()</span>
+<span class="ln">            <span class="tok-kw">if</span> line <span class="tok-op">==</span> <span class="tok-str">""</span>:</span>
+<span class="ln">                <span class="tok-kw">continue</span></span>
+<span class="ln">            <span class="tok-kw">if</span> line.startswith(<span class="tok-str">"&gt;"</span>):</span>
+<span class="ln">                records.append([line[<span class="tok-num">1</span>:], <span class="tok-str">""</span>])</span>
+<span class="ln">            <span class="tok-kw">elif</span> <span class="tok-kw">not</span> records:</span>
+<span class="ln">                <span class="tok-kw">raise</span> FastaError(<span class="tok-str">"нет '&gt;' в начале"</span>)</span>
+<span class="ln">            <span class="tok-kw">else</span>:</span>
+<span class="ln">                records[<span class="tok-op">-</span><span class="tok-num">1</span>][<span class="tok-num">1</span>] <span class="tok-op">+=</span> line.upper()</span>
+<span class="ln">    <span class="tok-kw">return</span> records</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-builtin">print</span>(read_fasta(<span class="tok-str">"t.fasta"</span>))  <span class="tok-out"># → [['a', 'ACGT'], ['b', '']]</span></span></code></pre></div>
+            <div class="output-block predict"><span class="output-label">Вывод</span><pre><kbd class="user-input">=== t.fasta ===</kbd>
+<kbd class="user-input">&gt;a</kbd>
+<kbd class="user-input">ac</kbd>
+<kbd class="user-input"></kbd>
+<kbd class="user-input">GT</kbd>
+<kbd class="user-input">&gt;b</kbd>
+[['a', 'ACGT'], ['b', '']]</pre></div>
+          </div>
+          <div class="analysis"><p>Пустая строка внутри записи <code>a</code> пропускается. Последний заголовок открывает запись <code>b</code>, но последовательности под ним нет: она остается с <code>''</code>. Это не ошибка формата: пустую запись отсеет вторая линия проверки.</p></div>
+        </article>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Добавьте в окне «Ввод и файлы» строку <code>ACGT</code> сразу под строкой <code>=== sequences.fasta ===</code>, перед <code>&gt;seq1</code>, и запустите: программа остановится ошибкой <code>FastaError</code>.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">read_fasta.py</span><pre><code><span class="ln"><span class="tok-kw">class</span> FastaError(<span class="tok-builtin">ValueError</span>):</span>
+<span class="ln">    <span class="tok-kw">pass</span></span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-kw">def</span> read_fasta(path):</span>
+<span class="ln">    records <span class="tok-op">=</span> []</span>
+<span class="ln">    <span class="tok-kw">with</span> <span class="tok-builtin">open</span>(path, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8-sig"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">        <span class="tok-kw">for</span> line <span class="tok-kw">in</span> f:</span>
+<span class="ln">            line <span class="tok-op">=</span> line.strip()</span>
+<span class="ln">            <span class="tok-kw">if</span> line <span class="tok-op">==</span> <span class="tok-str">""</span>:</span>
+<span class="ln">                <span class="tok-kw">continue</span></span>
+<span class="ln">            <span class="tok-kw">if</span> line.startswith(<span class="tok-str">"&gt;"</span>):</span>
+<span class="ln">                records.append([line[<span class="tok-num">1</span>:], <span class="tok-str">""</span>])</span>
+<span class="ln">            <span class="tok-kw">elif</span> <span class="tok-kw">not</span> records:</span>
+<span class="ln">                <span class="tok-kw">raise</span> FastaError(<span class="tok-str">"нет '&gt;' в начале"</span>)</span>
+<span class="ln">            <span class="tok-kw">else</span>:</span>
+<span class="ln">                records[<span class="tok-op">-</span><span class="tok-num">1</span>][<span class="tok-num">1</span>] <span class="tok-op">+=</span> line.upper()</span>
+<span class="ln">    <span class="tok-kw">return</span> records</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-kw">for</span> name, seq <span class="tok-kw">in</span> read_fasta(<span class="tok-str">"sequences.fasta"</span>):</span>
+<span class="ln">    <span class="tok-builtin">print</span>(name, <span class="tok-builtin">len</span>(seq), seq[:<span class="tok-num">5</span>])</span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre><kbd class="user-input">=== sequences.fasta ===</kbd>
+<kbd class="user-input">&gt;seq1</kbd>
+<kbd class="user-input">ATGCGATCGATCGATCG</kbd>
+<kbd class="user-input">&gt;seq2</kbd>
+<kbd class="user-input">ATATGCGCGATAT</kbd>
+<kbd class="user-input">&gt;seq3</kbd>
+<kbd class="user-input">ggcgcgatatatgc</kbd>
+seq1 17 ATGCG
+seq2 13 ATATG
+seq3 14 GGCGC</pre></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="subsection" id="s2">
+        <h2>2. Невидимый BOM</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>Файл в редакторе выглядит правильно: первая строка <code>&gt;seq1</code>. А функция чтения говорит, что заголовка в начале нет. Причину показывает <code>repr()</code>: в начале строки стоит невидимый символ <code>'\ufeff'</code>.</p>
+        <p class="definition"><span class="term">BOM</span> (byte order mark)&nbsp;— невидимая метка из трех байтов, которую некоторые программы ставят в начало файла в UTF-8.</p>
+        <p class="rule">При <code>encoding="utf-8"</code> Python читает BOM как символ <code>'\ufeff'</code> в начале первой строки. Кодировка <code>encoding="utf-8-sig"</code> пропускает BOM, а файл без BOM читает так же, как <code>utf-8</code>. Входной файл FASTA, который мог готовить человек, поэтому открывают с <code>utf-8-sig</code>.</p>
+        <p class="th-full">Записывают файлы по-прежнему с <code>encoding="utf-8"</code>: BOM в UTF-8 не нужен, и стандарт не советует его ставить. В Python 3.15 кодировка по умолчанию UTF-8, но BOM она не убирает: <code>utf-8-sig</code> нужна и там.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 3. <code>utf-8</code> и <code>utf-8-sig</code></h3>
+          <p>Окно «Ввод и файлы» показывает файл <code>bom.fasta</code>, сохраненный в кодировке «UTF-8 с BOM».</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">bom.py</span><pre><code><span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"bom.fasta"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">    first <span class="tok-op">=</span> f.readline()</span>
+<span class="ln"><span class="tok-builtin">print</span>(first.startswith(<span class="tok-str">"&gt;"</span>))   <span class="tok-out"># → False</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-builtin">repr</span>(first))             <span class="tok-out"># → '\ufeff&gt;seq1\n'</span></span>
+<span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"bom.fasta"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8-sig"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-builtin">repr</span>(f.readline()))  <span class="tok-out"># → '&gt;seq1\n'</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre><kbd class="user-input">=== bom.fasta ===</kbd>
+<kbd class="user-input">﻿&gt;seq1</kbd>
+<kbd class="user-input">ACGT</kbd>
+False
+'\ufeff&gt;seq1\n'
+'&gt;seq1\n'</pre></div>
+          </div>
+          <div class="analysis"><p>Первая строка начинается не с <code>&gt;</code>, а с BOM, хотя в окне «Ввод и файлы» его не видно. <code>repr()</code> показывает его как <code>\ufeff</code>. При <code>encoding="utf-8-sig"</code> та же строка начинается с <code>&gt;</code>.</p></div>
+        </article>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Замените в строке 1 <code>"utf-8"</code> на <code>"utf-8-sig"</code> и запустите: первая строка вывода станет <code>True</code>.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">bom.py</span><pre><code><span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"bom.fasta"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">    first <span class="tok-op">=</span> f.readline()</span>
+<span class="ln"><span class="tok-builtin">print</span>(first.startswith(<span class="tok-str">"&gt;"</span>))   <span class="tok-out"># → False</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-builtin">repr</span>(first))             <span class="tok-out"># → '\ufeff&gt;seq1\n'</span></span>
+<span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"bom.fasta"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8-sig"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-builtin">repr</span>(f.readline()))  <span class="tok-out"># → '&gt;seq1\n'</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre><kbd class="user-input">=== bom.fasta ===</kbd>
+<kbd class="user-input">﻿&gt;seq1</kbd>
+<kbd class="user-input">ACGT</kbd>
+False
+'\ufeff&gt;seq1\n'
+'&gt;seq1\n'</pre></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="subsection" id="s3">
+        <h2>3. Проверка каждой записи</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>Вторая линия проверки работает с уже прочитанными записями. Функция <code>is_valid_dna()</code> возвращает <code>True</code>, если в последовательности только буквы A, C, G, T. Пустую запись она приняла бы: в пустой строке нет ни одной неверной буквы, поэтому пустоту проверяют отдельно.</p>
+        <p class="rule">Плохую запись не превращают в исключение, которое останавливает программу: ее пропускают и пишут предупреждение <code>logger.warning()</code>. Тогда результат по остальным записям получится, а пропуск останется в журнале.</p>
+        <p class="th-full">Строчные буквы проверка не принимает. Записи из файла приходят к ней уже заглавными: <code>read_fasta()</code> переводит последовательность в заглавные при чтении.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 4. Хорошие и плохие записи</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">check_records.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> logging</span>
+<span class="ln"></span>
+<span class="ln">logger <span class="tok-op">=</span> logging.getLogger(__name__)</span>
+<span class="ln">logging.basicConfig(filename<span class="tok-op">=</span><span class="tok-str">"run.log"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>, level<span class="tok-op">=</span>logging.INFO, <span class="tok-builtin">format</span><span class="tok-op">=</span><span class="tok-str">"%(levelname)s %(message)s"</span>)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-kw">def</span> is_valid_dna(seq):</span>
+<span class="ln">    <span class="tok-kw">for</span> letter <span class="tok-kw">in</span> seq:</span>
+<span class="ln">        <span class="tok-kw">if</span> letter <span class="tok-kw">not</span> <span class="tok-kw">in</span> <span class="tok-str">"ACGT"</span>:</span>
+<span class="ln">            <span class="tok-kw">return</span> <span class="tok-const">False</span></span>
+<span class="ln">    <span class="tok-kw">return</span> <span class="tok-const">True</span></span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">records <span class="tok-op">=</span> [[<span class="tok-str">"seq1"</span>, <span class="tok-str">"ACGT"</span>], [<span class="tok-str">"seq4"</span>, <span class="tok-str">"ATGXC"</span>], [<span class="tok-str">"seq5"</span>, <span class="tok-str">""</span>]]</span>
+<span class="ln">good <span class="tok-op">=</span> []</span>
+<span class="ln"><span class="tok-kw">for</span> name, seq <span class="tok-kw">in</span> records:</span>
+<span class="ln">    <span class="tok-kw">if</span> seq <span class="tok-kw">and</span> is_valid_dna(seq):</span>
+<span class="ln">        good.append(name)</span>
+<span class="ln">    <span class="tok-kw">else</span>:</span>
+<span class="ln">        logger.warning(<span class="tok-str">f"</span>{name}<span class="tok-str">: пропущена</span><span class="tok-str">"</span>)</span>
+<span class="ln"><span class="tok-builtin">print</span>(good)  <span class="tok-out"># → ['seq1']</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>['seq1']
+=== run.log ===
+WARNING seq4: пропущена
+WARNING seq5: пропущена</pre></div>
+          </div>
+          <div class="analysis"><p>Условие <code>seq and is_valid_dna(seq)</code> ложно для пустой строки и для строки с X. Такие записи не попали в список <code>good</code>, а в журнале <code>run.log</code> о них два предупреждения.</p></div>
+        </article>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Добавьте в список <code>records</code> запись <code>["seq6", "acgt"]</code> и запустите: она будет пропущена с предупреждением: строчные буквы проверка не принимает.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">check_records.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> logging</span>
+<span class="ln"></span>
+<span class="ln">logger <span class="tok-op">=</span> logging.getLogger(__name__)</span>
+<span class="ln">logging.basicConfig(filename<span class="tok-op">=</span><span class="tok-str">"run.log"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>, level<span class="tok-op">=</span>logging.INFO, <span class="tok-builtin">format</span><span class="tok-op">=</span><span class="tok-str">"%(levelname)s %(message)s"</span>)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-kw">def</span> is_valid_dna(seq):</span>
+<span class="ln">    <span class="tok-kw">for</span> letter <span class="tok-kw">in</span> seq:</span>
+<span class="ln">        <span class="tok-kw">if</span> letter <span class="tok-kw">not</span> <span class="tok-kw">in</span> <span class="tok-str">"ACGT"</span>:</span>
+<span class="ln">            <span class="tok-kw">return</span> <span class="tok-const">False</span></span>
+<span class="ln">    <span class="tok-kw">return</span> <span class="tok-const">True</span></span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">records <span class="tok-op">=</span> [[<span class="tok-str">"seq1"</span>, <span class="tok-str">"ACGT"</span>], [<span class="tok-str">"seq4"</span>, <span class="tok-str">"ATGXC"</span>], [<span class="tok-str">"seq5"</span>, <span class="tok-str">""</span>]]</span>
+<span class="ln">good <span class="tok-op">=</span> []</span>
+<span class="ln"><span class="tok-kw">for</span> name, seq <span class="tok-kw">in</span> records:</span>
+<span class="ln">    <span class="tok-kw">if</span> seq <span class="tok-kw">and</span> is_valid_dna(seq):</span>
+<span class="ln">        good.append(name)</span>
+<span class="ln">    <span class="tok-kw">else</span>:</span>
+<span class="ln">        logger.warning(<span class="tok-str">f"</span>{name}<span class="tok-str">: пропущена</span><span class="tok-str">"</span>)</span>
+<span class="ln"><span class="tok-builtin">print</span>(good)  <span class="tok-out"># → ['seq1']</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>['seq1']
+=== run.log ===
+WARNING seq4: пропущена
+WARNING seq5: пропущена</pre></div>
+          </div>
+        </div>
+
+        <div class="step step-task">Задача</div>
+        <div class="level-tabs ex-variants" id="ex-1" data-exercise="ex-1">
+          <div class="tabs-list" role="tablist" aria-label="Уровень упражнения">
+            <button class="tab" type="button" role="tab" id="ex-1-tab-basic" aria-controls="ex-1-basic" data-level="basic" data-task="t9_07_1_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-medium" aria-controls="ex-1-medium" data-level="medium" data-task="t9_07_1_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-advanced" aria-controls="ex-1-advanced" data-level="advanced" data-task="t9_07_1_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-1-basic" role="tabpanel" aria-labelledby="ex-1-tab-basic">
+            <div class="panel-head"><p class="panel-note">Повторить разобранное в примере.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="basic"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-basic-task" data-level="exercise" data-variant="basic">
+              <h3>Упражнение 9.7.1. Файл с BOM</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа считает записи в файле <code>sequences.fasta</code> и печатает их число. Файл сохраняли разными редакторами, и он может начинаться с невидимого символа BOM. Файл FASTA открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8-sig"</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Файл <code>sequences.fasta</code>: от 1 до 100 записей FASTA, заголовок начинается со знака <code>&gt;</code>; в самом начале файла может стоять BOM. Через <code>input()</code> ничего не вводится.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое число.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">=== sequences.fasta ===<br>﻿&gt;a<br>AC<br>&gt;b<br>GT</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">2</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В первом примере файл начинается с BOM: при <code>encoding="utf-8"</code> первая строка равна <code>'\ufeff&gt;a\n'</code> и не начинается с <code>&gt;</code>, и программа насчитала бы одну запись вместо двух. В колонке «Ввод» BOM не виден.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>=== sequences.fasta ===
+﻿&gt;a
+AC
+&gt;b
+GT</pre></td><td><pre>2</pre></td></tr>
+                <tr><td><pre>=== sequences.fasta ===
+&gt;x
+A
+&gt;y
+C
+&gt;z
+G</pre></td><td><pre>3</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>BOM (byte order mark)&nbsp;— три байта, которые некоторые программы ставят в начало файла в UTF-8. Python при <code>encoding="utf-8"</code> читает их как символ <code>'\ufeff'</code>, и первая строка перестает начинаться с <code>&gt;</code>. Кодировка <code>utf-8-sig</code> пропускает BOM, а файл без BOM читает так же, как <code>utf-8</code>.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовый файл с последовательностями: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Заголовок FASTA</strong> — строка, которая начинается со знака <code>&gt;</code>; сразу за знаком стоит идентификатор записи.</li>
+                  <li><strong>Запись FASTA</strong> — заголовок вместе со строками последовательности под ним, до следующего заголовка или конца файла.</li>
+                  <li><strong>BOM</strong> — невидимая метка из трех байтов в начале файла в UTF-8; при <code>encoding="utf-8"</code> читается как символ <code>'\ufeff'</code>, при <code>encoding="utf-8-sig"</code> пропускается.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Невидимый BOM в начале файла мешает узнать первый заголовок. Кодировка <code>utf-8-sig</code> пропускает его при чтении, а файл без BOM читает как обычный UTF-8.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Достаточно сменить кодировку в <code>open()</code>: <code>encoding="utf-8-sig"</code>.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно то, что стоит в колонке «Вывод».</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_07_1_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-medium" role="tabpanel" aria-labelledby="ex-1-tab-medium">
+            <div class="panel-head"><p class="panel-note">Применить самостоятельно.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="medium"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-medium-task" data-level="exercise" data-variant="medium">
+              <h3>Упражнение 9.7.1. Пропуск плохих записей</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает файл <code>sequences.fasta</code> (последовательность записи может занимать несколько строк, строчные буквы переводятся в заглавные, пустые строки пропускаются) и проверяет каждую запись функцией <code>is_valid_dna(seq)</code>: она возвращает <code>True</code>, если в строке только буквы A, C, G, T. Плохую запись, пустую или с другой буквой, программа пропускает и пишет в журнал <code>run.log</code> сообщение WARNING <code>ИДЕНТИФИКАТОР: пропущена</code>. В конце она пишет сообщение INFO <code>хороших записей: N</code> и печатает через пробел идентификаторы хороших записей или слово <code>нет</code>. Журнал: <code>logger = logging.getLogger(__name__)</code> и <code>logging.basicConfig()</code> с аргументами <code>filename="run.log"</code>, <code>encoding="utf-8"</code>, <code>level=logging.INFO</code>, <code>format="%(levelname)s %(message)s"</code>. Файл FASTA открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8-sig"</code>: файл может начинаться с невидимого BOM.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Файл <code>sequences.fasta</code>: от 1 до 100 записей; первая непустая строка&nbsp;— заголовок; за знаком <code>&gt;</code> идентификатор без пробелов; под заголовком от 0 до 20 строк.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Идентификаторы через пробел или слово <code>нет</code>; файл <code>run.log</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">=== sequences.fasta ===<br>&gt;a<br>acgt<br>&gt;b<br>AXG<br>&gt;c<br>&gt;d<br>GG<br>CC</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">a d<br>=== run.log ===<br>WARNING b: пропущена<br>WARNING c: пропущена<br>INFO хороших записей: 2</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Запись <code>b</code> содержит X, запись <code>c</code> пустая: обе пропущены с предупреждением. Запись <code>a</code> из строчных букв после <code>upper()</code> хорошая.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>=== sequences.fasta ===
+&gt;a
+acgt
+&gt;b
+AXG
+&gt;c
+&gt;d
+GG
+CC</pre></td><td><pre>a d
+=== run.log ===
+WARNING b: пропущена
+WARNING c: пропущена
+INFO хороших записей: 2</pre></td></tr>
+                <tr><td><pre>=== sequences.fasta ===
+﻿&gt;x
+ACGT</pre></td><td><pre>x
+=== run.log ===
+INFO хороших записей: 1</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Плохая запись не повод останавливать всю программу: остальные записи можно разобрать. Но пропуск должен оставить след в журнале, иначе запись пропадет незаметно. Это вторая линия проверки: формат файла проверяет функция чтения, а каждую запись программа проверяет отдельно.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовый файл с последовательностями: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Запись FASTA</strong> — заголовок вместе со строками последовательности под ним, до следующего заголовка или конца файла.</li>
+                  <li><strong>Заголовок FASTA</strong> — строка, которая начинается со знака <code>&gt;</code>; сразу за знаком стоит идентификатор записи.</li>
+                  <li><strong>Журнал</strong> — записи программы о ее работе; в Python их ведет модуль <code>logging</code>, настройка <code>logging.basicConfig()</code>.</li>
+                  <li><strong>BOM</strong> — невидимая метка из трех байтов в начале файла в UTF-8; при <code>encoding="utf-8"</code> читается как символ <code>'\ufeff'</code>, при <code>encoding="utf-8-sig"</code> пропускается.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Плохая запись не останавливает программу: ее пропускают и пишут в журнал предупреждение. Хорошая запись не пустая и состоит только из A, C, G, T.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Хорошая запись одновременно непустая и проходит проверку <code>is_valid_dna()</code>: соедините два условия словом <code>and</code>; пустая строка дает <code>False</code>.</li><li>Предупреждение пишет метод <code>logger.warning()</code>, текст собирайте f-строкой.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать то, что стоит до первой строки <code>=== имя ===</code> в колонке «Вывод», и записать файлы с этими именами.</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_07_1_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-advanced" role="tabpanel" aria-labelledby="ex-1-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Нужно придумать, как применить изученное.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="advanced"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-advanced-task" data-level="exercise" data-variant="advanced">
+              <h3>Упражнение 9.7.1. Две линии проверки</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает через <code>input()</code> имя файла FASTA и проверяет его на двух линиях. Исключение объявите шаблоном <code>class FastaError(ValueError):</code> и <code>pass</code>. Функция <code>read_fasta(path)</code> читает файл и возвращает список записей <code>[идентификатор, последовательность]</code>: заголовок начинает новую запись, строки последовательности приписываются к последней записи заглавными буквами, пустые строки пропускаются. Если строка последовательности встретилась раньше первого заголовка, функция бросает <code>FastaError</code> с сообщением <code>нет '&gt;' в начале</code>. Файл FASTA открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8-sig"</code>: файл может начинаться с невидимого BOM. Если файла нет, программа печатает <code>ошибка: нет файла ИМЯ</code>; если функция бросила <code>FastaError</code>, печатает <code>ошибка: </code> и сообщение. Иначе она проверяет каждую запись функцией <code>is_valid_dna(seq)</code>, пропускает пустые и плохие записи с сообщением WARNING <code>ИДЕНТИФИКАТОР: пропущена</code> в журнале <code>run.log</code>, пишет в конце сообщение INFO <code>записей: N, хороших: K</code> и печатает через пробел число хороших записей и сумму их длин. Настройте журнал в начале программы, до чтения файла. Журнал: <code>logger = logging.getLogger(__name__)</code> и <code>logging.basicConfig()</code> с аргументами <code>filename="run.log"</code>, <code>encoding="utf-8"</code>, <code>level=logging.INFO</code>, <code>format="%(levelname)s %(message)s"</code>. Отсутствие файла перехватывайте ветвью <code>except FileNotFoundError:</code>. Ошибку формата перехватывайте ветвью <code>except FastaError as e:</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: имя файла. Если файл есть, в нем до 100 записей; после знака <code>&gt;</code> стоит идентификатор без пробелов; в начале может стоять BOM; пустые строки допустимы.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Два целых числа через пробел или строка <code>ошибка: …</code>; файл <code>run.log</code> (журнал настраивается в начале программы, поэтому файл появляется всегда, при ошибке пустой).</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">data.fasta<br>=== data.fasta ===<br>﻿&gt;a<br>ac<br>gt<br>&gt;b<br>ANG<br>&gt;c<br>TT</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">2 6<br>=== run.log ===<br>WARNING b: пропущена<br>INFO записей: 3, хороших: 2</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Файл прочитан: записи <code>a</code> и <code>c</code> хорошие, 4 + 2 = 6 букв; <code>b</code> с буквой N пропущена с предупреждением.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>data.fasta
+=== data.fasta ===
+﻿&gt;a
+ac
+gt
+&gt;b
+ANG
+&gt;c
+TT</pre></td><td><pre>2 6
+=== run.log ===
+WARNING b: пропущена
+INFO записей: 3, хороших: 2</pre></td></tr>
+                <tr><td><pre>bad.fasta
+=== bad.fasta ===
+ACGT
+&gt;x
+A</pre></td><td><pre>ошибка: нет '&gt;' в начале
+=== run.log ===</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Плохой формат файла и плохая запись требуют разной реакции. Если файл не похож на FASTA, продолжать не с чем: программа сообщает об ошибке и дальше не идет. Если плоха одна запись, остальные записи по-прежнему годятся: ее пропускают и пишут предупреждение в журнал.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовый файл с последовательностями: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Запись FASTA</strong> — заголовок вместе со строками последовательности под ним, до следующего заголовка или конца файла.</li>
+                  <li><strong>Заголовок FASTA</strong> — строка, которая начинается со знака <code>&gt;</code>; сразу за знаком стоит идентификатор записи.</li>
+                  <li><strong><code>FastaError</code></strong> — свое исключение для ошибок формата FASTA, разновидность <code>ValueError</code>; объявляется двумя строками <code>class FastaError(ValueError):</code> и <code>pass</code>.</li>
+                  <li><strong>BOM</strong> — невидимая метка из трех байтов в начале файла в UTF-8; при <code>encoding="utf-8"</code> читается как символ <code>'\ufeff'</code>, при <code>encoding="utf-8-sig"</code> пропускается.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Две линии проверки дают разную реакцию: ошибка формата файла останавливает разбор и дает сообщение, плохая запись только пропускается с предупреждением. Отсутствие файла и ошибку формата перехватывают разными ветвями.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Чтение в <code>try</code>, разбор записей в <code>else</code>.</li><li>Ответ в каждой ветви сохраните в переменной и напечатайте одним <code>print()</code> в конце.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать то, что стоит до первой строки <code>=== имя ===</code> в колонке «Вывод», и записать файлы с этими именами.</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_07_1_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки, введите строки над первой строкой «=== имя ===», нажимая Enter после каждой, и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="step step-star">Задача со звездочкой</div>
+        <p class="star-intro">Необязательная задача, в зачет не входит. За решение дается дополнительный опыт в игровом режиме.</p>
+        <div class="level-tabs star-variants" id="ex-star" data-star="ex-star">
+          <div class="tabs-list" role="tablist" aria-label="Уровень задачи со звездочкой">
+            <button class="tab" type="button" role="tab" id="ex-star-tab-basic" aria-controls="ex-star-basic" data-level="basic" data-task="t9_07_star_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-medium" aria-controls="ex-star-medium" data-level="medium" data-task="t9_07_star_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-advanced" aria-controls="ex-star-advanced" data-level="advanced" data-task="t9_07_star_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-star-basic" role="tabpanel" aria-labelledby="ex-star-tab-basic">
+            <div class="panel-head"><p class="panel-note">Сложнее базового упражнения.</p></div>
+            <article class="task task-star" id="ex-star-basic-task" data-level="star" data-variant="basic">
+              <h3>Задача со звездочкой 9.7. Повтор как ошибка формата</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Исключение объявите шаблоном <code>class FastaError(ValueError):</code> и <code>pass</code>. Функция <code>read_ids(path)</code> читает заголовки файла и возвращает список идентификаторов; если идентификатор повторяется, она бросает <code>FastaError</code> с сообщением <code>повтор ИДЕНТИФИКАТОР</code> на втором его появлении. Программа печатает число записей файла <code>sequences.fasta</code> или <code>ошибка: </code> и сообщение. Файл FASTA открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8-sig"</code>: файл может начинаться с невидимого BOM. Ошибку формата перехватывайте ветвью <code>except FastaError as e:</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Файл <code>sequences.fasta</code>: от 1 до 100 записей; за знаком <code>&gt;</code> идентификатор без пробелов.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое число или строка <code>ошибка: повтор …</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">=== sequences.fasta ===<br>&gt;a<br>A<br>&gt;b<br>C<br>&gt;a<br>G</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">ошибка: повтор a</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Идентификатор <code>a</code> встречается второй раз в третьей записи: функция бросает исключение, и записи дальше не читаются.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>=== sequences.fasta ===
+&gt;a
+A
+&gt;b
+C
+&gt;a
+G</pre></td><td><pre>ошибка: повтор a</pre></td></tr>
+                <tr><td><pre>=== sequences.fasta ===
+﻿&gt;x
+A
+&gt;y
+C</pre></td><td><pre>2</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Если в файле две записи с одним идентификатором, их не различить ни в отчете, ни в журнале. Поэтому повтор считают ошибкой формата, как последовательность без заголовка.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовый файл с последовательностями: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Заголовок FASTA</strong> — строка, которая начинается со знака <code>&gt;</code>; сразу за знаком стоит идентификатор записи.</li>
+                  <li><strong>Запись FASTA</strong> — заголовок вместе со строками последовательности под ним, до следующего заголовка или конца файла.</li>
+                  <li><strong><code>FastaError</code></strong> — свое исключение для ошибок формата FASTA, разновидность <code>ValueError</code>; объявляется двумя строками <code>class FastaError(ValueError):</code> и <code>pass</code>.</li>
+                  <li><strong>BOM</strong> — невидимая метка из трех байтов в начале файла в UTF-8; при <code>encoding="utf-8"</code> читается как символ <code>'\ufeff'</code>, при <code>encoding="utf-8-sig"</code> пропускается.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Повтор нужно заметить при втором появлении идентификатора, поэтому проверяйте его по уже собранным до того, как добавить новый.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Проверку <code>name in ids</code> делайте до добавления в список.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно то, что стоит в колонке «Вывод».</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_07_star_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-medium" role="tabpanel" aria-labelledby="ex-star-tab-medium">
+            <div class="panel-head"><p class="panel-note">Сложнее среднего упражнения.</p></div>
+            <article class="task task-star" id="ex-star-medium-task" data-level="star" data-variant="medium">
+              <h3>Задача со звездочкой 9.7. Проверка выравнивания</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>В выравнивании все последовательности одной длины. Исключение объявите шаблоном <code>class FastaError(ValueError):</code> и <code>pass</code>. Функция <code>read_fasta(path)</code> читает файл и возвращает список записей <code>[идентификатор, последовательность]</code>: заголовок начинает новую запись, строки последовательности приписываются к последней записи заглавными буквами, пустые строки пропускаются. Если строка последовательности встретилась раньше первого заголовка, функция бросает <code>FastaError</code> с сообщением <code>нет '&gt;' в начале</code>. Функция <code>check_lengths(records)</code> берет длину первой записи как образец и бросает <code>FastaError</code> с сообщением <code>ИДЕНТИФИКАТОР: длина L вместо E</code> для первой записи другой длины, иначе возвращает длину. Для файла <code>aligned.fasta</code> программа печатает <code>выравнивание: записей N, длина L</code> или <code>ошибка: </code> и сообщение. Файл FASTA открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8-sig"</code>: файл может начинаться с невидимого BOM. Ошибку формата перехватывайте ветвью <code>except FastaError as e:</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Файл <code>aligned.fasta</code>: от 1 до 50 записей; последовательность записи может занимать несколько строк и содержать знак <code>-</code> (пропуск в выравнивании).</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одна строка.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">=== aligned.fasta ===<br>&gt;a<br>AC-GT<br>A<br>&gt;b<br>ACCGTA<br>&gt;c<br>AC-GT</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">ошибка: c: длина 5 вместо 6</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Первая запись длины 6 задает образец. Вторая тоже длины 6, третья длины 5: функция бросает исключение с ее идентификатором.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>=== aligned.fasta ===
+&gt;a
+AC-GT
+A
+&gt;b
+ACCGTA
+&gt;c
+AC-GT</pre></td><td><pre>ошибка: c: длина 5 вместо 6</pre></td></tr>
+                <tr><td><pre>=== aligned.fasta ===
+&gt;x
+AC
+&gt;y
+G-</pre></td><td><pre>выравнивание: записей 2, длина 2</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Выравнивание&nbsp;— таблица из последовательностей, где одинаковые позиции стоят друг под другом; пропуски обозначают знаком <code>-</code>. Если одна строка длиннее, позиции съезжают, и весь анализ после этого неверен, поэтому длины проверяют до анализа.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовый файл с последовательностями: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Выравнивание</strong> — набор последовательностей одной длины, где соответствующие позиции стоят друг под другом; пропуск обозначают знаком <code>-</code>.</li>
+                  <li><strong>Запись FASTA</strong> — заголовок вместе со строками последовательности под ним, до следующего заголовка или конца файла.</li>
+                  <li><strong>Заголовок FASTA</strong> — строка, которая начинается со знака <code>&gt;</code>; сразу за знаком стоит идентификатор записи.</li>
+                  <li><strong>BOM</strong> — невидимая метка из трех байтов в начале файла в UTF-8; при <code>encoding="utf-8"</code> читается как символ <code>'\ufeff'</code>, при <code>encoding="utf-8-sig"</code> пропускается.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Образцом служит длина первой записи, остальные сравниваются с ней. Обе функции могут бросить <code>FastaError</code>, поэтому их вызовы стоят в одном <code>try</code>.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Два вызова в одном блоке <code>try</code>: исключение из любой функции перехватит одна ветвь.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно то, что стоит в колонке «Вывод».</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_07_star_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-advanced" role="tabpanel" aria-labelledby="ex-star-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Сложнее продвинутого упражнения.</p></div>
+            <article class="task task-star" id="ex-star-advanced-task" data-level="star" data-variant="advanced">
+              <h3>Задача со звездочкой 9.7. Отчет о проблемах</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Исключение объявите шаблоном <code>class FastaError(ValueError):</code> и <code>pass</code>. Функция <code>read_fasta(path)</code> читает файл и возвращает список записей <code>[идентификатор, последовательность]</code>: заголовок начинает новую запись, строки последовательности приписываются к последней записи заглавными буквами, пустые строки пропускаются. Если строка последовательности встретилась раньше первого заголовка, функция бросает <code>FastaError</code> с сообщением <code>нет '&gt;' в начале</code>. Для каждой записи файла <code>sequences.fasta</code> выведите строку <code>ИДЕНТИФИКАТОР: ok</code>, <code>ИДЕНТИФИКАТОР: пустая</code> или <code>ИДЕНТИФИКАТОР: буква X в позиции P</code> для первой буквы не из A, C, G, T (позиции с 1, после перевода в заглавные). Если функция бросила <code>FastaError</code>, выведите только <code>ошибка формата: </code> и сообщение. Файл FASTA открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8-sig"</code>: файл может начинаться с невидимого BOM. Ошибку формата перехватывайте ветвью <code>except FastaError as e:</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Файл <code>sequences.fasta</code>: до 100 записей; в начале может стоять BOM; пустые строки допустимы.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>По строке на запись или одна строка <code>ошибка формата: …</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">=== sequences.fasta ===<br>﻿&gt;a<br>ACGT<br>&gt;b<br>ac<br>nt<br>&gt;c</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">a: ok<br>b: буква N в позиции 3<br>c: пустая</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Запись <code>b</code> после перевода в заглавные равна <code>ACNT</code>: первая неверная буква N в позиции 3, позиции считаются по всей последовательности, даже если она на нескольких строках.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>=== sequences.fasta ===
+﻿&gt;a
+ACGT
+&gt;b
+ac
+nt
+&gt;c</pre></td><td><pre>a: ok
+b: буква N в позиции 3
+c: пустая</pre></td></tr>
+                <tr><td><pre>=== sequences.fasta ===
+<span class="io-empty">(пустая строка)</span>
+ACGT</pre></td><td><pre>ошибка формата: нет '&gt;' в начале</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Отчет о проблемах помогает исправить файл: в нем видно, какая запись плоха и где именно. Ошибка формата всего файла важнее отдельных записей: если она есть, разбирать записи бессмысленно.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовый файл с последовательностями: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Запись FASTA</strong> — заголовок вместе со строками последовательности под ним, до следующего заголовка или конца файла.</li>
+                  <li><strong>Заголовок FASTA</strong> — строка, которая начинается со знака <code>&gt;</code>; сразу за знаком стоит идентификатор записи.</li>
+                  <li><strong><code>FastaError</code></strong> — свое исключение для ошибок формата FASTA, разновидность <code>ValueError</code>; объявляется двумя строками <code>class FastaError(ValueError):</code> и <code>pass</code>.</li>
+                  <li><strong>BOM</strong> — невидимая метка из трех байтов в начале файла в UTF-8; при <code>encoding="utf-8"</code> читается как символ <code>'\ufeff'</code>, при <code>encoding="utf-8-sig"</code> пропускается.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Ошибка формата файла останавливает отчет целиком, а проблемы отдельных записей только описываются в отчете. Позиции букв считаются с 1 и после перевода в заглавные.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Позиции с 1 дает функция <code>enumerate()</code> со счетом от 1.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно то, что стоит в колонке «Вывод».</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_07_star_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="then">
+        <h2 class="block-title"><span class="i i-upload" aria-hidden="true"></span>Сдача работы</h2>
+        <ol class="submit-steps">
+          <li>В папке <code>projects_9</code> создайте папку <code>t9_07</code> и сохраните в нее решения упражнений этой страницы для своего уровня: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t9_07_1_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t9_07_1_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t9_07_1_advanced.py</code>.</span></li>
+          <li>Задача со звездочкой необязательная и в зачет не входит. Если вы ее решили, сохраните решение в ту же папку: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t9_07_star_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t9_07_star_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t9_07_star_advanced.py</code>.</span></li>
+          <li>Загрузите папку <code>t9_07</code> в свой репозиторий внутрь папки <code>projects_9</code> и отправьте изменения до срока. Итоговая проверка добавляет закрытые тесты, которых нет на странице: программа должна правильно работать на любых допустимых входных данных, а не только на примерах.</li>
+        </ol>
+        <p class="submit-choose">Нажмите «Выбрать уровень» в верхней панели и выберите уровень, согласованный с преподавателем: здесь останутся только имена файлов вашего уровня и появится структура папок.</p>
+        <p class="submit-tree-title">Итоговая структура папок должна выглядеть так (вместо <code>prokhorova_vp</code> имя вашей личной папки):</p>
+<pre class="tree" data-level="basic">prokhorova_vp/
+└── projects_9/
+    └── t9_07/
+        └── t9_07_1_basic.py</pre>
+<pre class="tree" data-level="medium">prokhorova_vp/
+└── projects_9/
+    └── t9_07/
+        └── t9_07_1_medium.py</pre>
+<pre class="tree" data-level="advanced">prokhorova_vp/
+└── projects_9/
+    └── t9_07/
+        └── t9_07_1_advanced.py</pre>
+      </section>
+      <nav class="pager pager-cards" aria-label="Переход между страницами">
+        <a class="pcard pcard-prev" href="t9_06.html"><span class="pcard-dir">← Назад</span><span class="pcard-title">06 Отладка, журнал</span></a>
+        <a class="pcard pcard-next" href="t9_08.html"><span class="pcard-dir">Дальше →</span><span class="pcard-title">08 Вся программа</span></a>
+      </nav>
+    </main>
+    </div>
+    <footer class="site-footer">
+      <p>Материалы учебного курса «Язык программирования Python».</p>
+      <p>Академический университет им.&nbsp;Ж.&nbsp;И.&nbsp;Алферова</p>
+      <p>Санкт-Петербург, 2026</p>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

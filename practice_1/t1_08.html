@@ -171,12 +171,16 @@ True
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте три числа: <code>length = int(input())</code>, <code>count_g = int(input())</code>, <code>count_c = int(input())</code>.</li>
-                  <li>GC-состав — это доля <code>(count_g + count_c) / length</code>.</li>
-                  <li>Переведите долю в проценты: <code>(count_g + count_c) / length * 100</code>.</li>
-                  <li>Округлите до одного знака: <code>round(..., 1)</code>, затем выведите результат через <code>print</code>.</li>
-                </ol>
+                <p class="hint-idea">GC-состав считают как долю гуанинов и цитозинов среди всех нуклеотидов, переведенную в проценты. Округлите готовое значение функцией <code>round()</code> до одного знака.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте три числа: <code>length = int(input())</code>, <code>count_g = int(input())</code>, <code>count_c = int(input())</code>.</li>
+                      <li>GC-состав — это доля <code>(count_g + count_c) / length</code>.</li>
+                      <li>Переведите долю в проценты: <code>(count_g + count_c) / length * 100</code>.</li>
+                      <li>Округлите до одного знака: <code>round(..., 1)</code>, затем выведите результат через <code>print</code>.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_08_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -246,12 +250,16 @@ False</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте три числа: <code>length = int(input())</code>, <code>count_g = int(input())</code>, <code>count_c = int(input())</code>.</li>
-                  <li>Сохраните точное значение в переменной: <code>gc = (count_g + count_c) / length * 100</code>.</li>
-                  <li>Напечатайте округленное значение: <code>print(round(gc, 1))</code>.</li>
-                  <li>Сравните точное значение с порогом: <code>print(gc &gt; 47)</code>.</li>
-                </ol>
+                <p class="hint-idea">Округление нужно только для вывода, а с порогом сравнивают точное значение. Сохраните GC-состав в переменной и используйте ее дважды: для округленного вывода и для сравнения.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте три целых числа: длину и числа гуанинов и цитозинов.</li>
+                      <li>Посчитайте GC-состав в процентах и сохраните точное значение в переменной.</li>
+                      <li>Выведите это значение, округленное функцией <code>round()</code> до одного знака.</li>
+                      <li>Во второй строке выведите результат сравнения точного значения с 47.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_08_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -321,12 +329,16 @@ False</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте три числа: <code>length = int(input())</code>, <code>count_g = int(input())</code>, <code>count_c = int(input())</code>.</li>
-                  <li>AT-состав — это дополнение GC-состава до 100: <code>at_content = 100</code> минус <code>(count_g + count_c) / length * 100</code>.</li>
-                  <li>Напечатайте округленное значение: <code>print(round(at_content, 1))</code>.</li>
-                  <li>Сравните точное значение с 60: <code>print(at_content &gt; 60)</code>.</li>
-                </ol>
+                <p class="hint-idea">Кроме G и C в ДНК есть только A и T, поэтому AT-состав в процентах дополняет GC-состав до 100. Как и в среднем варианте, округляйте только для вывода.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте три целых числа: длину и числа гуанинов и цитозинов.</li>
+                      <li>Найдите GC-состав в процентах, а AT-состав как его дополнение до 100; сохраните точное значение.</li>
+                      <li>Выведите AT-состав, округленный до одного знака.</li>
+                      <li>Во второй строке выведите, строго ли точный AT-состав больше 60.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_08_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -467,12 +479,16 @@ True</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте два числа: <code>reads = int(input())</code> и <code>passed = int(input())</code>.</li>
-                  <li>Сохраните долю в процентах: <code>percent = passed / reads * 100</code>.</li>
-                  <li>Напечатайте округленное значение: <code>print(round(percent, 2))</code>.</li>
-                  <li>Сравните точное значение с порогом: <code>print(percent &gt;= 80)</code>.</li>
-                </ol>
+                <p class="hint-idea">Долю прошедших фильтр в процентах дает их число, деленное на общее и умноженное на 100. Округляйте только для вывода, а с порогом 80 сравнивайте точное значение.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте два числа: <code>reads = int(input())</code> и <code>passed = int(input())</code>.</li>
+                      <li>Сохраните долю в процентах: <code>percent = passed / reads * 100</code>.</li>
+                      <li>Напечатайте округленное значение: <code>print(round(percent, 2))</code>.</li>
+                      <li>Сравните точное значение с порогом: <code>print(percent &gt;= 80)</code>.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_08_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -540,12 +556,16 @@ False</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте два числа: <code>length = int(input())</code> и <code>gc = int(input())</code>.</li>
-                  <li>GC-состав в процентах: <code>percent = gc / length * 100</code>.</li>
-                  <li>Диапазон от 40 до 60 % — это отклонение от 50 не больше чем на 10: <code>abs(percent - 50) &lt;= 10</code>.</li>
-                  <li>Напечатайте округленное значение и результат: <code>print(round(percent, 1))</code>, затем <code>print(abs(percent - 50) &lt;= 10)</code>.</li>
-                </ol>
+                <p class="hint-idea">Попасть в промежуток от 40 до 60 значит отклониться от его середины, 50, не больше чем на половину ширины, 10. Отклонение без знака дает функция <code>abs()</code>, и проверка становится одним сравнением.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте длину праймера и число букв G и C.</li>
+                      <li>Найдите GC-состав в процентах и сохраните точное значение.</li>
+                      <li>Выведите его, округленное до одного знака.</li>
+                      <li>Во второй строке сравните модуль отклонения точного значения от 50 с 10.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_08_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -611,12 +631,16 @@ False</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте два числа: <code>length = int(input())</code> и <code>gc = int(input())</code>.</li>
-                  <li>Прибавьте 0.5 и возьмите целую часть: <code>int(gc * 100 / length + 0.5)</code>.</li>
-                  <li>Проверьте на примере: 89 · 100 / 200 = 44.5, после прибавления 0.5 получается 45.0, <code>int()</code> дает 45.</li>
-                  <li>Сверьтесь со вторым примером: 1 · 100 / 3 = 33.333…, после прибавления 0.5 получается 33.833…, <code>int()</code> дает 33.</li>
-                </ol>
+                <p class="hint-idea">Округление «половина вверх» для положительных чисел получается так: прибавить 0,5 и отбросить дробную часть. Чтобы деление не потеряло точность на половине, сначала умножьте на 100, а потом делите.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте длину и число букв G и C.</li>
+                      <li>Посчитайте процент так, чтобы деление было последним действием перед округлением: число G и C, умноженное на 100, разделите на длину.</li>
+                      <li>Прибавьте 0.5 и отбросьте дробную часть функцией <code>int()</code>.</li>
+                      <li>Сверьтесь с примером: 89 · 100 / 200 = 44.5, после прибавления 0.5 получается 45.0, ответ 45.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_08_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

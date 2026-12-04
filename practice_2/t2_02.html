@@ -183,12 +183,16 @@ TGA
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку и число: <code>seq = input()</code>, <code>length = int(input())</code>.</li>
-                  <li>Первые length нуклеотидов вырезает срез с границами 0 и length: <code>seq[0:length]</code>.</li>
-                  <li>Выведите срез: <code>print(seq[0:length])</code>.</li>
-                  <li>Сверьтесь с примером: у GGCATTACGA первые 4 нуклеотида — GGCA.</li>
-                </ol>
+                <p class="hint-idea">Срез вырезает часть строки по границам: левая граница входит, правая нет. Первые <code>length</code> символов вырезает срез с границами 0 и <code>length</code>.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку и число: <code>seq = input()</code>, <code>length = int(input())</code>.</li>
+                      <li>Первые length нуклеотидов вырезает срез с границами 0 и length: <code>seq[0:length]</code>.</li>
+                      <li>Выведите срез: <code>print(seq[0:length])</code>.</li>
+                      <li>Сверьтесь с примером: у GGCATTACGA первые 4 нуклеотида — GGCA.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_02_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -254,12 +258,16 @@ TGA
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку и число: <code>seq = input()</code>, <code>codon_number = int(input())</code>.</li>
-                  <li>Перед этим кодоном стоят codon_number − 1 кодонов, то есть <code>3 * (codon_number - 1)</code> нуклеотидов.</li>
-                  <li>Границы среза: от <code>3 * (codon_number - 1)</code> до <code>3 * codon_number</code>.</li>
-                  <li>Выведите срез из трех букв кодона: начало <code>3 * (codon_number - 1)</code>, конец <code>3 * codon_number</code>.</li>
-                </ol>
+                <p class="hint-idea">Кодон с номером <code>codon_number</code> начинается после всех предыдущих кодонов, а каждый кодон занимает три нуклеотида. Найдите индекс начала, и срез длиной 3 от него даст кодон.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку и номер кодона.</li>
+                      <li>Перед нужным кодоном стоят все кодоны с меньшими номерами: их на один меньше номера, по три нуклеотида в каждом. Это индекс начала.</li>
+                      <li>Правая граница среза на 3 больше левой.</li>
+                      <li>Выведите срез; сверьтесь с примером из таблицы.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_02_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -325,12 +333,16 @@ TGA
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку и число: <code>seq = input()</code>, <code>trim_length = int(input())</code>.</li>
-                  <li>Слева отрезаем trim_length нуклеотидов — срез начинается с индекса trim_length.</li>
-                  <li>Справа отрезаем тоже trim_length, поэтому граница среза — <code>len(seq) - trim_length</code>.</li>
-                  <li>Выведите срез от <code>trim_length</code> до <code>len(seq) - trim_length</code>; при trim_length = 0 строка не меняется.</li>
-                </ol>
+                <p class="hint-idea">Срез может отрезать символы с обеих сторон сразу. Левая граница отбрасывает первые <code>trim_length</code> символов; подумайте, какая правая граница отбрасывает столько же последних, причем и при <code>trim_length</code> = 0.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку и число.</li>
+                      <li>Левая граница среза равна <code>trim_length</code>.</li>
+                      <li>Правая граница отстоит от конца строки на <code>trim_length</code>: вычтите его из длины. Отрицательная граница не подойдет: при нуле она даст пустую строку.</li>
+                      <li>Выведите срез; при <code>trim_length</code> = 0 строка не меняется.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_02_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -481,12 +493,16 @@ Python
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку: <code>seq = input()</code>.</li>
-                  <li>Срез без границ берет всю строку, а шаг −1 разворачивает ее: <code>seq[::-1]</code>.</li>
-                  <li>Выведите: <code>print(seq[::-1])</code>.</li>
-                  <li>Сверьтесь с примером: TTGCAG в обратном порядке — GACGTT.</li>
-                </ol>
+                <p class="hint-idea">Шаг среза задает направление: срез без границ с шагом −1 проходит всю строку от конца к началу.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку: <code>seq = input()</code>.</li>
+                      <li>Срез без границ берет всю строку, а шаг −1 разворачивает ее: <code>seq[::-1]</code>.</li>
+                      <li>Выведите: <code>print(seq[::-1])</code>.</li>
+                      <li>Сверьтесь с примером: TTGCAG в обратном порядке — GACGTT.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_02_2_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -550,12 +566,16 @@ Python
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку: <code>seq = input()</code>.</li>
-                  <li>Третья позиция первого кодона — символ с индексом 2, дальше через каждые три.</li>
-                  <li>Такой отбор делает срез с шагом 3 от индекса 2: <code>seq[2::3]</code>.</li>
-                  <li>Выведите: <code>print(seq[2::3])</code>; сверьтесь с примером: у ATGGCTAAAGGT получается GTAT.</li>
-                </ol>
+                <p class="hint-idea">Третьи нуклеотиды кодонов стоят через каждые три символа, начиная с индекса 2. Такой отбор делает один срез с шагом.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку.</li>
+                      <li>Найдите индекс третьего нуклеотида первого кодона и шаг между третьими нуклеотидами соседних кодонов.</li>
+                      <li>Возьмите срез, который начинается с этого индекса и идет с этим шагом, и выведите его.</li>
+                      <li>Сверьтесь с примером: у ATGGCTAAAGGT получается GTAT.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_02_2_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -623,12 +643,16 @@ Python
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку и два числа: <code>seq = input()</code>, <code>start = int(input())</code>, <code>end = int(input())</code>.</li>
-                  <li>Участок с позиции start по позицию end включительно — срез от <code>start - 1</code> до <code>end</code>.</li>
-                  <li>Разверните его шагом −1: <code>seq[start - 1:end][::-1]</code>.</li>
-                  <li>Выведите: <code>print(seq[start - 1:end][::-1])</code>; сверьтесь с примером: ATGCGTACGA, start = 3, end = 7 — ATGCG.</li>
-                </ol>
+                <p class="hint-idea">Задача в два шага: сначала вырежьте участок по позициям, потом разверните его. Делать оба шага одним срезом с отрицательным шагом можно, но границы тогда легко перепутать.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку и две позиции.</li>
+                      <li>Вырежьте участок: позиции с 1 переведите в границы среза так, чтобы обе позиции вошли.</li>
+                      <li>Разверните участок срезом с шагом −1 и выведите.</li>
+                      <li>Сверьтесь с примером: ATGCGTACGA, позиции 3 и 7, получается ATGCG.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_02_2_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -699,12 +723,16 @@ Python
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку и число: <code>seq = input()</code>, <code>cut_position = int(input())</code>.</li>
-                  <li>Нуклеотид в позиции cut_position имеет индекс <code>cut_position - 1</code>.</li>
-                  <li>Хвост от этого индекса — <code>seq[cut_position - 1:]</code>, начало до него — <code>seq[:cut_position - 1]</code>.</li>
-                  <li>Склейте хвост и начало: <code>seq[cut_position - 1:]</code> + <code>seq[:cut_position - 1]</code>.</li>
-                </ol>
+                <p class="hint-idea">Новая запись состоит из двух кусков старой: сначала хвост, начиная с места разреза, потом начало записи перед местом разреза. Оба куска дают срезы с одной границей.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку и число: <code>seq = input()</code>, <code>cut_position = int(input())</code>.</li>
+                      <li>Нуклеотид в позиции cut_position имеет индекс <code>cut_position - 1</code>.</li>
+                      <li>Хвост от этого индекса — <code>seq[cut_position - 1:]</code>, начало до него — <code>seq[:cut_position - 1]</code>.</li>
+                      <li>Склейте хвост и начало: <code>seq[cut_position - 1:]</code> + <code>seq[:cut_position - 1]</code>.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_02_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -772,12 +800,16 @@ Python
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку и два числа: <code>seq = input()</code>, <code>start = int(input())</code>, <code>end = int(input())</code>.</li>
-                  <li>Вырежьте участок с позиции start по позицию end включительно: <code>seq[start - 1:end]</code>.</li>
-                  <li>Шаг −3 берет последний символ, затем каждый третий левее: <code>seq[start - 1:end][::-3]</code>.</li>
-                  <li>Выведите: <code>print(seq[start - 1:end][::-3])</code>; сверьтесь с примером: ATGCGTACGTTA, start = 2, end = 10 — TAC.</li>
-                </ol>
+                <p class="hint-idea">Сначала вырежьте участок, потом пройдите по нему справа налево с шагом 3: срез с отрицательным шагом начинает с последнего символа.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку и две позиции.</li>
+                      <li>Вырежьте участок с позиции <code>start</code> по позицию <code>end</code> включительно.</li>
+                      <li>Возьмите от участка срез без границ с шагом −3 и выведите его.</li>
+                      <li>Сверьтесь с примером: ATGCGTACGTTA, позиции 2 и 10, получается TAC.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_02_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -843,12 +875,16 @@ Python
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку и число: <code>seq = input()</code>, <code>frame_number = int(input())</code>.</li>
-                  <li>Рамка frame_number начинается с индекса <code>frame_number - 1</code>: <code>frame = seq[frame_number - 1:]</code>.</li>
-                  <li>Полные кодоны занимают <code>len(frame) // 3 * 3</code> нуклеотидов.</li>
-                  <li>Выведите: <code>print(frame[:len(frame) // 3 * 3])</code>; сверьтесь с примером: ATGCATGCAT, frame_number = 2 — TGCATGCAT.</li>
-                </ol>
+                <p class="hint-idea">Отбросьте нуклеотиды перед началом рамки, а у оставшейся строки оставьте только длину, кратную трем: так уйдет и неполный кодон в конце.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку и номер рамки.</li>
+                      <li>Отрежьте нуклеотиды перед рамкой срезом: рамка с номером <code>frame_number</code> начинается с индекса на единицу меньше.</li>
+                      <li>Найдите, сколько нуклеотидов у оставшейся строки занимают полные кодоны: длина, округленная вниз до кратного трем.</li>
+                      <li>Выведите начало оставшейся строки такой длины; сверьтесь с примером: ATGCATGCAT в рамке 2 дает TGCATGCAT.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_02_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

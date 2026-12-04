@@ -334,7 +334,7 @@ window.PRACTICE_MANIFEST = {
      "level": "exercise",
      "section": "s3",
      "id": "ex-2-advanced-task",
-     "title": "Упражнение 4.4.2. Первое прочтение с мотивом",
+     "title": "Упражнение 4.4.2. Сводка по надежным прочтениям",
      "group": "ex-2",
      "variant": "advanced"
     }
@@ -522,7 +522,7 @@ window.PRACTICE_MANIFEST = {
      "level": "star",
      "section": "s2",
      "id": "ex-star-basic-task",
-     "title": "Задача со звездочкой 4.6. Самое длинное название",
+     "title": "Задача со звездочкой 4.6. Разброс длин прочтений",
      "group": "ex-star",
      "variant": "basic"
     },
@@ -979,7 +979,7 @@ window.PRACTICE_MANIFEST = {
     "file": "t4_04_2_advanced.py",
     "page": "t4_04.html",
     "id": "ex-2-advanced-task",
-    "title": "Упражнение 4.4.2. Первое прочтение с мотивом",
+    "title": "Упражнение 4.4.2. Сводка по надежным прочтениям",
     "group": "ex-2",
     "variant": "advanced"
    },
@@ -1166,7 +1166,7 @@ window.PRACTICE_MANIFEST = {
    "file": "t4_04_2_advanced.py",
    "page": "t4_04.html",
    "id": "ex-2-advanced-task",
-   "title": "Упражнение 4.4.2. Первое прочтение с мотивом",
+   "title": "Упражнение 4.4.2. Сводка по надежным прочтениям",
    "group": "ex-2",
    "variant": "advanced"
   },
@@ -1416,7 +1416,7 @@ window.PRACTICE_MANIFEST = {
    "file": "t4_06_star_basic.py",
    "page": "t4_06.html",
    "id": "ex-star-basic-task",
-   "title": "Задача со звездочкой 4.6. Самое длинное название",
+   "title": "Задача со звездочкой 4.6. Разброс длин прочтений",
    "group": "ex-star",
    "variant": "basic"
   },

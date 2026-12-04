@@ -324,12 +324,16 @@ IndentationError: expected an indented block after 'if' statement on line 2</pre
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте оптическую плотность: <code>od = float(input())</code>.</li>
-                  <li>Условие приема: <code>od &lt;= 0.05</code>.</li>
-                  <li>Внутри if выведите <code>принять</code>, внутри else — <code>повторить</code>.</li>
-                  <li>Сверьтесь с примером: 0.12 дает повторить, а 0.05 — принять, потому что граница входит в норму.</li>
-                </ol>
+                <p class="hint-idea">Инструкция <code>if</code> выполняет свой блок, когда условие истинно, а <code>else</code> в остальных случаях. Условие приема включает границу 0,05.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте оптическую плотность: <code>od = float(input())</code>.</li>
+                      <li>Условие приема: <code>od &lt;= 0.05</code>.</li>
+                      <li>Внутри if выведите <code>принять</code>, внутри else — <code>повторить</code>.</li>
+                      <li>Сверьтесь с примером: 0.12 дает повторить, а 0.05 — принять, потому что граница входит в норму.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_04_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -394,12 +398,16 @@ IndentationError: expected an indented block after 'if' statement on line 2</pre
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте последовательность: <code>seq = input()</code>.</li>
-                  <li>Проверка кратности: остаток от деления на 3 равен нулю, <code>len(seq) % 3 == 0</code>.</li>
-                  <li>Если делится, число кодонов — <code>len(seq) // 3</code>.</li>
-                  <li>Иначе выведите остаток: <code>print("лишних:", len(seq) % 3)</code>; сверьтесь с примером: ATGGCCTAA дает 3, а ATGCGTA — лишних: 1.</li>
-                </ol>
+                <p class="hint-idea">Длина делится на 3, когда остаток от деления равен нулю. Если делится, число кодонов дает целочисленное деление, а если нет, лишних нуклеотидов ровно столько, каков остаток.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность.</li>
+                      <li>Проверьте в <code>if</code>, что остаток от деления длины на 3 равен нулю.</li>
+                      <li>В этой ветви выведите число кодонов: целочисленное деление длины на 3.</li>
+                      <li>В ветви <code>else</code> выведите слово «лишних:» и остаток; сверьтесь с примером: ATGCGTA дает лишних: 1.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_04_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -470,12 +478,16 @@ IndentationError: expected an indented block after 'if' statement on line 2</pre
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте начало, конец, знак цепи и позицию: <code>start</code>, <code>end</code>, <code>strand</code>, <code>position</code> — три числа через <code>int(input())</code> и строку через <code>input()</code>.</li>
-                  <li>Для цепи + номер считается от начала: <code>position - start + 1</code>.</li>
-                  <li>Для цепи − номер считается от конца: <code>end - position + 1</code>.</li>
-                  <li>Выберите формулу ветвлением <code>if strand == "+"</code> и выведите результат; сверьтесь с примером: на цепи + позиция 32315600 в участке 32315507–32400268 дает 94, а на цепи − позиция 7687377 в участке 7668421–7687490 — 114.</li>
-                </ol>
+                <p class="hint-idea">Номер в гене считается от первого прочитанного нуклеотида. На цепи + это начало участка, на цепи − его конец, и формулы зеркальны: разность этой точки и позиции плюс один.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте начало, конец, знак цепи и позицию.</li>
+                      <li>Для цепи + номер: позиция минус начало участка, плюс 1.</li>
+                      <li>Для цепи − номер: конец участка минус позиция, плюс 1.</li>
+                      <li>Выберите формулу ветвлением по знаку цепи и выведите номер; сверьтесь с примером из таблицы.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_04_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -547,12 +559,16 @@ IndentationError: expected an indented block after 'if' statement on line 2</pre
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте концентрацию и объем: <code>concentration = float(input())</code>, <code>volume = float(input())</code>.</li>
-                  <li>Разведение нужно, только если <code>concentration &gt; 50</code>.</li>
-                  <li>Объем после разведения — <code>concentration * volume / 50</code>, вода — разность <code>concentration * volume / 50 - volume</code>.</li>
-                  <li>Результат — <code>concentration * volume / 50</code> минус <code>volume</code>; округлите его до одного знака: <code>round(..., 1)</code>, иначе выведите <code>не нужно</code>; сверьтесь с примером: 80 и 10 дают 6.0, а 50 и 12 — не нужно.</li>
-                </ol>
+                <p class="hint-idea">Количество ДНК не меняется, поэтому из равенства в условии выражается объем после разведения. Воды нужно столько, на сколько этот объем больше исходного; разводить нужно, только если концентрация выше 50.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте концентрацию и объем: <code>concentration = float(input())</code>, <code>volume = float(input())</code>.</li>
+                      <li>Разведение нужно, только если <code>concentration &gt; 50</code>.</li>
+                      <li>Объем после разведения — <code>concentration * volume / 50</code>, вода — разность <code>concentration * volume / 50 - volume</code>.</li>
+                      <li>Результат — <code>concentration * volume / 50</code> минус <code>volume</code>; округлите его до одного знака: <code>round(..., 1)</code>, иначе выведите <code>не нужно</code>; сверьтесь с примером: 80 и 10 дают 6.0, а 50 и 12 — не нужно.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_04_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -621,12 +637,16 @@ IndentationError: expected an indented block after 'if' statement on line 2</pre
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте длину и две позиции: <code>length = int(input())</code>, <code>position1 = int(input())</code>, <code>position2 = int(input())</code>.</li>
-                  <li>Расстояние в сторону роста номеров: <code>distance = (position2 - position1)</code>, затем остаток от деления на <code>length</code>.</li>
-                  <li>В обратную сторону: <code>length - distance</code>; если оно меньше, замените distance на него.</li>
-                  <li>Выведите меньшее расстояние; сверьтесь с примером: на плазмиде 4000 позиции 150 и 3900 отстоят на 250 шагов, а 1200 и 700 — на 500.</li>
-                </ol>
+                <p class="hint-idea">На кольце между двумя позициями есть два пути, и вместе они дают длину кольца. Найдите путь в сторону роста номеров через остаток от деления, а второй путь дополняет его до длины; выберите меньший.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте длину и две позиции.</li>
+                      <li>Путь в сторону роста номеров: разность позиций, взятая по модулю длины.</li>
+                      <li>Путь в обратную сторону: длина минус первый путь.</li>
+                      <li>Выведите меньший из двух, выбрав его ветвлением; сверьтесь с примером: на плазмиде 4000 позиции 150 и 3900 отстоят на 250.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_04_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -697,12 +717,16 @@ IndentationError: expected an indented block after 'if' statement on line 2</pre
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте длину, начало, конец и позицию: <code>length</code>, <code>start</code>, <code>end</code>, <code>position</code> через <code>int(input())</code>.</li>
-                  <li>Номер позиции внутри участка: <code>pos = (position - start) % length + 1</code>.</li>
-                  <li>Длина участка: <code>size = (end - start) % length + 1</code>.</li>
-                  <li>Позиция внутри, если <code>pos &lt;= size</code>: выведите pos или <code>вне участка</code>; сверьтесь с примером: на плазмиде 3000 в участке 2900–150 позиция 20 имеет номер 121, а позиция 1500 лежит вне участка.</li>
-                </ol>
+                <p class="hint-idea">Переход через место, где за последней позицией идет первая, убирает остаток от деления на длину. Посчитайте так номер позиции, отсчитанный от начала участка, и длину участка: позиция внутри, если ее номер не больше длины.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте длину плазмиды, начало и конец участка и позицию.</li>
+                      <li>Номер позиции от начала участка: разность позиции и начала по модулю длины, плюс 1.</li>
+                      <li>Длина участка: разность конца и начала по модулю длины, плюс 1.</li>
+                      <li>Если номер не больше длины участка, выведите его, иначе слова «вне участка»; сверьтесь с примером из таблицы.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_04_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

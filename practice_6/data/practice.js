@@ -511,7 +511,7 @@ window.PRACTICE_MANIFEST = {
      "level": "star",
      "section": "s3",
      "id": "ex-star-basic-task",
-     "title": "Задача со звездочкой 6.6. Группы по первой букве",
+     "title": "Задача со звездочкой 6.6. Длина прочтений по хромосомам",
      "group": "ex-star",
      "variant": "basic"
     },
@@ -606,7 +606,7 @@ window.PRACTICE_MANIFEST = {
      "level": "exercise",
      "section": "s3",
      "id": "ex-2-advanced-task",
-     "title": "Упражнение 6.7.2. Самые частые k-меры",
+     "title": "Упражнение 6.7.2. Длина уникальных окон",
      "group": "ex-2",
      "variant": "advanced"
     }
@@ -829,7 +829,7 @@ window.PRACTICE_MANIFEST = {
      "level": "star",
      "section": "s3",
      "id": "ex-star-basic-task",
-     "title": "Задача со звездочкой 6.9. Расстояние Жаккара",
+     "title": "Задача со звездочкой 6.9. Доля вхождения",
      "group": "ex-star",
      "variant": "basic"
     },
@@ -838,7 +838,7 @@ window.PRACTICE_MANIFEST = {
      "level": "star",
      "section": "s3",
      "id": "ex-star-medium-task",
-     "title": "Задача со звездочкой 6.9. Только в одном наборе",
+     "title": "Задача со звездочкой 6.9. Ядро и уникальные гены",
      "group": "ex-star",
      "variant": "medium"
     },
@@ -1222,7 +1222,7 @@ window.PRACTICE_MANIFEST = {
     "file": "t6_07_2_advanced.py",
     "page": "t6_07.html",
     "id": "ex-2-advanced-task",
-    "title": "Упражнение 6.7.2. Самые частые k-меры",
+    "title": "Упражнение 6.7.2. Длина уникальных окон",
     "group": "ex-2",
     "variant": "advanced"
    },
@@ -1497,7 +1497,7 @@ window.PRACTICE_MANIFEST = {
    "file": "t6_07_2_advanced.py",
    "page": "t6_07.html",
    "id": "ex-2-advanced-task",
-   "title": "Упражнение 6.7.2. Самые частые k-меры",
+   "title": "Упражнение 6.7.2. Длина уникальных окон",
    "group": "ex-2",
    "variant": "advanced"
   },
@@ -1723,7 +1723,7 @@ window.PRACTICE_MANIFEST = {
    "file": "t6_06_star_basic.py",
    "page": "t6_06.html",
    "id": "ex-star-basic-task",
-   "title": "Задача со звездочкой 6.6. Группы по первой букве",
+   "title": "Задача со звездочкой 6.6. Длина прочтений по хромосомам",
    "group": "ex-star",
    "variant": "basic"
   },
@@ -1795,7 +1795,7 @@ window.PRACTICE_MANIFEST = {
    "file": "t6_09_star_basic.py",
    "page": "t6_09.html",
    "id": "ex-star-basic-task",
-   "title": "Задача со звездочкой 6.9. Расстояние Жаккара",
+   "title": "Задача со звездочкой 6.9. Доля вхождения",
    "group": "ex-star",
    "variant": "basic"
   },
@@ -1803,7 +1803,7 @@ window.PRACTICE_MANIFEST = {
    "file": "t6_09_star_medium.py",
    "page": "t6_09.html",
    "id": "ex-star-medium-task",
-   "title": "Задача со звездочкой 6.9. Только в одном наборе",
+   "title": "Задача со звездочкой 6.9. Ядро и уникальные гены",
    "group": "ex-star",
    "variant": "medium"
   },

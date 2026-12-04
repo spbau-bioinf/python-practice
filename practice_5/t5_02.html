@@ -282,12 +282,16 @@ GATTACA GATTACA</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор: <code>seqs = input().split()</code>.</li>
-                  <li>Сделайте копию: <code>draft = seqs.copy()</code> или <code>draft = seqs[:]</code>.</li>
-                  <li>Допишите новую последовательность в копию: <code>draft.append(input())</code>.</li>
-                  <li>Напечатайте <code>" ".join(seqs)</code>, затем <code>" ".join(draft)</code>; сверьтесь с примером: ATG CCA и TTTT дают ATG CCA, а во второй строке ATG CCA TTTT.</li>
-                </ol>
+                <p class="hint-idea">Присваивание списка другому имени не копирует его: оба имени указывают на один и тот же список. Нужна настоящая копия, методом <code>copy()</code> или полным срезом, и дописывать нужно в нее.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте набор: <code>seqs = input().split()</code>.</li>
+                      <li>Сделайте копию: <code>draft = seqs.copy()</code> или <code>draft = seqs[:]</code>.</li>
+                      <li>Допишите новую последовательность в копию: <code>draft.append(input())</code>.</li>
+                      <li>Напечатайте <code>" ".join(seqs)</code>, затем <code>" ".join(draft)</code>; сверьтесь с примером: ATG CCA и TTTT дают ATG CCA, а во второй строке ATG CCA TTTT.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_02_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -355,12 +359,16 @@ ACGT GGCC</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор и сделайте копию: <code>seqs = input().split()</code>, <code>masked = seqs.copy()</code>.</li>
-                  <li>Перебирайте индексы копии: <code>for index in range(len(masked)):</code>.</li>
-                  <li>Если в последовательности есть N (<code>"N" in masked[index]</code>), замените элемент: <code>masked[index] = "-"</code>.</li>
-                  <li>Напечатайте обе строки через <code>" ".join</code>; сверьтесь с примером: ACGT ANNT GGNC TTAA дают во второй строке <code>ACGT--TTAA</code>.</li>
-                </ol>
+                <p class="hint-idea">Заменить элемент списка можно только по индексу, поэтому обходите индексы копии, а не сами последовательности. Исходный набор при этом не меняется, ведь правится копия.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите набор в список и сделайте его копию методом <code>copy()</code>.</li>
+                      <li>Перебирайте индексы копии функцией <code>range()</code> по длине списка.</li>
+                      <li>Если в элементе с этим индексом есть буква N, запишите на его место знак <code>-</code>.</li>
+                      <li>Выведите исходный набор и копию, каждый через пробел; сверьтесь с примером: ACGT ANNT GGNC TTAA дают во второй строке <code>ACGT - - TTAA</code>.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_02_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -428,12 +436,16 @@ ACGT GGCC</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор и число: <code>seqs = input().split()</code>, <code>shift = int(input())</code>; запомните <code>length = len(seqs)</code>.</li>
-                  <li>Заведите копию: <code>shifted = seqs.copy()</code>.</li>
-                  <li>Заполните ее по номерам: в цикле <code>for index in range(length):</code> присвойте <code>shifted[index]</code> элемент исходного списка с номером <code>(index - shift) % length</code>.</li>
-                  <li>Напечатайте <code>" ".join(shifted)</code>; сверьтесь с примером: A C G T при shift = 1 дает T A C G, а при shift = 0 набор не меняется.</li>
-                </ol>
+                <p class="hint-idea">Удобнее думать, откуда приходит каждый элемент: на место после сдвига встает элемент, который стоял на <code>shift</code> мест левее. Если такой индекс уходит левее начала, его закольцовывает остаток от деления на длину набора.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите набор, прочитайте сдвиг числом и запомните длину набора.</li>
+                      <li>Сделайте копию набора: в ней будет результат.</li>
+                      <li>Для каждого индекса копии возьмите из исходного набора элемент с индексом, меньшим на сдвиг, взяв остаток от деления на длину.</li>
+                      <li>Выведите копию через пробел; сверьтесь с примером: A C G T при shift = 1 дает T A C G, а при shift = 0 набор не меняется.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_02_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -508,12 +520,16 @@ NN GT NN</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор и сделайте копию: <code>seqs = input().split()</code>, <code>masked = seqs.copy()</code>.</li>
-                  <li>Переберите номера: <code>for num in input().split():</code>.</li>
-                  <li>Переведите номер в индекс: <code>index = int(num) - 1</code>.</li>
-                  <li>Замените элемент: <code>masked[index] = "N" * len(masked[index])</code>; напечатайте обе строки; сверьтесь с примером: AC GT CA и номера 3 1 дают во второй строке NN GT NN.</li>
-                </ol>
+                <p class="hint-idea">Номера считаются с 1, а индексы с 0, поэтому каждый номер сначала переведите в индекс. Строку из букв N нужной длины дает умножение строки на число; повторный номер просто замаскирует уже замаскированную последовательность.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте набор и сделайте копию: <code>seqs = input().split()</code>, <code>masked = seqs.copy()</code>.</li>
+                      <li>Переберите номера: <code>for num in input().split():</code>.</li>
+                      <li>Переведите номер в индекс: <code>index = int(num) - 1</code>.</li>
+                      <li>Замените элемент: <code>masked[index] = "N" * len(masked[index])</code>; напечатайте обе строки; сверьтесь с примером: AC GT CA и номера 3 1 дают во второй строке NN GT NN.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_02_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -581,12 +597,16 @@ GC AT CG</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор и сделайте копию: <code>seqs = input().split()</code>, <code>swapped = seqs.copy()</code>.</li>
-                  <li>Идите по парам: <code>for index in range(0, len(seqs) - 1, 2):</code>.</li>
-                  <li>Поменяйте местами: <code>swapped[index] = seqs[index + 1]</code> и <code>swapped[index + 1] = seqs[index]</code>.</li>
-                  <li>Напечатайте обе строки; сверьтесь с примером: A C G T дают во второй строке C A T G, а AT GC CG — GC AT CG.</li>
-                </ol>
+                <p class="hint-idea">Идите по парам: индексы первых элементов пар идут с шагом 2. В копию на место первого элемента пары ставьте второй из исходного набора и наоборот; одинокий последний элемент останется на месте, если вовремя остановить перебор.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите набор и сделайте его копию.</li>
+                      <li>Перебирайте индексы первых элементов пар функцией <code>range()</code> с шагом 2; конец диапазона возьмите на единицу меньше длины, чтобы у каждой пары был второй элемент.</li>
+                      <li>В копии на место первого элемента пары поставьте второй из исходного набора, а на место второго поставьте первый.</li>
+                      <li>Выведите исходный набор и копию; сверьтесь с примером: A C G T дают во второй строке C A T G, а AT GC CG дают GC AT CG.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_02_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -653,12 +673,16 @@ GC GC</pre></td><td><pre>-1</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте оба набора: <code>first = input().split()</code>, <code>second = input().split()</code>; заведите <code>answer = -1</code> и <code>length = len(first)</code>.</li>
-                  <li>Перебирайте сдвиги: <code>for shift in range(length):</code>.</li>
-                  <li>Стройте сдвинутую копию: <code>shifted = first.copy()</code>, затем в цикле по <code>index</code> заполните <code>shifted[index]</code> элементом с номером <code>(index - shift) % length</code>.</li>
-                  <li>При <code>shifted == second</code> запишите <code>answer = shift</code> и выйдите через break; выведите answer; сверьтесь с примером: A C G T и G T A C дают 2, а AT GC и GC GC — -1.</li>
-                </ol>
+                <p class="hint-idea">Это сдвиг по кругу внутри перебора: пробуйте сдвиги по порядку, начиная с нуля, стройте сдвинутый набор и сравнивайте его со вторым. Первый совпавший сдвиг и есть ответ, дальше искать не нужно.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите оба набора, запомните длину и заведите ответ <code>-1</code>.</li>
+                      <li>Перебирайте сдвиги по одному, начиная с нуля, по числу позиций набора.</li>
+                      <li>Для каждого сдвига постройте сдвинутую копию первого набора, как в упражнении 5.2.1 продвинутого уровня, и сравните ее со вторым набором оператором <code>==</code>.</li>
+                      <li>При совпадении запомните сдвиг и остановите цикл командой <code>break</code>; выведите ответ. Сверьтесь с примером: A C G T и G T A C дают 2, а AT GC и GC GC дают <code>-1</code>.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_02_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

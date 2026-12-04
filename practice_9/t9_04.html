@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ru" data-theory-default="full" data-theory="full" data-home="../index.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>Исключения. Практика 9. Python</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="../site-config.js"></script>
+  <script src="theme.js"></script>
+  <script src="data/practice.js"></script>
+  <script src="data/t9_04.js"></script>
+  <script src="checker.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+<div class="site">
+  <aside class="sidebar">
+    <p class="sidebar-title">Python · Практика 9</p>
+    <nav aria-label="Страницы практики">
+      <ul class="menu">
+        <li><a href="t9_00.html"><span class="menu-title"><span class="menu-code">00</span><span class="menu-name">Обзор практики</span></span></a></li>
+        <li class="menu-sub"><a href="t9_01.html"><span class="menu-title"><span class="menu-code">01</span><span class="menu-name">Чтение файла</span></span></a></li>
+        <li class="menu-sub"><a href="t9_02.html"><span class="menu-title"><span class="menu-code">02</span><span class="menu-name">Запись файла</span></span></a></li>
+        <li class="menu-sub"><a href="t9_03.html"><span class="menu-title"><span class="menu-code">03</span><span class="menu-name">CSV и TSV</span></span></a></li>
+        <li class="menu-sub"><a class="current" aria-current="page" href="t9_04.html"><span class="menu-title"><span class="menu-code">04</span><span class="menu-name">Исключения</span></span></a><ul class="menu-anchors" aria-label="Разделы и упражнения страницы"><li class="anc-group">Разделы</li><li><a href="#s1" data-section="s1"><span class="anc-num">1.</span> <span class="anc-text">Исключение и трассировка</span></a></li><li><a href="#s2" data-section="s2"><span class="anc-num">2.</span> <span class="anc-text"><code>try</code> и <code>except</code></span></a></li><li><a href="#s3" data-section="s3"><span class="anc-num">3.</span> <span class="anc-text">Иерархия исключений</span></a></li><li class="anc-group">Упражнения</li><li><a class="anc-ex" href="#ex-1" data-ex-link="ex-1"><svg class="anc-ex-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="nb-cover nb-stroke" d="M1.2 8.6v12.2c3.8-.9 7.3-.4 10.8 1.4 3.5-1.8 7-2.3 10.8-1.4V8.6z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M3.4 5.3c3-.8 6-.3 8.6 1.5v12.3c-2.6-1.7-5.6-2.2-8.6-1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M12 6.8c2.6-1.8 5.6-2.3 8.6-1.5v12.4c-3-.8-6-.3-8.6 1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-line" d="M5.3 8.6h1.5M7.9 8.8h2.1M5.3 11h4.7M5.3 13.4h1.6M7.9 13.6h2.1" stroke-width="1.1" stroke-linecap="round" fill="none"/><path class="nb-pencil nb-stroke" d="M14.7 14.2l4.4-7.7 1.8 1-4.4 7.7z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-eraser nb-stroke" d="M19.1 6.5l.8-1.3a1.05 1.05 0 0 1 1.8 1l-.8 1.3z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-tip nb-stroke" d="M14.7 14.2l-.3 2.2 2.1-1.2z" stroke-width="1" stroke-linejoin="round"/></svg><span class="anc-ex-text"><span class="anc-ex-num">9.4.1</span> <span class="anc-ex-title" data-variant="basic">Файл может не найтись</span><span class="anc-ex-title" data-variant="medium">Длины с ошибками</span><span class="anc-ex-title" data-variant="advanced">Несколько таблиц</span></span></a></li><li><a class="anc-star" href="#ex-star" data-ex-link="ex-star"><span class="anc-star-ic" aria-hidden="true">★</span><span class="anc-ex-text"><span class="anc-ex-num">9.4</span> <span class="anc-ex-title" data-variant="basic">Числа среди слов</span><span class="anc-ex-title" data-variant="medium">Запасной файл</span><span class="anc-ex-title" data-variant="advanced">Дроби с ошибками</span></span></a></li></ul></li>
+        <li class="menu-sub"><a href="t9_05.html"><span class="menu-title"><span class="menu-code">05</span><span class="menu-name"><code>raise</code> и <code>FastaError</code></span></span></a></li>
+        <li class="menu-sub"><a href="t9_06.html"><span class="menu-title"><span class="menu-code">06</span><span class="menu-name">Отладка, журнал</span></span></a></li>
+        <li class="menu-sub"><a href="t9_07.html"><span class="menu-title"><span class="menu-code">07</span><span class="menu-name">Проверка данных</span></span></a></li>
+        <li class="menu-sub"><a href="t9_08.html"><span class="menu-title"><span class="menu-code">08</span><span class="menu-name">Вся программа</span></span></a></li>
+      </ul>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="page-header">
+      <span class="page-number" aria-hidden="true">04</span>
+      <p class="page-path"><span>Практика 9</span><span class="page-path-sep" aria-hidden="true">›</span><span>Файлы и исключения</span></p>
+      <h1>Исключения</h1>
+      <p class="page-meta"><span class="page-time" title="Время на страницу"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>30 минут</span><span class="page-author" title="Автор"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1-4 4-5.8 7.5-5.8s6.5 1.8 7.5 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ерофеев&nbsp;А.&nbsp;И.</span></p>
+    </header>
+    <div class="page-body">
+    <main class="content">
+
+      <p class="goal-line"><span class="i i-target" aria-hidden="true"></span>Перехватывать исключения ветвями <code>try</code>, <code>except</code>, <code>else</code> и <code>finally</code>, читать последнюю строку трассировки и выбирать класс исключения по иерархии.</p>
+
+      <section class="subsection" id="s1">
+        <h2>1. Исключение и трассировка</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>Если в имени файла опечатка, программа не получает пустой файл: она останавливается и печатает сообщение об ошибке.</p>
+        <p class="definition"><span class="term">Исключение</span> (exception)&nbsp;— сигнал об ошибке, которая случилась во время работы программы.</p>
+        <p class="rule">Если исключение никто не перехватил, программа останавливается и печатает трассировку. Строки после места ошибки не выполняются.</p>
+        <p class="definition"><span class="term">Трассировка</span> (traceback)&nbsp;— сообщение Python о необработанном исключении: где оно возникло и что случилось.</p>
+        <p>Трассировку читают снизу. В последней строке тип исключения и сообщение. Над ней знаки <code>~</code> и <code>^</code>, которые показывают виновную часть строки, еще выше сама строка программы, а над ней строка <code>File …, line 2</code> с номером этой строки. Как читать длинную трассировку с вызовами функций, разбирает страница 06.</p>
+        <p class="th-full">Синтаксическую ошибку Python находит еще до запуска. Исключение возникает во время работы, на конкретной строке и с конкретными данными: с одним файлом программа работает, с другим останавливается.</p>
+        <p class="th-full">Число в квадратных скобках, <code>[Errno 2]</code>,&nbsp;— номер ошибки операционной системы. При запуске на странице сайта номер другой, потому что программа выполняется в браузере; тип исключения и сообщение те же.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 1. Файла нет</h3>
+          <p>Окно «Ввод и файлы» показывает файл <code>sequences.fasta</code> в папке программы; в программе имя набрано с опечаткой.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">crash.py</span><pre><code><span class="ln">name <span class="tok-op">=</span> <span class="tok-str">"sequence.fasta"</span></span>
+<span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(name, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">    text <span class="tok-op">=</span> f.read()</span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-str">"готово"</span>)</span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre><kbd class="user-input">=== sequences.fasta ===</kbd>
+<kbd class="user-input">&gt;seq1</kbd>
+<kbd class="user-input">ATGCGATCGATCGATCG</kbd>
+<kbd class="user-input">&gt;seq2</kbd>
+<kbd class="user-input">ATATGCGCGATAT</kbd>
+<kbd class="user-input">&gt;seq3</kbd>
+<kbd class="user-input">GGCGCGATATATGC</kbd>
+</pre></div>
+            <div class="output-block error-output"><span class="output-label">Сообщение об ошибке</span><pre>Traceback (most recent call last):
+  File &quot;crash.py&quot;, line 2, in &lt;module&gt;
+    with open(name, encoding=&quot;utf-8&quot;) as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: &#x27;sequence.fasta&#x27;</pre></div>
+          </div>
+          <div class="analysis"><p>Исключение <code>FileNotFoundError</code> возникло на строке 2: файла <code>sequence.fasta</code> нет, в папке лежит <code>sequences.fasta</code>. Никто его не перехватил, и программа остановилась: «готово» не напечаталось. Знаки <code>~</code> и <code>^</code> под строкой показывают, какая часть строки вызвала ошибку.</p></div>
+        </article>
+        <article class="example">
+          <h3>Пример 2. Не число</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">not_int.py</span><pre><code><span class="ln"><span class="tok-builtin">print</span>(<span class="tok-builtin">int</span>(<span class="tok-str">"17"</span>))  <span class="tok-out"># → 17</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-builtin">int</span>(<span class="tok-str">"17a"</span>))</span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-str">"готово"</span>)</span></code></pre></div>
+            <div class="output-block predict"><span class="output-label">Вывод</span><pre>17</pre></div>
+            <div class="output-block error-output"><span class="output-label">Сообщение об ошибке</span><pre>ValueError: invalid literal for int() with base 10: &#x27;17a&#x27;</pre></div>
+          </div>
+          <div class="analysis"><p>Первая строка выполнилась и напечатала 17. На второй <code>int()</code> получил текст <code>17a</code>, в котором кроме цифр есть буква, и бросил <code>ValueError</code>. Третья строка не выполнилась.</p></div>
+        </article>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Исправьте в строке 1 имя файла на <code>"sequences.fasta"</code> и запустите: программа должна напечатать <code>готово</code>.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">crash.py</span><pre><code><span class="ln">name <span class="tok-op">=</span> <span class="tok-str">"sequence.fasta"</span></span>
+<span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(name, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">    text <span class="tok-op">=</span> f.read()</span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-str">"готово"</span>)</span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre><kbd class="user-input">=== sequences.fasta ===</kbd>
+<kbd class="user-input">&gt;seq1</kbd>
+<kbd class="user-input">ATGCGATCGATCGATCG</kbd>
+<kbd class="user-input">&gt;seq2</kbd>
+<kbd class="user-input">ATATGCGCGATAT</kbd>
+<kbd class="user-input">&gt;seq3</kbd>
+<kbd class="user-input">GGCGCGATATATGC</kbd>
+</pre></div>
+            <div class="output-block error-output"><span class="output-label">Сообщение об ошибке</span><pre>FileNotFoundError: [Errno 2] No such file or directory: &#x27;sequence.fasta&#x27;</pre></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="subsection" id="s2">
+        <h2>2. <code>try</code> и <code>except</code></h2>
+
+        <div class="step step-learn">Теория</div>
+        <p class="rule">Строки, которые могут бросить исключение, ставят в блок <code>try</code>, а под ним ветвь <code>except ИмяИсключения:</code>. Если в <code>try</code> возникло исключение этого класса, остаток блока <code>try</code> пропускается, выполняется ветвь <code>except</code>, и программа идет дальше.</p>
+        <p>Блок <code>try</code> делают коротким: в нем только строки, которые могут бросить ожидаемое исключение. Тогда ветвь <code>except</code> не спрячет ошибку в другой строке.</p>
+        <p class="rule">У <code>try</code> есть две необязательные ветви. <code>else</code> выполняется, только если в <code>try</code> исключения не было. <code>finally</code> выполняется всегда, с исключением и без.</p>
+        <p>Код для случая «ошибки не было» ставят в <code>else</code>, а не в конец <code>try</code>: так <code>except</code> защищает только те строки, ради которых его написали. В <code>finally</code> обычно освобождают ресурс; файлы закрывает инструкция <code>with</code>, даже если в ее блоке случилось исключение.</p>
+        <p class="th-full">Ветвь <code>finally</code> выполняется даже тогда, когда функция выходит из <code>try</code> или <code>except</code> инструкцией <code>return</code>: перед выходом из функции.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 3. Перехват</h3>
+          <p>Окно «Ввод и файлы» показывает файл <code>sequences.fasta</code> в папке программы; в программе имя набрано с опечаткой.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">catch.py</span><pre><code><span class="ln">name <span class="tok-op">=</span> <span class="tok-str">"sequence.fasta"</span></span>
+<span class="ln"><span class="tok-kw">try</span>:</span>
+<span class="ln">    <span class="tok-kw">with</span> <span class="tok-builtin">open</span>(name, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">        text <span class="tok-op">=</span> f.read()</span>
+<span class="ln"><span class="tok-kw">except</span> <span class="tok-builtin">FileNotFoundError</span>:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-str">"нет файла:"</span>, name)  <span class="tok-out"># → нет файла: sequence.fasta</span></span>
+<span class="ln">    text <span class="tok-op">=</span> <span class="tok-str">""</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-builtin">len</span>(text))               <span class="tok-out"># → 0</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre><kbd class="user-input">=== sequences.fasta ===</kbd>
+<kbd class="user-input">&gt;seq1</kbd>
+<kbd class="user-input">ATGCGATCGATCGATCG</kbd>
+<kbd class="user-input">&gt;seq2</kbd>
+<kbd class="user-input">ATATGCGCGATAT</kbd>
+<kbd class="user-input">&gt;seq3</kbd>
+<kbd class="user-input">GGCGCGATATATGC</kbd>
+нет файла: sequence.fasta
+0</pre></div>
+          </div>
+          <div class="analysis"><p>В строке 3 возникает <code>FileNotFoundError</code>, и строка 4 уже не выполняется. Python ищет ветвь <code>except</code> с подходящим классом, находит ее и выполняет строки 6–7. Затем программа идет дальше и печатает длину пустого текста.</p></div>
+        </article>
+        <article class="example">
+          <h3>Пример 4. <code>else</code> и <code>finally</code></h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">else_finally.py</span><pre><code><span class="ln"><span class="tok-kw">for</span> value <span class="tok-kw">in</span> [<span class="tok-str">"17"</span>, <span class="tok-str">"17a"</span>]:</span>
+<span class="ln">    <span class="tok-kw">try</span>:</span>
+<span class="ln">        number <span class="tok-op">=</span> <span class="tok-builtin">int</span>(value)</span>
+<span class="ln">    <span class="tok-kw">except</span> <span class="tok-builtin">ValueError</span>:</span>
+<span class="ln">        <span class="tok-builtin">print</span>(<span class="tok-str">"не число:"</span>, value)  <span class="tok-out"># → не число: 17a</span></span>
+<span class="ln">    <span class="tok-kw">else</span>:</span>
+<span class="ln">        <span class="tok-builtin">print</span>(<span class="tok-str">"число:"</span>, number)    <span class="tok-out"># → число: 17</span></span>
+<span class="ln">    <span class="tok-kw">finally</span>:</span>
+<span class="ln">        <span class="tok-builtin">print</span>(<span class="tok-str">"finally:"</span>, value)</span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>число: 17
+finally: 17
+не число: 17a
+finally: 17a</pre></div>
+          </div>
+          <div class="analysis"><p>Для <code>"17"</code> исключения нет: выполняются <code>else</code> и <code>finally</code>. Для <code>"17a"</code> функция <code>int()</code> бросает <code>ValueError</code>: выполняются <code>except</code> и <code>finally</code>, а <code>else</code> пропускается.</p></div>
+        </article>
+        <article class="example th-full">
+          <h3>Пример 5. Какие ветви выполнятся</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">branches.py</span><pre><code><span class="ln"><span class="tok-kw">try</span>:</span>
+<span class="ln">    number <span class="tok-op">=</span> <span class="tok-builtin">int</span>(<span class="tok-str">"12x"</span>)</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-str">"A"</span>)</span>
+<span class="ln"><span class="tok-kw">except</span> <span class="tok-builtin">ValueError</span>:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-str">"B"</span>)  <span class="tok-out"># → B</span></span>
+<span class="ln"><span class="tok-kw">else</span>:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-str">"C"</span>)</span>
+<span class="ln"><span class="tok-kw">finally</span>:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-str">"D"</span>)  <span class="tok-out"># → D</span></span></code></pre></div>
+            <div class="output-block predict"><span class="output-label">Вывод</span><pre>B
+D</pre></div>
+          </div>
+          <div class="analysis"><p>Исключение возникло в строке 2, и <code>print("A")</code> пропущен. Выполнилась ветвь <code>except</code>. Ветвь <code>else</code> не выполнилась: исключение было. Ветвь <code>finally</code> выполнилась, как всегда.</p></div>
+          <script type="application/json" class="steps-data">{"file": "branches.py", "code": ["<span class=\"tok-kw\">try<\/span>:", "    number <span class=\"tok-op\">=<\/span> <span class=\"tok-builtin\">int<\/span>(<span class=\"tok-str\">\"12x\"<\/span>)", "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tok-str\">\"A\"<\/span>)", "<span class=\"tok-kw\">except<\/span> <span class=\"tok-builtin\">ValueError<\/span>:", "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tok-str\">\"B\"<\/span>)  ", "<span class=\"tok-kw\">else<\/span>:", "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tok-str\">\"C\"<\/span>)", "<span class=\"tok-kw\">finally<\/span>:", "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tok-str\">\"D\"<\/span>)  "], "columns": [], "steps": [{"line": 1, "html": "<span class=\"tok-kw\">try<\/span>:", "vars": [], "out": "", "row": null, "note": "Строка 1: начинается блок try."}, {"line": 2, "html": "    number <span class=\"tok-op\">=<\/span> <span class=\"tok-builtin\">int<\/span>(<span class=\"tok-str\">\"12x\"<\/span>)", "vars": [], "out": "", "row": null, "note": "Строка 2: number = int(\"12x\") бросает исключение ValueError, остаток блока try пропускается, Python ищет подходящую ветвь except."}, {"line": 4, "html": "<span class=\"tok-kw\">except<\/span> <span class=\"tok-builtin\">ValueError<\/span>:", "vars": [], "out": "", "row": null, "note": "Строка 4: подходит ветвь except ValueError."}, {"line": 5, "html": "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tok-str\">\"B\"<\/span>)  ", "vars": [], "out": "B\n", "row": null, "note": "Строка 5: печатается B."}, {"line": 9, "html": "    <span class=\"tok-builtin\">print<\/span>(<span class=\"tok-str\">\"D\"<\/span>)  ", "vars": [], "out": "B\nD\n", "row": null, "note": "Строка 9: печатается D."}, {"line": 0, "html": "", "vars": [], "out": "B\nD\n", "row": null, "note": "Программа закончилась."}]}</script>
+        </article>
+        <article class="example th-full">
+          <h3>Пример 6. <code>finally</code> и <code>return</code></h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">finally_return.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> safe_int(text):</span>
+<span class="ln">    <span class="tok-kw">try</span>:</span>
+<span class="ln">        <span class="tok-kw">return</span> <span class="tok-builtin">int</span>(text)</span>
+<span class="ln">    <span class="tok-kw">except</span> <span class="tok-builtin">ValueError</span>:</span>
+<span class="ln">        <span class="tok-kw">return</span> <span class="tok-op">-</span><span class="tok-num">1</span></span>
+<span class="ln">    <span class="tok-kw">finally</span>:</span>
+<span class="ln">        <span class="tok-builtin">print</span>(<span class="tok-str">"finally"</span>, text)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-builtin">print</span>(safe_int(<span class="tok-str">"5"</span>) <span class="tok-op">+</span> safe_int(<span class="tok-str">"x"</span>))  <span class="tok-out"># → 4</span></span></code></pre></div>
+            <div class="output-block predict"><span class="output-label">Вывод</span><pre>finally 5
+finally x
+4</pre></div>
+          </div>
+          <div class="analysis"><p>Сумма считается после двух вызовов, поэтому обе строки <code>finally</code> напечатаны раньше суммы. В первом вызове <code>try</code> вернул 5, во втором <code>except</code> вернул -1, и оба раза перед выходом выполнилась ветвь <code>finally</code>. Сумма 5 + (-1) = 4.</p></div>
+          <script type="application/json" class="steps-data">{"file": "finally_return.py", "code": ["<span class=\"tok-kw\">def<\/span> safe_int(text):", "    <span class=\"tok-kw\">try<\/span>:", "        <span class=\"tok-kw\">return<\/span> <span class=\"tok-builtin\">int<\/span>(text)", "    <span class=\"tok-kw\">except<\/span> <span class=\"tok-builtin\">ValueError<\/span>:", "        <span class=\"tok-kw\">return<\/span> <span class=\"tok-op\">-<\/span><span class=\"tok-num\">1<\/span>", "    <span class=\"tok-kw\">finally<\/span>:", "        <span class=\"tok-builtin\">print<\/span>(<span class=\"tok-str\">\"finally\"<\/span>, text)", "", "", "<span class=\"tok-builtin\">print<\/span>(safe_int(<span class=\"tok-str\">\"5\"<\/span>) <span class=\"tok-op\">+<\/span> safe_int(<span class=\"tok-str\">\"x\"<\/span>))  "], "columns": [], "steps": [{"line": 1, "html": "<span class=\"tok-kw\">def<\/span> safe_int(text):", "vars": [], "out": "", "row": null, "note": "Строка 1: Python запоминает функцию safe_int(); ее тело выполнится при вызове."}, {"line": 10, "html": "<span class=\"tok-builtin\">print<\/span>(safe_int(<span class=\"tok-str\">\"5\"<\/span>) <span class=\"tok-op\">+<\/span> safe_int(<span class=\"tok-str\">\"x\"<\/span>))  ", "vars": [["text (в safe_int)", "\"5\"", true]], "out": "", "row": null, "note": "Строка 10: вызывается safe_int(\"5\"). Параметр text получает значение \"5\"."}, {"line": 2, "html": "    <span class=\"tok-kw\">try<\/span>:", "vars": [["text (в safe_int)", "\"5\"", false]], "out": "", "row": null, "note": "Строка 2: начинается блок try."}, {"line": 3, "html": "        <span class=\"tok-kw\">return<\/span> <span class=\"tv\"><span class=\"tok-num\">5<\/span><\/span>", "vars": [["text (в safe_int)", "\"5\"", false]], "out": "", "row": null, "note": "Строка 3: return возвращает значение, но перед выходом из функции выполнится ветвь finally."}, {"line": 7, "html": "        <span class=\"tok-builtin\">print<\/span>(<span class=\"tok-str\">\"finally\"<\/span>, <span class=\"tv\"><span class=\"tok-str\">\"5\"<\/span><\/span>)", "vars": [["text (в safe_int)", "\"5\"", false]], "out": "finally 5\n", "row": null, "note": "Строка 7: печатается finally 5. Тело функции safe_int() закончилось. Выполнение возвращается в строку 10."}, {"line": 10, "html": "<span class=\"tok-builtin\">print<\/span>(safe_int(<span class=\"tok-str\">\"5\"<\/span>) <span class=\"tok-op\">+<\/span> safe_int(<span class=\"tok-str\">\"x\"<\/span>))  ", "vars": [["text (в safe_int)", "\"x\"", true]], "out": "finally 5\n", "row": null, "note": "Строка 10: теперь вызывается safe_int(\"x\"). Параметр text получает значение \"x\"."}, {"line": 2, "html": "    <span class=\"tok-kw\">try<\/span>:", "vars": [["text (в safe_int)", "\"x\"", false]], "out": "finally 5\n", "row": null, "note": "Строка 2: начинается блок try."}, {"line": 3, "html": "        <span class=\"tok-kw\">return<\/span> <span class=\"tok-builtin\">int<\/span>(<span class=\"tv\"><span class=\"tok-str\">\"x\"<\/span><\/span>)", "vars": [["text (в safe_int)", "\"x\"", false]], "out": "finally 5\n", "row": null, "note": "Строка 3: return int(text) бросает исключение ValueError, остаток блока try пропускается, Python ищет подходящую ветвь except."}, {"line": 4, "html": "    <span class=\"tok-kw\">except<\/span> <span class=\"tok-builtin\">ValueError<\/span>:", "vars": [["text (в safe_int)", "\"x\"", false]], "out": "finally 5\n", "row": null, "note": "Строка 4: подходит ветвь except ValueError."}, {"line": 5, "html": "        <span class=\"tok-kw\">return<\/span> <span class=\"tok-op\">-<\/span><span class=\"tok-num\">1<\/span>", "vars": [["text (в safe_int)", "\"x\"", false]], "out": "finally 5\n", "row": null, "note": "Строка 5: return возвращает значение, но перед выходом из функции выполнится ветвь finally."}, {"line": 7, "html": "        <span class=\"tok-builtin\">print<\/span>(<span class=\"tok-str\">\"finally\"<\/span>, <span class=\"tv\"><span class=\"tok-str\">\"x\"<\/span><\/span>)", "vars": [["text (в safe_int)", "\"x\"", false]], "out": "finally 5\nfinally x\n", "row": null, "note": "Строка 7: печатается finally x. Тело функции safe_int() закончилось. Выполнение возвращается в строку 10."}, {"line": 10, "html": "<span class=\"tok-builtin\">print<\/span>(safe_int(<span class=\"tok-str\">\"5\"<\/span>) <span class=\"tok-op\">+<\/span> safe_int(<span class=\"tok-str\">\"x\"<\/span>))  ", "vars": [], "out": "finally 5\nfinally x\n4\n", "row": null, "note": "Строка 10: печатается 4."}, {"line": 0, "html": "", "vars": [["text (в safe_int)", "—", false]], "out": "finally 5\nfinally x\n4\n", "row": null, "note": "Программа закончилась."}]}</script>
+        </article>
+        <div class="mistake">
+          <p class="mistake-caption">Типичная ошибка: голый <code>except</code></p>
+          <div class="code-block code-wrong"><span class="code-label">Неверно: голый except</span><pre><code><span class="ln"><span class="tok-kw">try</span>:</span>
+<span class="ln">    <span class="tok-kw">with</span> <span class="tok-builtin">open</span>(name, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">        text <span class="tok-op">=</span> f.raed()</span>
+<span class="ln"><span class="tok-kw">except</span>:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-str">"нет файла"</span>)  <span class="tok-out"># → нет файла</span></span></code></pre></div>
+          <div class="code-block code-right"><span class="code-label">Верно</span><pre><code><span class="ln"><span class="tok-kw">try</span>:</span>
+<span class="ln">    <span class="tok-kw">with</span> <span class="tok-builtin">open</span>(name, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">        text <span class="tok-op">=</span> f.read()</span>
+<span class="ln"><span class="tok-kw">except</span> <span class="tok-builtin">FileNotFoundError</span>:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-str">"нет файла"</span>)</span></code></pre></div>
+          <p>Ветвь <code>except:</code> без класса ловит любое исключение. Здесь в имени метода опечатка, <code>raed</code>, и Python бросает <code>AttributeError</code>, но программа сообщает «нет файла» и прячет настоящую ошибку. Голый <code>except</code> ловит даже нажатие Ctrl+C, которым прерывают программу. Называйте класс исключения.</p>
+        </div>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Исправьте в строке 1 имя файла на <code>"sequences.fasta"</code> и запустите: ветвь <code>except</code> не выполнится, и программа напечатает 65.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">catch.py</span><pre><code><span class="ln">name <span class="tok-op">=</span> <span class="tok-str">"sequence.fasta"</span></span>
+<span class="ln"><span class="tok-kw">try</span>:</span>
+<span class="ln">    <span class="tok-kw">with</span> <span class="tok-builtin">open</span>(name, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">        text <span class="tok-op">=</span> f.read()</span>
+<span class="ln"><span class="tok-kw">except</span> <span class="tok-builtin">FileNotFoundError</span>:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-str">"нет файла:"</span>, name)  <span class="tok-out"># → нет файла: sequence.fasta</span></span>
+<span class="ln">    text <span class="tok-op">=</span> <span class="tok-str">""</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-builtin">len</span>(text))               <span class="tok-out"># → 0</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre><kbd class="user-input">=== sequences.fasta ===</kbd>
+<kbd class="user-input">&gt;seq1</kbd>
+<kbd class="user-input">ATGCGATCGATCGATCG</kbd>
+<kbd class="user-input">&gt;seq2</kbd>
+<kbd class="user-input">ATATGCGCGATAT</kbd>
+<kbd class="user-input">&gt;seq3</kbd>
+<kbd class="user-input">GGCGCGATATATGC</kbd>
+нет файла: sequence.fasta
+0</pre></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="subsection" id="s3">
+        <h2>3. Иерархия исключений</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>Классы исключений образуют дерево: <code>FileNotFoundError</code> и <code>PermissionError</code>&nbsp;— разновидности <code>OSError</code>, ошибки операционной системы.</p>
+        <div class="table-wrap"><table class="data"><thead><tr><th>Исключение</th><th>Когда возникает</th><th>Разновидность чего</th></tr></thead><tbody><tr><td><code>FileNotFoundError</code></td><td>файла нет</td><td><code>OSError</code></td></tr><tr><td><code>PermissionError</code></td><td>нет прав на файл</td><td><code>OSError</code></td></tr><tr><td><code>OSError</code></td><td>ошибка операционной системы</td><td><code>Exception</code></td></tr><tr><td><code>ValueError</code></td><td>значение не подходит: <code>int("17a")</code></td><td><code>Exception</code></td></tr><tr><td><code>ZeroDivisionError</code></td><td>деление на ноль</td><td><code>ArithmeticError</code> → <code>Exception</code></td></tr><tr><td><code>KeyboardInterrupt</code></td><td>нажали Ctrl+C</td><td><code>BaseException</code></td></tr></tbody></table></div>
+        <p class="rule">Ветвь <code>except</code> ловит указанный класс и все его разновидности: <code>except OSError:</code> поймает и «файла нет», и «нет прав».</p>
+        <p class="rule">Ветви <code>except</code> проверяются сверху вниз, и выполняется первая подходящая. Поэтому частный класс ставят выше общего.</p>
+        <p class="th-full">Один блок <code>try</code> может бросить исключения разных классов, и для каждого пишут свою ветвь: например, <code>except ValueError:</code> для неверного числа и <code>except ZeroDivisionError:</code> для деления на ноль.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 7. Порядок ветвей</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">order.py</span><pre><code><span class="ln"><span class="tok-kw">try</span>:</span>
+<span class="ln">    <span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"missing.txt"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">        <span class="tok-builtin">print</span>(f.read())</span>
+<span class="ln"><span class="tok-kw">except</span> <span class="tok-builtin">OSError</span>:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-str">"OSError"</span>)  <span class="tok-out"># → OSError</span></span>
+<span class="ln"><span class="tok-kw">except</span> <span class="tok-builtin">FileNotFoundError</span>:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-str">"FileNotFoundError"</span>)</span></code></pre></div>
+            <div class="output-block predict"><span class="output-label">Вывод</span><pre>OSError</pre></div>
+          </div>
+          <div class="analysis"><p>Файла нет, бросается <code>FileNotFoundError</code>. Первая ветвь ловит <code>OSError</code>, а <code>FileNotFoundError</code> его разновидность, поэтому подходит уже она. Вторая ветвь здесь никогда не выполнится.</p></div>
+        </article>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Поменяйте ветви местами: сначала <code>except FileNotFoundError:</code>, затем <code>except OSError:</code>, и запустите: программа должна напечатать <code>FileNotFoundError</code>.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">order.py</span><pre><code><span class="ln"><span class="tok-kw">try</span>:</span>
+<span class="ln">    <span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"missing.txt"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">        <span class="tok-builtin">print</span>(f.read())</span>
+<span class="ln"><span class="tok-kw">except</span> <span class="tok-builtin">OSError</span>:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-str">"OSError"</span>)  <span class="tok-out"># → OSError</span></span>
+<span class="ln"><span class="tok-kw">except</span> <span class="tok-builtin">FileNotFoundError</span>:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-str">"FileNotFoundError"</span>)</span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>OSError</pre></div>
+          </div>
+        </div>
+
+        <div class="step step-task">Задача</div>
+        <div class="level-tabs ex-variants" id="ex-1" data-exercise="ex-1">
+          <div class="tabs-list" role="tablist" aria-label="Уровень упражнения">
+            <button class="tab" type="button" role="tab" id="ex-1-tab-basic" aria-controls="ex-1-basic" data-level="basic" data-task="t9_04_1_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-medium" aria-controls="ex-1-medium" data-level="medium" data-task="t9_04_1_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-advanced" aria-controls="ex-1-advanced" data-level="advanced" data-task="t9_04_1_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-1-basic" role="tabpanel" aria-labelledby="ex-1-tab-basic">
+            <div class="panel-head"><p class="panel-note">Повторить разобранное в примере.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="basic"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-basic-task" data-level="exercise" data-variant="basic">
+              <h3>Упражнение 9.4.1. Файл может не найтись</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает через <code>input()</code> имя файла FASTA и печатает число записей в нем. Файл открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8"</code>. Если файла с таким именем нет, программа не должна останавливаться ошибкой: перехватите исключение ветвью <code>except FileNotFoundError:</code> и напечатайте <code>нет файла:</code> и имя через пробел.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: имя файла. Если файл есть, в нем от 0 до 100 записей FASTA; в начале каждого заголовка знак <code>&gt;</code>.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое число или строка <code>нет файла: имя</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">reads.fasta<br>=== reads.fasta ===<br>&gt;a<br>AC<br>&gt;b<br>GT</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">2</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В первом примере файл <code>reads.fasta</code> есть, в нем два заголовка. Во втором примере имя <code>read.fasta</code> набрано без буквы s, такого файла в папке нет.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>reads.fasta
+=== reads.fasta ===
+&gt;a
+AC
+&gt;b
+GT</pre></td><td><pre>2</pre></td></tr>
+                <tr><td><pre>read.fasta
+=== reads.fasta ===
+&gt;a
+AC</pre></td><td><pre>нет файла: read.fasta</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Имя файла программе часто передает человек, и в имени бывает опечатка. Программа не должна падать с трассировкой: она перехватывает <code>FileNotFoundError</code> и сообщает, какой файл не нашелся. Блок <code>try</code> держат коротким: в нем только открытие и чтение.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовый файл с последовательностями: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Заголовок FASTA</strong> — строка, которая начинается со знака <code>&gt;</code>; сразу за знаком стоит идентификатор записи.</li>
+                  <li><strong>Запись FASTA</strong> — заголовок вместе со строками последовательности под ним, до следующего заголовка или конца файла.</li>
+                  <li><strong>Исключение</strong> — сигнал об ошибке во время работы программы; его перехватывают ветвью <code>except</code>, иначе программа останавливается.</li>
+                  <li><strong>Файловый объект</strong> — то, что возвращает <code>open()</code>: через него читают и пишут файл.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Исключение бросает <code>open()</code>, если файла нет. В <code>try</code> держите только открытие и чтение, а подсчет записей поставьте туда, где файл точно прочитан.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>В блок <code>try</code> поставьте только открытие и чтение файла.</li><li>Подсчет записей поставьте в ветвь <code>else</code>: она выполняется, только если файл прочитан.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно то, что стоит в колонке «Вывод».</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_04_1_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки, введите строки над первой строкой «=== имя ===», нажимая Enter после каждой, и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-medium" role="tabpanel" aria-labelledby="ex-1-tab-medium">
+            <div class="panel-head"><p class="panel-note">Применить самостоятельно.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="medium"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-medium-task" data-level="exercise" data-variant="medium">
+              <h3>Упражнение 9.4.1. Длины с ошибками</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает таблицу TSV <code>lengths.tsv</code> со столбцами <code>id</code> и <code>length</code>. Таблицу открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументами <code>newline=""</code> и <code>encoding="utf-8"</code>, строки разбирайте функцией <code>csv.reader()</code> с разделителем <code>"\t"</code>. Таблицу заполняли вручную, и в столбце <code>length</code> встречаются не числа: <code>17a</code>, <code>3.5</code>, пустое поле. Превращайте длину функцией <code>int()</code> и перехватывайте ошибку ветвью <code>except ValueError:</code>. Выведите через пробел сумму верных длин и число строк с ошибкой.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Файл <code>lengths.tsv</code>: строка заголовка и от 1 до 100 строк; в каждой строке два поля через табуляцию. Через <code>input()</code> ничего не вводится.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Два целых числа через пробел.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">=== lengths.tsv ===<br>id	length<br>a	17<br>b	17a<br>c	13</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">30 1</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Длины 17 и 13 верные, их сумма 30. Поле <code>17a</code> функция <code>int()</code> не превращает в число и бросает <code>ValueError</code>: одна строка с ошибкой.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>=== lengths.tsv ===
+id	length
+a	17
+b	17a
+c	13</pre></td><td><pre>30 1</pre></td></tr>
+                <tr><td><pre>=== lengths.tsv ===
+id	length
+x	5
+y	6</pre></td><td><pre>11 0</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Таблицы, которые заполняют вручную, почти всегда содержат опечатки. Одна неверная строка не должна останавливать подсчет: ошибку перехватывают для каждой строки отдельно и считают, сколько таких строк.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Исключение</strong> — сигнал об ошибке во время работы программы; его перехватывают ветвью <code>except</code>, иначе программа останавливается.</li>
+                  <li><strong>TSV</strong> — таблица в текстовом файле, где значения в строке разделены табуляцией <code>\t</code>.</li>
+                  <li><strong>Строка таблицы</strong> — одна строка файла таблицы; <code>csv.reader()</code> отдает ее списком полей, и все поля приходят строками.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Ошибка в одной строке не должна прерывать разбор остальных, поэтому перехват стоит внутри цикла, вокруг одного <code>int()</code>.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Блок <code>try</code> стоит внутри цикла: так ошибка в одной строке не прерывает разбор остальных.</li><li>Сложение поставьте в ветвь <code>else</code>.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно то, что стоит в колонке «Вывод».</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_04_1_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-advanced" role="tabpanel" aria-labelledby="ex-1-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Нужно придумать, как применить изученное.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="advanced"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-advanced-task" data-level="exercise" data-variant="advanced">
+              <h3>Упражнение 9.4.1. Несколько таблиц</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает через <code>input()</code> имена таблиц TSV через пробел. У каждой таблицы два столбца, <code>id</code> и <code>length</code>, и в столбце <code>length</code> бывают не числа. Таблицу открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументами <code>newline=""</code> и <code>encoding="utf-8"</code>, строки разбирайте функцией <code>csv.reader()</code> с разделителем <code>"\t"</code>. Для каждого имени в порядке ввода выведите строку <code>имя: сумма S, ошибок B</code>, где S означает сумму верных длин этой таблицы, а B число строк, где <code>int()</code> бросил <code>ValueError</code>. Если таблицы нет, выведите <code>имя: нет файла</code> и переходите к следующей. Последней строкой выведите <code>итого: </code> и сумму верных длин всех найденных таблиц. Перехватывайте ветвями <code>except FileNotFoundError:</code> и <code>except ValueError:</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: от 1 до 10 имен файлов через пробел, имена могут повторяться. Каждая найденная таблица: строка заголовка и от 0 до 100 строк по два поля через табуляцию.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>По строке на каждое имя и строка <code>итого: N</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">a.tsv b.tsv c.tsv<br>=== a.tsv ===<br>id	length<br>p	10<br>q	x<br>r	5<br>=== c.tsv ===<br>id	length<br>s	20</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">a.tsv: сумма 15, ошибок 1<br>b.tsv: нет файла<br>c.tsv: сумма 20, ошибок 0<br>итого: 35</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В <code>a.tsv</code> верные длины 10 и 5, поле <code>x</code> не число: сумма 15, ошибок 1. Таблицы <code>b.tsv</code> в папке нет. В <code>c.tsv</code> одна длина 20. Итого 15 + 20 = 35.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>a.tsv b.tsv c.tsv
+=== a.tsv ===
+id	length
+p	10
+q	x
+r	5
+=== c.tsv ===
+id	length
+s	20</pre></td><td><pre>a.tsv: сумма 15, ошибок 1
+b.tsv: нет файла
+c.tsv: сумма 20, ошибок 0
+итого: 35</pre></td></tr>
+                <tr><td><pre>one.tsv
+=== one.tsv ===
+id	length
+k	7
+m	8</pre></td><td><pre>one.tsv: сумма 15, ошибок 0
+итого: 15</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Обработка набора файлов не должна обрываться на первом же отсутствующем файле или неверной строке: каждый файл и каждую строку проверяют в своем блоке <code>try</code>, а программа сообщает обо всех найденных проблемах сразу.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Исключение</strong> — сигнал об ошибке во время работы программы; его перехватывают ветвью <code>except</code>, иначе программа останавливается.</li>
+                  <li><strong>TSV</strong> — таблица в текстовом файле, где значения в строке разделены табуляцией <code>\t</code>.</li>
+                  <li><strong>Строка таблицы</strong> — одна строка файла таблицы; <code>csv.reader()</code> отдает ее списком полей, и все поля приходят строками.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Здесь два уровня ошибок: таблицы может не быть, а в ней может быть плохая строка. Каждому уровню свой <code>try</code>: внешний вокруг открытия таблицы, внутренний вокруг превращения в число.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Внешний <code>try</code> охватывает только открытие и чтение таблицы, внутренний только <code>int()</code>.</li><li>Строки ответа соберите в список и напечатайте одним <code>print()</code>, склеив их методом <code>join()</code> через перевод строки.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно то, что стоит в колонке «Вывод».</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_04_1_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки, введите строки над первой строкой «=== имя ===», нажимая Enter после каждой, и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="step step-star">Задача со звездочкой</div>
+        <p class="star-intro">Необязательная задача, в зачет не входит. За решение дается дополнительный опыт в игровом режиме.</p>
+        <div class="level-tabs star-variants" id="ex-star" data-star="ex-star">
+          <div class="tabs-list" role="tablist" aria-label="Уровень задачи со звездочкой">
+            <button class="tab" type="button" role="tab" id="ex-star-tab-basic" aria-controls="ex-star-basic" data-level="basic" data-task="t9_04_star_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-medium" aria-controls="ex-star-medium" data-level="medium" data-task="t9_04_star_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-advanced" aria-controls="ex-star-advanced" data-level="advanced" data-task="t9_04_star_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-star-basic" role="tabpanel" aria-labelledby="ex-star-tab-basic">
+            <div class="panel-head"><p class="panel-note">Сложнее базового упражнения.</p></div>
+            <article class="task task-star" id="ex-star-basic-task" data-level="star" data-variant="basic">
+              <h3>Задача со звездочкой 9.4. Числа среди слов</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает через <code>input()</code> строку со значениями через пробел. Выведите через пробел сумму значений, которые функция <code>int()</code> превращает в целое число, и число остальных значений. Ошибку <code>int()</code> перехватывайте ветвью <code>except ValueError:</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: от 1 до 100 значений через пробел.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Два целых числа через пробел.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">12 abc -3 4.5</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">9 2</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Значения <code>12</code> и <code>-3</code> целые, их сумма 9. Значения <code>abc</code> и <code>4.5</code> функция <code>int()</code> не превращает в целое: таких два.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>12 abc -3 4.5</pre></td><td><pre>9 2</pre></td></tr>
+                <tr><td><pre>7</pre></td><td><pre>7 0</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Проверить, число ли в строке, проще всего попыткой превращения: <code>int()</code> либо вернет число, либо бросит <code>ValueError</code>. Так проверяют и знак минус, и пробелы, которые трудно учесть условиями.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Исключение</strong> — сигнал об ошибке во время работы программы; его перехватывают ветвью <code>except</code>, иначе программа останавливается.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Отличить число от слова проще всего, попробовав превратить значение функцией <code>int()</code>: неудачная попытка бросает <code>ValueError</code>, и это значение идет в счет остальных.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li><code>int("-3")</code> дает -3, а <code>int("4.5")</code> бросает <code>ValueError</code>.</li><li>Сверьтесь с примером: для ввода <code>12 abc -3 4.5</code> программа печатает <code>9 2</code>.</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_04_star_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-medium" role="tabpanel" aria-labelledby="ex-star-tab-medium">
+            <div class="panel-head"><p class="panel-note">Сложнее среднего упражнения.</p></div>
+            <article class="task task-star" id="ex-star-medium-task" data-level="star" data-variant="medium">
+              <h3>Задача со звездочкой 9.4. Запасной файл</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает через <code>input()</code> два имени файла FASTA: основное и запасное. Откройте основной файл; если его нет, откройте запасной. Файл открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8"</code>. Выведите имя открытого файла, двоеточие и через пробел число записей в нем. Если нет ни одного из файлов, выведите <code>нет файлов</code>. Отсутствие файла перехватывайте ветвью <code>except FileNotFoundError:</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Две строки: имена основного и запасного файлов. Записи FASTA в файлах начинаются с заголовка со знаком <code>&gt;</code> в начале строки.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Строка <code>имя: N</code> или <code>нет файлов</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">new.fasta<br>old.fasta<br>=== old.fasta ===<br>&gt;a<br>A<br>&gt;b<br>C</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">old.fasta: 2</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Основного <code>new.fasta</code> нет, поэтому открыт запасной <code>old.fasta</code>, в нем две записи.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>new.fasta
+old.fasta
+=== old.fasta ===
+&gt;a
+A
+&gt;b
+C</pre></td><td><pre>old.fasta: 2</pre></td></tr>
+                <tr><td><pre>main.fa
+spare.fa
+=== main.fa ===
+&gt;x
+G
+=== spare.fa ===
+&gt;y
+T
+&gt;z
+A</pre></td><td><pre>main.fa: 1</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Запасной вариант на случай ошибки делают вложенным блоком <code>try</code> внутри ветви <code>except</code>: второй файл пробуют открыть, только если первый не открылся.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовый файл с последовательностями: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Заголовок FASTA</strong> — строка, которая начинается со знака <code>&gt;</code>; сразу за знаком стоит идентификатор записи.</li>
+                  <li><strong>Запись FASTA</strong> — заголовок вместе со строками последовательности под ним, до следующего заголовка или конца файла.</li>
+                  <li><strong>Исключение</strong> — сигнал об ошибке во время работы программы; его перехватывают ветвью <code>except</code>, иначе программа останавливается.</li>
+                  <li><strong>Файловый объект</strong> — то, что возвращает <code>open()</code>: через него читают и пишут файл.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Запасной файл открывают только тогда, когда основного нет, то есть в ветви, которая перехватила отсутствие основного. Второе открытие тоже может не удаться, поэтому у него свой <code>try</code>.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Внутри ветви <code>except FileNotFoundError:</code> поставьте второй блок <code>try</code> для запасного файла.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно то, что стоит в колонке «Вывод».</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_04_star_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки, введите строки над первой строкой «=== имя ===», нажимая Enter после каждой, и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-advanced" role="tabpanel" aria-labelledby="ex-star-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Сложнее продвинутого упражнения.</p></div>
+            <article class="task task-star" id="ex-star-advanced-task" data-level="star" data-variant="advanced">
+              <h3>Задача со звездочкой 9.4. Дроби с ошибками</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает через <code>input()</code> дроби вида <code>a/b</code> через пробел. Для каждой дроби в порядке ввода выведите на отдельной строке целую часть деления <code>a // b</code>. Если знаменатель равен нулю, выведите <code>деление на ноль</code>; если часть дроби не целое число или в записи не ровно одна черта, выведите <code>не число</code>. Перехватывайте ветвями <code>except ZeroDivisionError:</code> и <code>except ValueError:</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: от 1 до 20 записей через пробел.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>По строке на каждую запись.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">7/2 5/0 x/3 1/2/3</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">3<br>деление на ноль<br>не число<br>не число</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note"><code>7/2</code> дает 3. В <code>5/0</code> знаменатель ноль. В <code>x/3</code> числитель не число. В <code>1/2/3</code> две черты: распаковка в две переменные бросает <code>ValueError</code>.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>7/2 5/0 x/3 1/2/3</pre></td><td><pre>3
+деление на ноль
+не число
+не число</pre></td></tr>
+                <tr><td><pre>10/5</pre></td><td><pre>2</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Одна инструкция может бросить исключения разных типов, и для каждого пишут свою ветвь <code>except</code>. Распаковка <code>top, bottom = pair.split("/")</code> бросает <code>ValueError</code>, если частей не две: эту ошибку ловит та же ветвь, что и ошибку <code>int()</code>.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Исключение</strong> — сигнал об ошибке во время работы программы; его перехватывают ветвью <code>except</code>, иначе программа останавливается.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Каждая дробь проверяется отдельно, поэтому <code>try</code> стоит внутри цикла. Деление на ноль и плохое число дают разные исключения, у каждого своя ветвь <code>except</code> и свое сообщение.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Ветви <code>except</code> проверяются сверху вниз; эти два класса не вложены друг в друга, поэтому порядок здесь не важен.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно его вывод.</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_04_star_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="then">
+        <h2 class="block-title"><span class="i i-upload" aria-hidden="true"></span>Сдача работы</h2>
+        <ol class="submit-steps">
+          <li>В папке <code>projects_9</code> создайте папку <code>t9_04</code> и сохраните в нее решения упражнений этой страницы для своего уровня: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t9_04_1_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t9_04_1_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t9_04_1_advanced.py</code>.</span></li>
+          <li>Задача со звездочкой необязательная и в зачет не входит. Если вы ее решили, сохраните решение в ту же папку: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t9_04_star_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t9_04_star_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t9_04_star_advanced.py</code>.</span></li>
+          <li>Загрузите папку <code>t9_04</code> в свой репозиторий внутрь папки <code>projects_9</code> и отправьте изменения до срока. Итоговая проверка добавляет закрытые тесты, которых нет на странице: программа должна правильно работать на любых допустимых входных данных, а не только на примерах.</li>
+        </ol>
+        <p class="submit-choose">Нажмите «Выбрать уровень» в верхней панели и выберите уровень, согласованный с преподавателем: здесь останутся только имена файлов вашего уровня и появится структура папок.</p>
+        <p class="submit-tree-title">Итоговая структура папок должна выглядеть так (вместо <code>prokhorova_vp</code> имя вашей личной папки):</p>
+<pre class="tree" data-level="basic">prokhorova_vp/
+└── projects_9/
+    └── t9_04/
+        └── t9_04_1_basic.py</pre>
+<pre class="tree" data-level="medium">prokhorova_vp/
+└── projects_9/
+    └── t9_04/
+        └── t9_04_1_medium.py</pre>
+<pre class="tree" data-level="advanced">prokhorova_vp/
+└── projects_9/
+    └── t9_04/
+        └── t9_04_1_advanced.py</pre>
+      </section>
+      <nav class="pager pager-cards" aria-label="Переход между страницами">
+        <a class="pcard pcard-prev" href="t9_03.html"><span class="pcard-dir">← Назад</span><span class="pcard-title">03 CSV и TSV</span></a>
+        <a class="pcard pcard-next" href="t9_05.html"><span class="pcard-dir">Дальше →</span><span class="pcard-title">05 <code>raise</code> и <code>FastaError</code></span></a>
+      </nav>
+    </main>
+    </div>
+    <footer class="site-footer">
+      <p>Материалы учебного курса «Язык программирования Python».</p>
+      <p>Академический университет им.&nbsp;Ж.&nbsp;И.&nbsp;Алферова</p>
+      <p>Санкт-Петербург, 2026</p>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

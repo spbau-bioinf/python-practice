@@ -256,12 +256,16 @@ False</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте два числа: <code>mass1 = float(input())</code> и <code>mass2 = float(input())</code>.</li>
-                  <li>Подключите модуль: <code>import math</code>.</li>
-                  <li>Сравните с допуском по умолчанию: <code>math.isclose(mass1, mass2)</code>.</li>
-                  <li>Выведите результат: <code>print(math.isclose(mass1, mass2))</code>.</li>
-                </ol>
+                <p class="hint-idea">Вещественные числа после вычислений почти никогда не совпадают точно, поэтому их сравнивают с допуском. Это делает функция <code>math.isclose()</code> из модуля <code>math</code>.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте два числа: <code>mass1 = float(input())</code> и <code>mass2 = float(input())</code>.</li>
+                      <li>Подключите модуль: <code>import math</code>.</li>
+                      <li>Сравните с допуском по умолчанию: <code>math.isclose(mass1, mass2)</code>.</li>
+                      <li>Выведите результат: <code>print(math.isclose(mass1, mass2))</code>.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_07_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -329,12 +333,16 @@ False</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте три числа: <code>measured = float(input())</code>, <code>nominal = float(input())</code>, <code>percent = float(input())</code>.</li>
-                  <li>Переведите проценты в долю: <code>percent / 100</code>.</li>
-                  <li>В вызове <code>math.isclose</code> передайте долю параметром <code>rel_tol</code>: <code>rel_tol=percent / 100</code>.</li>
-                  <li>Сверьтесь с примером: 0.998 отличается от 1.0 на 0.2 %, это меньше 0.5 %.</li>
-                </ol>
+                <p class="hint-idea">Допуск в процентах задает относительный допуск, параметр <code>rel_tol</code> функции <code>math.isclose()</code>. Он задается долей, а не процентами.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Подключите модуль <code>math</code> и прочитайте три вещественных числа.</li>
+                      <li>Переведите проценты в долю делением на 100.</li>
+                      <li>Передайте долю в <code>math.isclose()</code> параметром <code>rel_tol</code> и выведите результат.</li>
+                      <li>Сверьтесь с примером: 0.998 отличается от 1.0 на 0.2 %, это меньше 0.5 %, ответ True.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_07_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -404,12 +412,16 @@ False</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте четыре числа: <code>measured</code>, <code>nominal</code>, <code>percent</code> и <code>floor</code> через <code>float(input())</code>.</li>
-                  <li>Относительный допуск: <code>rel_tol=percent / 100</code>.</li>
-                  <li>Абсолютный порог: <code>abs_tol=floor</code>.</li>
-                  <li>Совпадение наступает при выполнении любого из двух условий, поэтому достаточно одного вызова <code>math.isclose</code> с параметрами <code>rel_tol=percent / 100</code> и <code>abs_tol=floor</code>.</li>
-                </ol>
+                <p class="hint-idea">У <code>math.isclose()</code> два допуска: относительный и абсолютный. Числа считаются близкими, если выполнен любой из них, поэтому оба условия задачи помещаются в один вызов.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Подключите модуль <code>math</code> и прочитайте четыре вещественных числа.</li>
+                      <li>Относительный допуск задайте параметром <code>rel_tol</code>: проценты, переведенные в долю.</li>
+                      <li>Абсолютный порог передайте параметром <code>abs_tol</code>.</li>
+                      <li>Выведите результат одного вызова <code>math.isclose()</code> с обоими параметрами.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_07_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -504,12 +516,16 @@ True</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте число: <code>value = float(input())</code>.</li>
-                  <li>Подключите модуль: <code>import math</code>.</li>
-                  <li>Абсолютный допуск задают параметром <code>abs_tol=1e-9</code>.</li>
-                  <li>Сравните с нулем: <code>math.isclose(value, 0.0, abs_tol=1e-9)</code>.</li>
-                </ol>
+                <p class="hint-idea">Около нуля относительный допуск бесполезен: от нуля любое число отличается «на 100 %». Для сравнения с нулем задают абсолютный допуск.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте число: <code>value = float(input())</code>.</li>
+                      <li>Подключите модуль: <code>import math</code>.</li>
+                      <li>Абсолютный допуск задают параметром <code>abs_tol=1e-9</code>.</li>
+                      <li>Сравните с нулем: <code>math.isclose(value, 0.0, abs_tol=1e-9)</code>.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_07_2_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -576,12 +592,16 @@ True</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте три числа: <code>total = float(input())</code>, <code>part1 = float(input())</code>, <code>part2 = float(input())</code>.</li>
-                  <li>Остаток — это <code>total − part1 − part2</code>.</li>
-                  <li>Сравните остаток <code>total - part1 - part2</code> с нулем: <code>math.isclose(..., abs_tol=1e-9)</code>.</li>
-                  <li>Сверьтесь с примером: 0.7 + 0.3 в компьютере дает не точно 1.0, но проверка возвращает True.</li>
-                </ol>
+                <p class="hint-idea">Раствор разлит без остатка, если остаток равен нулю. Посчитайте остаток и сравните его с нулем так же, как в базовом варианте: с абсолютным допуском.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Подключите модуль <code>math</code> и прочитайте три вещественных числа.</li>
+                      <li>Найдите остаток: из общего объема вычтите обе части.</li>
+                      <li>Сравните остаток с нулем функцией <code>math.isclose()</code> с абсолютным допуском 10<sup>−9</sup> и выведите результат.</li>
+                      <li>Сверьтесь с примером: 0.7 + 0.3 в компьютере дает не точно 1.0, но проверка возвращает True.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_07_2_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -651,12 +671,16 @@ True</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте четыре значения: <code>initial_concentration = float(input())</code>, затем целые <code>dilution = int(input())</code> и <code>steps = int(input())</code>, затем <code>target = float(input())</code>.</li>
-                  <li>Концентрация после разведения: <code>initial_concentration</code>, деленная на <code>dilution ** steps</code>.</li>
-                  <li>Относительный допуск 0,0001 % — это доля <code>1e-6</code>.</li>
-                  <li>Сравните концентрацию с <code>target</code> вызовом <code>math.isclose(..., rel_tol=1e-6)</code>.</li>
-                </ol>
+                <p class="hint-idea">Каждое разведение делит концентрацию на <code>dilution</code>, значит, после <code>steps</code> разведений она делится на <code>dilution</code> в степени <code>steps</code>. Допуск «от большего из двух значений» и есть относительный допуск <code>math.isclose()</code>.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Подключите модуль <code>math</code>; прочитайте начальную концентрацию, кратность и число разведений, затем ожидаемую концентрацию.</li>
+                      <li>Найдите концентрацию после разведения: начальную разделите на кратность в степени числа разведений (оператор <code>**</code>).</li>
+                      <li>Переведите допуск 0,0001 % в долю.</li>
+                      <li>Сравните результат с ожидаемым значением функцией <code>math.isclose()</code> с этим относительным допуском.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_07_2_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -729,12 +753,16 @@ True</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте три числа: <code>nominal = float(input())</code>, <code>measured = float(input())</code>, <code>tol = float(input())</code>.</li>
-                  <li>Переведите граммы в миллиграммы: <code>nominal * 1000</code>.</li>
-                  <li>Переведите протокол в граммы: <code>nominal * 1000</code>, затем сравните с показанием: <code>math.isclose(..., abs_tol=tol)</code>.</li>
-                  <li>Сверьтесь с примером: 251 мг отличается от 250 мг на 1 мг, это меньше допуска 2 мг.</li>
-                </ol>
+                <p class="hint-idea">Сравнивать можно только величины в одних единицах. Переведите протокольную навеску в миллиграммы и сравните с показанием весов с абсолютным допуском.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте три числа: <code>nominal = float(input())</code>, <code>measured = float(input())</code>, <code>tol = float(input())</code>.</li>
+                      <li>Переведите граммы в миллиграммы: <code>nominal * 1000</code>.</li>
+                      <li>Переведите протокол в граммы: <code>nominal * 1000</code>, затем сравните с показанием: <code>math.isclose(..., abs_tol=tol)</code>.</li>
+                      <li>Сверьтесь с примером: 251 мг отличается от 250 мг на 1 мг, это меньше допуска 2 мг.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_07_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -802,12 +830,16 @@ True</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте три числа: <code>measured = float(input())</code>, <code>nominal = float(input())</code>, <code>percent = float(input())</code>.</li>
-                  <li>Допуск считается от номинала: <code>nominal * percent / 100</code>.</li>
-                  <li>Чтобы допуск был только абсолютным, относительный обнуляют: <code>rel_tol=0.0</code>, а абсолютный задают как <code>abs_tol=nominal * percent / 100</code>.</li>
-                  <li>Проверьте на примере: 210.5 отличается от 200 на 10.5, а допуск 10, поэтому False.</li>
-                </ol>
+                <p class="hint-idea">Параметр <code>rel_tol</code> считает допуск от большего из двух чисел, а в задаче допуск считается от номинала. Посчитайте допуск сами и передайте его как абсолютный, отключив относительный.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Подключите модуль <code>math</code> и прочитайте три вещественных числа.</li>
+                      <li>Найдите допуск в единицах объема: заданный процент от номинала.</li>
+                      <li>Вызовите <code>math.isclose()</code> с нулевым относительным допуском <code>rel_tol</code> и найденным абсолютным <code>abs_tol</code>.</li>
+                      <li>Сверьтесь с примером: 210.5 отличается от 200 на 10.5, а допуск 10, поэтому False.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_07_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -877,13 +909,16 @@ True</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте четыре числа: <code>measured</code>, <code>nominal</code>, <code>percent</code> и <code>floor</code> через <code>float(input())</code>.</li>
-                  <li>Модуль эталонной температуры: <code>abs(nominal)</code>.</li>
-                  <li>Допуск: <code>abs(nominal) * percent / 100 + floor</code>.</li>
-                  <li>Сравните с обнуленным относительным допуском: <code>rel_tol=0.0</code>, а абсолютный — <code>abs(nominal) * percent / 100</code> плюс <code>floor</code>.</li>
-                  <li>Сверьтесь с примером: при −80 и 0.5 % допуск 0.4 + 0.1 = 0.5, разница 0.45 — термометр исправен.</li>
-                </ol>
+                <p class="hint-idea">Допуск здесь целиком абсолютный: процент берется от модуля эталонной температуры, к нему прибавляется постоянная часть. Посчитайте его и передайте в <code>math.isclose()</code> как абсолютный.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Подключите модуль <code>math</code> и прочитайте четыре вещественных числа.</li>
+                      <li>Найдите допуск: процент от модуля эталонной температуры (функция <code>abs()</code>) плюс постоянная часть.</li>
+                      <li>Вызовите <code>math.isclose()</code> с нулевым относительным допуском и найденным абсолютным.</li>
+                      <li>Сверьтесь с примером: при −80 и 0.5 % допуск 0.4 + 0.1 = 0.5, разница 0.45, термометр исправен.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_07_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

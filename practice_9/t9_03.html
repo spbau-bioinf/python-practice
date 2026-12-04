@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ru" data-theory-default="full" data-theory="full" data-home="../index.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>CSV и TSV. Практика 9. Python</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="../site-config.js"></script>
+  <script src="theme.js"></script>
+  <script src="data/practice.js"></script>
+  <script src="data/t9_03.js"></script>
+  <script src="checker.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+<div class="site">
+  <aside class="sidebar">
+    <p class="sidebar-title">Python · Практика 9</p>
+    <nav aria-label="Страницы практики">
+      <ul class="menu">
+        <li><a href="t9_00.html"><span class="menu-title"><span class="menu-code">00</span><span class="menu-name">Обзор практики</span></span></a></li>
+        <li class="menu-sub"><a href="t9_01.html"><span class="menu-title"><span class="menu-code">01</span><span class="menu-name">Чтение файла</span></span></a></li>
+        <li class="menu-sub"><a href="t9_02.html"><span class="menu-title"><span class="menu-code">02</span><span class="menu-name">Запись файла</span></span></a></li>
+        <li class="menu-sub"><a class="current" aria-current="page" href="t9_03.html"><span class="menu-title"><span class="menu-code">03</span><span class="menu-name">CSV и TSV</span></span></a><ul class="menu-anchors" aria-label="Разделы и упражнения страницы"><li class="anc-group">Разделы</li><li><a href="#s1" data-section="s1"><span class="anc-num">1.</span> <span class="anc-text">Чтение таблицы модулем <code>csv</code></span></a></li><li><a href="#s2" data-section="s2"><span class="anc-num">2.</span> <span class="anc-text">Запись таблицы</span></a></li><li class="anc-group">Упражнения</li><li><a class="anc-ex" href="#ex-1" data-ex-link="ex-1"><svg class="anc-ex-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="nb-cover nb-stroke" d="M1.2 8.6v12.2c3.8-.9 7.3-.4 10.8 1.4 3.5-1.8 7-2.3 10.8-1.4V8.6z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M3.4 5.3c3-.8 6-.3 8.6 1.5v12.3c-2.6-1.7-5.6-2.2-8.6-1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M12 6.8c2.6-1.8 5.6-2.3 8.6-1.5v12.4c-3-.8-6-.3-8.6 1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-line" d="M5.3 8.6h1.5M7.9 8.8h2.1M5.3 11h4.7M5.3 13.4h1.6M7.9 13.6h2.1" stroke-width="1.1" stroke-linecap="round" fill="none"/><path class="nb-pencil nb-stroke" d="M14.7 14.2l4.4-7.7 1.8 1-4.4 7.7z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-eraser nb-stroke" d="M19.1 6.5l.8-1.3a1.05 1.05 0 0 1 1.8 1l-.8 1.3z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-tip nb-stroke" d="M14.7 14.2l-.3 2.2 2.1-1.2z" stroke-width="1" stroke-linejoin="round"/></svg><span class="anc-ex-text"><span class="anc-ex-num">9.3.1</span> <span class="anc-ex-title" data-variant="basic">Сумма длин</span><span class="anc-ex-title" data-variant="medium">Отчет о GC-составе</span><span class="anc-ex-title" data-variant="advanced">Длинные гены из CSV</span></span></a></li><li><a class="anc-star" href="#ex-star" data-ex-link="ex-star"><span class="anc-star-ic" aria-hidden="true">★</span><span class="anc-ex-text"><span class="anc-ex-num">9.3</span> <span class="anc-ex-title" data-variant="basic">Столбец по имени</span><span class="anc-ex-title" data-variant="medium">Средняя длина по видам</span><span class="anc-ex-title" data-variant="advanced">Объединение двух таблиц</span></span></a></li></ul></li>
+        <li class="menu-sub"><a href="t9_04.html"><span class="menu-title"><span class="menu-code">04</span><span class="menu-name">Исключения</span></span></a></li>
+        <li class="menu-sub"><a href="t9_05.html"><span class="menu-title"><span class="menu-code">05</span><span class="menu-name"><code>raise</code> и <code>FastaError</code></span></span></a></li>
+        <li class="menu-sub"><a href="t9_06.html"><span class="menu-title"><span class="menu-code">06</span><span class="menu-name">Отладка, журнал</span></span></a></li>
+        <li class="menu-sub"><a href="t9_07.html"><span class="menu-title"><span class="menu-code">07</span><span class="menu-name">Проверка данных</span></span></a></li>
+        <li class="menu-sub"><a href="t9_08.html"><span class="menu-title"><span class="menu-code">08</span><span class="menu-name">Вся программа</span></span></a></li>
+      </ul>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="page-header">
+      <span class="page-number" aria-hidden="true">03</span>
+      <p class="page-path"><span>Практика 9</span><span class="page-path-sep" aria-hidden="true">›</span><span>Файлы и исключения</span></p>
+      <h1>CSV и TSV</h1>
+      <p class="page-meta"><span class="page-time" title="Время на страницу"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>30 минут</span><span class="page-author" title="Автор"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1-4 4-5.8 7.5-5.8s6.5 1.8 7.5 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ерофеев&nbsp;А.&nbsp;И.</span></p>
+    </header>
+    <div class="page-body">
+    <main class="content">
+
+      <p class="goal-line"><span class="i i-target" aria-hidden="true"></span>Читать и записывать таблицы CSV и TSV модулем <code>csv</code>, открывать файл таблицы с <code>newline=""</code> и превращать поля-числа функцией <code>int()</code>.</p>
+
+      <section class="subsection" id="s1">
+        <h2>1. Чтение таблицы модулем <code>csv</code></h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>Таблицу удобно хранить в текстовом файле: строка таблицы&nbsp;— строка файла, значения в ней разделены особым символом.</p>
+        <p class="definition"><span class="term">CSV</span> (comma-separated values)&nbsp;— таблица в текстовом файле, где значения разделены запятой.</p>
+        <p class="definition"><span class="term">TSV</span> (tab-separated values)&nbsp;— такая же таблица, где значения разделены табуляцией <code>\t</code>.</p>
+        <div class="table-wrap"><table class="data"><thead><tr><th></th><th>CSV</th><th>TSV</th></tr></thead><tbody><tr><td>разделитель полей</td><td>запятая <code>,</code></td><td>табуляция <code>\t</code></td></tr><tr><td>запятая внутри поля</td><td>поле в двойных кавычках</td><td>без кавычек</td></tr><tr><td>табуляция внутри поля</td><td>можно</td><td>нельзя</td></tr></tbody></table></div>
+        <p class="rule">Поле с запятой CSV берет в двойные кавычки: <code>seq1,"insulin, chain A",21</code>. Кавычка внутри такого поля записывается дважды: <code>"so-called ""heavy"" chain"</code>. Поэтому строку CSV нельзя резать методом <code>split(",")</code>: он не знает про кавычки и разрежет поле.</p>
+        <p>Модуль <code>csv</code> из стандартной библиотеки знает правила формата. Функция <code>csv.reader(f)</code> получает открытый файл и в цикле отдает каждую строку таблицы списком полей; кавычки вокруг поля модуль снимает. Для TSV ей передают разделитель: <code>csv.reader(f, delimiter="\t")</code>. Вместо файла можно передать и список строк: так удобно проверять разбор на коротком примере, без файла.</p>
+        <p class="rule">Файл таблицы для модуля <code>csv</code> открывают с <code>newline=""</code>: переводы строк разбирает сам модуль. Все поля приходят строками, и число из таблицы превращают функцией <code>int()</code> или <code>float()</code>.</p>
+        <p class="th-full">Аргумент <code>newline=""</code> важен, когда в поле в кавычках стоит перевод строки: без него такое поле прочитается неверно. Так советует документация модуля <code>csv</code>, и в этой практике файлы таблиц всегда открывают с <code>newline=""</code>.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 1. <code>csv.reader()</code> и <code>split()</code></h3>
+          <p>Окно «Ввод и файлы» показывает таблицу <code>genes.csv</code> в папке программы; через <code>input()</code> программа ничего не читает.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">read_csv.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> csv</span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"genes.csv"</span>, newline<span class="tok-op">=</span><span class="tok-str">""</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">    <span class="tok-kw">for</span> row <span class="tok-kw">in</span> csv.reader(f):</span>
+<span class="ln">        <span class="tok-builtin">print</span>(row)</span>
+<span class="ln">line <span class="tok-op">=</span> <span class="tok-str">'seq1,"insulin, chain A",21'</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(line.split(<span class="tok-str">","</span>))  <span class="tok-out"># → ['seq1', '"insulin', ' chain A"', '21']</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre><kbd class="user-input">=== genes.csv ===</kbd>
+<kbd class="user-input">id,description,length</kbd>
+<kbd class="user-input">seq1,"insulin, chain A",21</kbd>
+<kbd class="user-input">seq2,GAPDH,335</kbd>
+['id', 'description', 'length']
+['seq1', 'insulin, chain A', '21']
+['seq2', 'GAPDH', '335']
+['seq1', '"insulin', ' chain A"', '21']</pre></div>
+          </div>
+          <div class="analysis"><p>Цикл в строках 4–5 печатает каждую строку таблицы списком полей. Поле с запятой пришло целиком, <code>'insulin, chain A'</code>, без кавычек. Число 21 пришло строкой <code>'21'</code>. Строки 6–7 режут ту же строку вручную: <code>split(",")</code> дал четыре куска, и кавычки остались внутри.</p></div>
+        </article>
+        <article class="example">
+          <h3>Пример 2. Поля-числа</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">total.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> csv</span>
+<span class="ln"></span>
+<span class="ln">lines <span class="tok-op">=</span> [<span class="tok-str">"seq1\t17"</span>, <span class="tok-str">"seq2\t13"</span>]</span>
+<span class="ln">total <span class="tok-op">=</span> <span class="tok-num">0</span></span>
+<span class="ln"><span class="tok-kw">for</span> name, length <span class="tok-kw">in</span> csv.reader(lines, delimiter<span class="tok-op">=</span><span class="tok-str">"\t"</span>):</span>
+<span class="ln">    total <span class="tok-op">=</span> total <span class="tok-op">+</span> <span class="tok-builtin">int</span>(length)</span>
+<span class="ln"><span class="tok-builtin">print</span>(total)  <span class="tok-out"># → 30</span></span></code></pre></div>
+            <div class="output-block predict"><span class="output-label">Вывод</span><pre>30</pre></div>
+          </div>
+          <div class="analysis"><p>Каждая строка списка дает два поля, и цикл сразу распаковывает их в <code>name</code> и <code>length</code>. Поле <code>length</code> строка, поэтому перед сложением нужен <code>int()</code>: без него сложение <code>0 + '17'</code> остановит программу ошибкой <code>TypeError</code>.</p></div>
+        </article>
+        <div class="mistake">
+          <p class="mistake-caption">Типичная ошибка: строка CSV разрезана по запятым</p>
+          <div class="code-block code-wrong"><span class="code-label">Неверно: split(&quot;,&quot;)</span><pre><code><span class="ln"><span class="tok-kw">for</span> line <span class="tok-kw">in</span> f:</span>
+<span class="ln">    fields <span class="tok-op">=</span> line.strip().split(<span class="tok-str">","</span>)</span></code></pre></div>
+          <div class="code-block code-right"><span class="code-label">Верно</span><pre><code><span class="ln"><span class="tok-kw">for</span> fields <span class="tok-kw">in</span> csv.reader(f):</span>
+<span class="ln">    <span class="tok-builtin">print</span>(fields)</span></code></pre></div>
+          <p>Если в поле нет запятых, <code>split(",")</code> работает, и ошибка не видна. Первое же описание с запятой сдвинет все поля строки: длина окажется в четвертом поле, а не в третьем.</p>
+        </div>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Замените в строке 6 описание <code>insulin, chain A</code> на <code>insulin</code> без запятой и запустите: <code>split(",")</code> теперь даст три поля, но кавычки останутся в поле <code>'"insulin"'</code>.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">read_csv.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> csv</span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"genes.csv"</span>, newline<span class="tok-op">=</span><span class="tok-str">""</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">    <span class="tok-kw">for</span> row <span class="tok-kw">in</span> csv.reader(f):</span>
+<span class="ln">        <span class="tok-builtin">print</span>(row)</span>
+<span class="ln">line <span class="tok-op">=</span> <span class="tok-str">'seq1,"insulin, chain A",21'</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(line.split(<span class="tok-str">","</span>))  <span class="tok-out"># → ['seq1', '"insulin', ' chain A"', '21']</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre><kbd class="user-input">=== genes.csv ===</kbd>
+<kbd class="user-input">id,description,length</kbd>
+<kbd class="user-input">seq1,"insulin, chain A",21</kbd>
+<kbd class="user-input">seq2,GAPDH,335</kbd>
+['id', 'description', 'length']
+['seq1', 'insulin, chain A', '21']
+['seq2', 'GAPDH', '335']
+['seq1', '"insulin', ' chain A"', '21']</pre></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="subsection" id="s2">
+        <h2>2. Запись таблицы</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>Объект <code>csv.writer(f)</code> записывает в открытый файл строки таблицы. Метод <code>writerow()</code> пишет одну строку из списка значений, <code>writerows()</code> пишет список строк.</p>
+        <p class="rule">Файл для записи таблицы открывают с <code>newline=""</code>, как и для чтения, но причина другая: <code>csv.writer()</code> сам заканчивает строку знаками <code>\r\n</code>, и без <code>newline=""</code> в Windows получится <code>\r\r\n</code>, а Excel покажет пустую строку между строками таблицы. Разделитель TSV задают аргументом <code>delimiter="\t"</code>. Числа модуль сам превращает в текст, а поле с разделителем, кавычкой или переводом строки сам берет в кавычки.</p>
+        <p>Объект <code>csv.writer()</code> заканчивает каждую строку парой символов <code>\r\n</code>, как требует стандарт CSV. Проверка и почти все программы считают такую пару обычным переводом строки.</p>
+        <p class="th-full">На лекции объект записи создавали с еще одним аргументом, <code>lineterminator="\n"</code>. Этот аргумент заканчивает строку одним <code>\n</code>: так удобнее программам Linux, которые читают таблицу построчно. Оба способа дают таблицу, которую примет проверка.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 3. Таблица TSV</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">write_tsv.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> csv</span>
+<span class="ln"></span>
+<span class="ln">rows <span class="tok-op">=</span> [[<span class="tok-str">"seq1"</span>, <span class="tok-num">17</span>, <span class="tok-num">0.53</span>], [<span class="tok-str">"seq2"</span>, <span class="tok-num">13</span>, <span class="tok-num">0.38</span>]]</span>
+<span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"report.tsv"</span>, <span class="tok-str">"w"</span>, newline<span class="tok-op">=</span><span class="tok-str">""</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">    writer <span class="tok-op">=</span> csv.writer(f, delimiter<span class="tok-op">=</span><span class="tok-str">"\t"</span>)</span>
+<span class="ln">    writer.writerow([<span class="tok-str">"id"</span>, <span class="tok-str">"length"</span>, <span class="tok-str">"gc"</span>])</span>
+<span class="ln">    writer.writerows(rows)</span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>=== report.tsv ===
+id	length	gc
+seq1	17	0.53
+seq2	13	0.38</pre></div>
+          </div>
+          <div class="analysis"><p>Строки таблицы лежат в списке списков. Строка 6 пишет заголовок, строка 7 обе строки данных. Числа 17 и 0.53 модуль записал сам, <code>str()</code> не понадобился. В окне вывода файл <code>report.tsv</code>: табуляция видна как широкий пробел.</p></div>
+        </article>
+        <article class="example th-full">
+          <h3>Пример 4. Кавычки при записи</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">write_csv.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> csv</span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"genes.csv"</span>, <span class="tok-str">"w"</span>, newline<span class="tok-op">=</span><span class="tok-str">""</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">    writer <span class="tok-op">=</span> csv.writer(f)</span>
+<span class="ln">    writer.writerow([<span class="tok-str">"id"</span>, <span class="tok-str">"description"</span>])</span>
+<span class="ln">    writer.writerow([<span class="tok-str">"seq1"</span>, <span class="tok-str">"insulin, chain A"</span>])</span></code></pre></div>
+            <div class="output-block predict"><span class="output-label">Вывод</span><pre>=== genes.csv ===
+id,description
+seq1,"insulin, chain A"</pre></div>
+          </div>
+          <div class="analysis"><p>Описание содержит запятую, разделитель CSV. Модуль сам взял это поле в кавычки, и таблица читается обратно без ошибок.</p></div>
+        </article>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Допишите в список <code>rows</code> третью строку <code>["seq3", 14, 0.57]</code> и запустите: в файле <code>report.tsv</code> должно стать четыре строки.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">write_tsv.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> csv</span>
+<span class="ln"></span>
+<span class="ln">rows <span class="tok-op">=</span> [[<span class="tok-str">"seq1"</span>, <span class="tok-num">17</span>, <span class="tok-num">0.53</span>], [<span class="tok-str">"seq2"</span>, <span class="tok-num">13</span>, <span class="tok-num">0.38</span>]]</span>
+<span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"report.tsv"</span>, <span class="tok-str">"w"</span>, newline<span class="tok-op">=</span><span class="tok-str">""</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">    writer <span class="tok-op">=</span> csv.writer(f, delimiter<span class="tok-op">=</span><span class="tok-str">"\t"</span>)</span>
+<span class="ln">    writer.writerow([<span class="tok-str">"id"</span>, <span class="tok-str">"length"</span>, <span class="tok-str">"gc"</span>])</span>
+<span class="ln">    writer.writerows(rows)</span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>=== report.tsv ===
+id	length	gc
+seq1	17	0.53
+seq2	13	0.38</pre></div>
+          </div>
+        </div>
+
+        <div class="step step-task">Задача</div>
+        <div class="level-tabs ex-variants" id="ex-1" data-exercise="ex-1">
+          <div class="tabs-list" role="tablist" aria-label="Уровень упражнения">
+            <button class="tab" type="button" role="tab" id="ex-1-tab-basic" aria-controls="ex-1-basic" data-level="basic" data-task="t9_03_1_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-medium" aria-controls="ex-1-medium" data-level="medium" data-task="t9_03_1_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-advanced" aria-controls="ex-1-advanced" data-level="advanced" data-task="t9_03_1_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-1-basic" role="tabpanel" aria-labelledby="ex-1-tab-basic">
+            <div class="panel-head"><p class="panel-note">Повторить разобранное в примере.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="basic"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-basic-task" data-level="exercise" data-variant="basic">
+              <h3>Упражнение 9.3.1. Сумма длин</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает таблицу TSV <code>lengths.tsv</code> модулем <code>csv</code> и печатает сумму длин всех последовательностей. Каждый файл открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8"</code>, а файл таблицы еще и с <code>newline=""</code>. В первой строке таблицы стоит заголовок <code>id</code> и <code>length</code>, его в сумму не включайте. Строки разбирайте функцией <code>csv.reader()</code> с разделителем <code>"\t"</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Файл <code>lengths.tsv</code> в папке программы: строка заголовка и от 1 до 100 строк; в каждой строке идентификатор и целая длина от 1 до 10000, разделенные табуляцией. Через <code>input()</code> ничего не вводится.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое число.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">=== lengths.tsv ===<br>id	length<br>seq1	17<br>seq2	13</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">30</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Под заголовком две строки с длинами 17 и 13. Поля приходят строками <code>'17'</code> и <code>'13'</code>, после <code>int()</code> их сумма 30.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>=== lengths.tsv ===
+id	length
+seq1	17
+seq2	13</pre></td><td><pre>30</pre></td></tr>
+                <tr><td><pre>=== lengths.tsv ===
+id	length
+x	5</pre></td><td><pre>5</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Таблицы результатов в биоинформатике часто хранят в TSV: каждая строка таблицы занимает строку файла, значения разделены табуляцией. Модуль <code>csv</code> отдает каждую строку списком полей, и все поля приходят строками: число из таблицы превращают функцией <code>int()</code>.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Последовательность</strong> — запись цепи ДНК строкой из букв A, C, G, T; каждая буква обозначает одно звено цепи, нуклеотид.</li>
+                  <li><strong>TSV</strong> — таблица в текстовом файле, где значения в строке разделены табуляцией <code>\t</code>.</li>
+                  <li><strong>Строка таблицы</strong> — одна строка файла таблицы; <code>csv.reader()</code> отдает ее списком полей, и все поля приходят строками.</li>
+                  <li><strong>Файловый объект</strong> — то, что возвращает <code>open()</code>: через него читают и пишут файл.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea"><code>csv.reader()</code> отдает каждую строку списком полей, и все поля приходят строками. Заголовок таблицы в сумму не входит, а длину перед сложением нужно превратить в число.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Строки таблицы TSV отдает <code>csv.reader(f, delimiter="\t")</code>; длина стоит в <code>row[1]</code>.</li><li>Строку заголовка пропустите: например, флагом или счетчиком строк.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно то, что стоит в колонке «Вывод».</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_03_1_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-medium" role="tabpanel" aria-labelledby="ex-1-tab-medium">
+            <div class="panel-head"><p class="panel-note">Применить самостоятельно.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="medium"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-medium-task" data-level="exercise" data-variant="medium">
+              <h3>Упражнение 9.3.1. Отчет о GC-составе</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает файл <code>sequences.fasta</code> и записывает таблицу TSV <code>report.tsv</code> объектом <code>csv.writer()</code> с разделителем <code>"\t"</code>. Каждый файл открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8"</code>, а файл таблицы еще и с <code>newline=""</code>. В первой строке таблицы заголовок <code>id</code>, <code>length</code>, <code>gc</code>; дальше для каждой записи в порядке файла идентификатор, длина последовательности и GC-состав, округленный функцией <code>round()</code> до двух знаков после точки. На экран программа ничего не печатает.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Файл <code>sequences.fasta</code> в папке программы: от 1 до 100 записей FASTA; у каждой заголовок, где за знаком <code>&gt;</code> стоит идентификатор без пробелов, и одна строка последовательности из заглавных букв A, C, G, T длиной от 1 до 1000. Через <code>input()</code> ничего не вводится.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>На экран ничего; файл <code>report.tsv</code>. GC-состав записывается так, как его печатает <code>print()</code>: 0.5, а не 0.50.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">=== sequences.fasta ===<br>&gt;a<br>ACGG<br>&gt;b<br>AT</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">=== report.tsv ===<br>id	length	gc<br>a	4	0.75<br>b	2	0.0</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В <code>ACGG</code> три буквы G и C из четырех: 3 / 4 = 0.75. В <code>AT</code> букв G и C нет: 0.0. Число 0.0 модуль <code>csv</code> записывает как <code>0.0</code>, как его напечатала бы <code>print()</code>.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>=== sequences.fasta ===
+&gt;a
+ACGG
+&gt;b
+AT</pre></td><td><pre>=== report.tsv ===
+id	length	gc
+a	4	0.75
+b	2	0.0
+</pre></td></tr>
+                <tr><td><pre>=== sequences.fasta ===
+&gt;x
+GGGC</pre></td><td><pre>=== report.tsv ===
+id	length	gc
+x	4	1.0
+</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Отчет о GC-составе&nbsp;— одна из первых таблиц, которую строят по набору последовательностей. Объект <code>csv.writer()</code> сам превращает числа в текст: <code>str()</code> вызывать не нужно. Метод <code>writerow()</code> пишет одну строку таблицы, <code>writerows()</code> список строк.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовый файл с последовательностями: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>GC-состав</strong> — доля букв G и C в последовательности: число букв G и C, деленное на длину. В ДНК буквы стоят парами, G напротив C и A напротив T, и пара G–C держится прочнее, поэтому по GC-составу судят о прочности участка ДНК (величина знакома по практике 1).</li>
+                  <li><strong>Заголовок FASTA</strong> — строка, которая начинается со знака <code>&gt;</code>; сразу за знаком стоит идентификатор записи.</li>
+                  <li><strong>Запись FASTA</strong> — заголовок вместе со строками последовательности под ним, до следующего заголовка или конца файла.</li>
+                  <li><strong>Последовательность</strong> — запись цепи ДНК строкой из букв A, C, G, T; каждая буква обозначает одно звено цепи, нуклеотид.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Сначала посчитайте для каждой записи длину и GC-состав и соберите строки будущей таблицы, затем запишите их объектом <code>csv.writer()</code>. Числа модуль переведет в текст сам.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Соберите строки таблицы в список списков: в каждом идентификатор, длина последовательности и GC-состав, округленный до двух знаков.</li><li>Объект записи создайте функцией <code>csv.writer()</code> с разделителем табуляцией.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа ничего не печатает, а записывает файлы с именами из строк <code>=== имя ===</code> в колонке «Вывод».</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_03_1_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-advanced" role="tabpanel" aria-labelledby="ex-1-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Нужно придумать, как применить изученное.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="advanced"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-advanced-task" data-level="exercise" data-variant="advanced">
+              <h3>Упражнение 9.3.1. Длинные гены из CSV</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает через <code>input()</code> порог длины, затем таблицу CSV <code>genes.csv</code> со столбцами <code>id</code>, <code>description</code>, <code>length</code>. Запишите в таблицу TSV <code>long_genes.tsv</code> строку заголовка <code>id</code> и <code>description</code> и для каждого гена длиной не меньше порога его идентификатор и описание, в порядке файла. Напечатайте, сколько генов записано. Каждый файл открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8"</code>, а файл таблицы еще и с <code>newline=""</code>. Описание может содержать запятые и кавычки: разбирайте строки функцией <code>csv.reader()</code>, записывайте объектом <code>csv.writer()</code> с разделителем <code>"\t"</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: целый порог от 1 до 100000. Файл <code>genes.csv</code> в папке программы: строка заголовка и от 1 до 100 строк CSV; поле <code>description</code> с запятой или кавычками взято в двойные кавычки, кавычка внутри поля записана дважды; табуляций в полях нет.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое число; файл <code>long_genes.tsv</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">100<br>=== genes.csv ===<br>id,description,length<br>seq1,&quot;insulin, chain A&quot;,21<br>seq2,&quot;GAPDH, human&quot;,335</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">1<br>=== long_genes.tsv ===<br>id	description<br>seq2	GAPDH, human</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Порог 100. У <code>seq1</code> длина 21, меньше порога. У <code>seq2</code> длина 335: в таблицу попадает строка <code>seq2</code> и <code>GAPDH, human</code>, запятая в описании остается, кавычки модуль <code>csv</code> убрал при чтении.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>100
+=== genes.csv ===
+id,description,length
+seq1,"insulin, chain A",21
+seq2,"GAPDH, human",335</pre></td><td><pre>1
+=== long_genes.tsv ===
+id	description
+seq2	GAPDH, human
+</pre></td></tr>
+                <tr><td><pre>10
+=== genes.csv ===
+id,description,length
+a,kinase,9
+b,"so-called ""heavy"" chain",10</pre></td><td><pre>1
+=== long_genes.tsv ===
+id	description
+b	"so-called ""heavy"" chain"
+</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Разные программы обмениваются таблицами в разных форматах: одна выдает CSV, другая ждет TSV. Перевод из формата в формат делают модулем <code>csv</code> с двух сторон: <code>csv.reader()</code> снимает кавычки CSV, <code>csv.writer()</code> с разделителем <code>"\t"</code> пишет TSV. Резать строку CSV методом <code>split(",")</code> нельзя: запятая бывает внутри поля.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>CSV</strong> — таблица в текстовом файле, где значения в строке разделены запятой; поле с запятой берут в двойные кавычки.</li>
+                  <li><strong>TSV</strong> — таблица в текстовом файле, где значения в строке разделены табуляцией <code>\t</code>.</li>
+                  <li><strong>Строка таблицы</strong> — одна строка файла таблицы; <code>csv.reader()</code> отдает ее списком полей, и все поля приходят строками.</li>
+                  <li><strong>Файловый объект</strong> — то, что возвращает <code>open()</code>: через него читают и пишут файл.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">CSV читайте модулем <code>csv</code>: в описании гена бывает запятая внутри кавычек, и <code>split(",")</code> разрежет поле. Длина приходит строкой, ее сравнивают с порогом после <code>int()</code>.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Два файла можно открыть одной инструкцией <code>with</code>: два вызова <code>open()</code> через запятую.</li><li>Длина в третьем столбце приходит строкой: переведите ее в число функцией <code>int()</code> и только потом сравнивайте с порогом.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать то, что стоит до первой строки <code>=== имя ===</code> в колонке «Вывод», и записать файлы с этими именами.</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_03_1_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки, введите строки над первой строкой «=== имя ===», нажимая Enter после каждой, и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="step step-star">Задача со звездочкой</div>
+        <p class="star-intro">Необязательная задача, в зачет не входит. За решение дается дополнительный опыт в игровом режиме.</p>
+        <div class="level-tabs star-variants" id="ex-star" data-star="ex-star">
+          <div class="tabs-list" role="tablist" aria-label="Уровень задачи со звездочкой">
+            <button class="tab" type="button" role="tab" id="ex-star-tab-basic" aria-controls="ex-star-basic" data-level="basic" data-task="t9_03_star_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-medium" aria-controls="ex-star-medium" data-level="medium" data-task="t9_03_star_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-advanced" aria-controls="ex-star-advanced" data-level="advanced" data-task="t9_03_star_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-star-basic" role="tabpanel" aria-labelledby="ex-star-tab-basic">
+            <div class="panel-head"><p class="panel-note">Сложнее базового упражнения.</p></div>
+            <article class="task task-star" id="ex-star-basic-task" data-level="star" data-variant="basic">
+              <h3>Задача со звездочкой 9.3. Столбец по имени</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает через <code>input()</code> название столбца, затем таблицу CSV <code>table.csv</code>, в первой строке которой стоят названия столбцов. Выведите значения этого столбца из всех строк таблицы под заголовком, по одному в строке. Каждый файл открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8"</code>, а файл таблицы еще и с <code>newline=""</code>. Разбирайте строки функцией <code>csv.reader()</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: название одного из столбцов. Файл <code>table.csv</code>: строка заголовка и от 1 до 100 строк CSV с тем же числом полей; поле с запятой взято в кавычки.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Значения столбца, по одному в строке.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">species<br>=== table.csv ===<br>id,species,length<br>s1,&quot;Homo sapiens, human&quot;,21<br>s2,Mus musculus,30</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">Homo sapiens, human<br>Mus musculus</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Столбец <code>species</code> стоит в заголовке вторым, с номером 1. Из строк под заголовком берутся вторые поля.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>species
+=== table.csv ===
+id,species,length
+s1,"Homo sapiens, human",21
+s2,Mus musculus,30</pre></td><td><pre>Homo sapiens, human
+Mus musculus</pre></td></tr>
+                <tr><td><pre>id
+=== table.csv ===
+id,length
+x,5</pre></td><td><pre>x</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Номер столбца лучше не писать в программе числом, а искать по названию в строке заголовка: если в таблицу добавят столбец, программа не сломается. Номер элемента в списке дает метод <code>index()</code>.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>CSV</strong> — таблица в текстовом файле, где значения в строке разделены запятой; поле с запятой берут в двойные кавычки.</li>
+                  <li><strong>Строка таблицы</strong> — одна строка файла таблицы; <code>csv.reader()</code> отдает ее списком полей, и все поля приходят строками.</li>
+                  <li><strong>Файловый объект</strong> — то, что возвращает <code>open()</code>: через него читают и пишут файл.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Первая строка таблицы говорит, в каком по счету столбце стоит нужное название. Узнайте этот номер один раз и берите поле с ним из каждой следующей строки.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Номер столбца: <code>header.index(column)</code>.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно то, что стоит в колонке «Вывод».</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_03_star_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки, введите строки над первой строкой «=== имя ===», нажимая Enter после каждой, и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-medium" role="tabpanel" aria-labelledby="ex-star-tab-medium">
+            <div class="panel-head"><p class="panel-note">Сложнее среднего упражнения.</p></div>
+            <article class="task task-star" id="ex-star-medium-task" data-level="star" data-variant="medium">
+              <h3>Задача со звездочкой 9.3. Средняя длина по видам</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает таблицу TSV <code>organisms.tsv</code> со столбцами <code>id</code>, <code>species</code>, <code>length</code> и записывает таблицу TSV <code>average.tsv</code>: заголовок <code>species</code> и <code>average</code>, затем для каждого вида его средняя длина, округленная до одного знака функцией <code>round()</code>. Виды идут по алфавиту, в порядке <code>sorted()</code>. Каждый файл открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8"</code>, а файл таблицы еще и с <code>newline=""</code>. Читайте функцией <code>csv.reader()</code>, записывайте объектом <code>csv.writer()</code>, разделитель в обоих случаях <code>"\t"</code>. На экран программа ничего не печатает.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Файл <code>organisms.tsv</code>: строка заголовка и от 1 до 100 строк; название вида из латинских букв и пробелов, длина задана целым числом от 1 до 10000.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>На экран ничего; файл <code>average.tsv</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">=== organisms.tsv ===<br>id	species	length<br>a	Homo sapiens	10<br>b	Mus musculus	7<br>c	Homo sapiens	15</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">=== average.tsv ===<br>species	average<br>Homo sapiens	12.5<br>Mus musculus	7.0</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">У вида <code>Homo sapiens</code> две записи длиной 10 и 15: средняя 12.5. У <code>Mus musculus</code> одна запись длиной 7: 7.0.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>=== organisms.tsv ===
+id	species	length
+a	Homo sapiens	10
+b	Mus musculus	7
+c	Homo sapiens	15</pre></td><td><pre>=== average.tsv ===
+species	average
+Homo sapiens	12.5
+Mus musculus	7.0
+</pre></td></tr>
+                <tr><td><pre>=== organisms.tsv ===
+id	species	length
+x	E coli	3</pre></td><td><pre>=== average.tsv ===
+species	average
+E coli	3.0
+</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Сводку по группам строят часто: сумму и количество для каждой группы копят в двух словарях, а среднее считают после чтения.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>TSV</strong> — таблица в текстовом файле, где значения в строке разделены табуляцией <code>\t</code>.</li>
+                  <li><strong>Строка таблицы</strong> — одна строка файла таблицы; <code>csv.reader()</code> отдает ее списком полей, и все поля приходят строками.</li>
+                  <li><strong>Файловый объект</strong> — то, что возвращает <code>open()</code>: через него читают и пишут файл.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Для среднего нужны сумма и количество по каждому виду: ведите их в словарях с видом в роли ключа. Среднее считайте в конце и округляйте до одного знака.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Два словаря: вид → сумма длин, вид → число записей.</li><li>Виды по алфавиту дает функция <code>sorted()</code>, вызванная от словаря сумм.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа ничего не печатает, а записывает файлы с именами из строк <code>=== имя ===</code> в колонке «Вывод».</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_03_star_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-advanced" role="tabpanel" aria-labelledby="ex-star-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Сложнее продвинутого упражнения.</p></div>
+            <article class="task task-star" id="ex-star-advanced-task" data-level="star" data-variant="advanced">
+              <h3>Задача со звездочкой 9.3. Объединение двух таблиц</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>В папке программы лежат две таблицы TSV: <code>lengths.tsv</code> со столбцами <code>id</code> и <code>length</code> и <code>gc.tsv</code> со столбцами <code>id</code> и <code>gc</code>. Запишите таблицу TSV <code>merged.tsv</code>: заголовок <code>id</code>, <code>length</code>, <code>gc</code> и по строке для каждого идентификатора из <code>lengths.tsv</code>, который есть и в <code>gc.tsv</code>, в порядке <code>lengths.tsv</code>. Значения переносите как есть, без пересчета. Напечатайте, сколько идентификаторов из <code>lengths.tsv</code> не нашлось в <code>gc.tsv</code>. Каждый файл открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8"</code>, а файл таблицы еще и с <code>newline=""</code>. Читайте функцией <code>csv.reader()</code>, записывайте объектом <code>csv.writer()</code> с разделителем <code>"\t"</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Две таблицы TSV, в каждой строка заголовка и от 1 до 100 строк; идентификаторы внутри одной таблицы не повторяются, порядок строк в таблицах разный.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое число; файл <code>merged.tsv</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">=== lengths.tsv ===<br>id	length<br>a	10<br>b	20<br>c	30<br>=== gc.tsv ===<br>id	gc<br>c	0.5<br>a	0.25</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">1<br>=== merged.tsv ===<br>id	length	gc<br>a	10	0.25<br>c	30	0.5</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В <code>lengths.tsv</code> идентификаторы <code>a</code>, <code>b</code>, <code>c</code>, в <code>gc.tsv</code> только <code>c</code> и <code>a</code>. В объединенную таблицу попадают <code>a</code> и <code>c</code> в порядке <code>lengths.tsv</code>, не нашелся один идентификатор <code>b</code>.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>=== lengths.tsv ===
+id	length
+a	10
+b	20
+c	30
+=== gc.tsv ===
+id	gc
+c	0.5
+a	0.25</pre></td><td><pre>1
+=== merged.tsv ===
+id	length	gc
+a	10	0.25
+c	30	0.5
+</pre></td></tr>
+                <tr><td><pre>=== lengths.tsv ===
+id	length
+x	5
+=== gc.tsv ===
+id	gc
+x	1.0</pre></td><td><pre>0
+=== merged.tsv ===
+id	length	gc
+x	5	1.0
+</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Результаты разных программ часто лежат в разных таблицах, и их соединяют по общему столбцу, здесь по идентификатору. Одну таблицу складывают в словарь «идентификатор → значение», а по второй идут строка за строкой: так порядок строк в таблицах не важен.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>TSV</strong> — таблица в текстовом файле, где значения в строке разделены табуляцией <code>\t</code>.</li>
+                  <li><strong>Строка таблицы</strong> — одна строка файла таблицы; <code>csv.reader()</code> отдает ее списком полей, и все поля приходят строками.</li>
+                  <li><strong>Файловый объект</strong> — то, что возвращает <code>open()</code>: через него читают и пишут файл.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Вторую таблицу удобно превратить в словарь «идентификатор → GC-состав». Тогда, идя по первой таблице, сразу видно, есть ли пара и какое у нее значение.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Словарь из <code>gc.tsv</code>: идентификатор → GC-состав.</li><li>Превратите строки таблицы в список функцией <code>list()</code>, передав ей объект <code>csv.reader()</code>, и возьмите срез без первой строки.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать то, что стоит до первой строки <code>=== имя ===</code> в колонке «Вывод», и записать файлы с этими именами.</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_03_star_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="then">
+        <h2 class="block-title"><span class="i i-upload" aria-hidden="true"></span>Сдача работы</h2>
+        <ol class="submit-steps">
+          <li>В папке <code>projects_9</code> создайте папку <code>t9_03</code> и сохраните в нее решения упражнений этой страницы для своего уровня: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t9_03_1_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t9_03_1_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t9_03_1_advanced.py</code>.</span></li>
+          <li>Задача со звездочкой необязательная и в зачет не входит. Если вы ее решили, сохраните решение в ту же папку: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t9_03_star_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t9_03_star_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t9_03_star_advanced.py</code>.</span></li>
+          <li>Загрузите папку <code>t9_03</code> в свой репозиторий внутрь папки <code>projects_9</code> и отправьте изменения до срока. Итоговая проверка добавляет закрытые тесты, которых нет на странице: программа должна правильно работать на любых допустимых входных данных, а не только на примерах.</li>
+        </ol>
+        <p class="submit-choose">Нажмите «Выбрать уровень» в верхней панели и выберите уровень, согласованный с преподавателем: здесь останутся только имена файлов вашего уровня и появится структура папок.</p>
+        <p class="submit-tree-title">Итоговая структура папок должна выглядеть так (вместо <code>prokhorova_vp</code> имя вашей личной папки):</p>
+<pre class="tree" data-level="basic">prokhorova_vp/
+└── projects_9/
+    └── t9_03/
+        └── t9_03_1_basic.py</pre>
+<pre class="tree" data-level="medium">prokhorova_vp/
+└── projects_9/
+    └── t9_03/
+        └── t9_03_1_medium.py</pre>
+<pre class="tree" data-level="advanced">prokhorova_vp/
+└── projects_9/
+    └── t9_03/
+        └── t9_03_1_advanced.py</pre>
+      </section>
+      <nav class="pager pager-cards" aria-label="Переход между страницами">
+        <a class="pcard pcard-prev" href="t9_02.html"><span class="pcard-dir">← Назад</span><span class="pcard-title">02 Запись файла</span></a>
+        <a class="pcard pcard-next" href="t9_04.html"><span class="pcard-dir">Дальше →</span><span class="pcard-title">04 Исключения</span></a>
+      </nav>
+    </main>
+    </div>
+    <footer class="site-footer">
+      <p>Материалы учебного курса «Язык программирования Python».</p>
+      <p>Академический университет им.&nbsp;Ж.&nbsp;И.&nbsp;Алферова</p>
+      <p>Санкт-Петербург, 2026</p>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

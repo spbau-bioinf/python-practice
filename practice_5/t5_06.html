@@ -129,7 +129,7 @@
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>Выведите последовательности набора по возрастанию длины. Последовательности одинаковой длины идут в том порядке, в каком они были в наборе.</p>
-              </div>
+              <p>Отсортируйте набор функцией <code>sorted()</code> с ключом <code>key=len</code>.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -180,12 +180,16 @@
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор: <code>seqs = input().split()</code>.</li>
-                  <li>Отсортируйте по длине: <code>sorted(seqs, key=len)</code> — ключ key=len сравнивает длины.</li>
-                  <li>Равные длины сохранят исходный порядок: сортировка устойчивая.</li>
-                  <li>Напечатайте <code>" ".join(...)</code>; сверьтесь с примером: GATTACA AT TTA C дают C AT TTA GATTACA, а CC AA GG остаются CC AA GG.</li>
-                </ol>
+                <p class="hint-idea">Функция <code>sorted()</code> с ключом <code>key=len</code> сравнивает последовательности по длине, а не по алфавиту. Сортировка устойчивая: при равных длинах она сохраняет исходный порядок.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте набор: <code>seqs = input().split()</code>.</li>
+                      <li>Отсортируйте по длине: <code>sorted(seqs, key=len)</code> — ключ key=len сравнивает длины.</li>
+                      <li>Равные длины сохранят исходный порядок: сортировка устойчивая.</li>
+                      <li>Напечатайте <code>" ".join(...)</code>; сверьтесь с примером: GATTACA AT TTA C дают C AT TTA GATTACA, а CC AA GG остаются CC AA GG.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_06_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -250,12 +254,16 @@
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор: <code>seqs = input().split()</code>.</li>
-                  <li>Сортировка по убыванию длины: <code>sorted(seqs, key=len, reverse=True)</code>.</li>
-                  <li>Равные по длине элементы reverse не переставляет между собой — они остаются в исходном порядке.</li>
-                  <li>Напечатайте <code>" ".join(...)</code>; сверьтесь с примером: AT GATTACA C TTA дают GATTACA TTA AT C, а GG TT AA остаются как есть.</li>
-                </ol>
+                <p class="hint-idea">Порядок по убыванию дает тот же ключ длины вместе с аргументом <code>reverse=True</code>. Устойчивость при этом сохраняется: последовательности равной длины остаются в исходном порядке.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите набор в список.</li>
+                      <li>Отсортируйте его функцией <code>sorted()</code> с ключом длины и аргументом <code>reverse</code>.</li>
+                      <li>Равные по длине элементы сортировка не переставляет, отдельная обработка для них не нужна.</li>
+                      <li>Выведите результат через пробел; сверьтесь с примером: AT GATTACA C TTA дают GATTACA TTA AT C.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_06_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -320,12 +328,16 @@
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Соберите длины в список: в цикле <code>for sequence in input().split():</code> вызывайте <code>lengths.append(len(sequence))</code>.</li>
-                  <li>Отсортируйте список: <code>lengths.sort()</code>; число длин сохраните: <code>count = len(lengths)</code>.</li>
-                  <li>При нечетном count берите <code>lengths[count // 2]</code>, при четном — среднее <code>lengths[count // 2 - 1]</code> и <code>lengths[count // 2]</code>.</li>
-                  <li>Напечатайте результат; сверьтесь с примером: GATTACA AT TTA дают медиану 3, а ACGT AC GGGGGGG TTT — 3.5.</li>
-                </ol>
+                <p class="hint-idea">Медиана это середина упорядоченного списка длин. При нечетном числе длин середина одна, при четном их две, и медиана равна их среднему; индекс середины дает целочисленное деление числа длин на 2.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Соберите длины последовательностей в список и отсортируйте его методом <code>sort()</code>.</li>
+                      <li>Запомните, сколько длин в списке.</li>
+                      <li>При нечетном числе возьмите элемент с индексом, равным половине числа длин (целочисленное деление); при четном сложите его с предыдущим элементом и разделите на 2 обычным делением.</li>
+                      <li>Выведите результат; сверьтесь с примером: GATTACA AT TTA дают 3, а ACGT AC GGGGGGG TTT дают 3.5.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_06_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -432,7 +444,7 @@ GC</pre></div>
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>Выведите самую длинную и самую короткую последовательности набора. Если самых длинных или самых коротких несколько, выведите первую из них в порядке набора.</p>
-              </div>
+              <p>Найдите их функциями <code>max()</code> и <code>min()</code> с ключом <code>key=len</code>.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -485,12 +497,16 @@ GG</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор: <code>seqs = input().split()</code>.</li>
-                  <li>Самая длинная: <code>max(seqs, key=len)</code>.</li>
-                  <li>Самая короткая: <code>min(seqs, key=len)</code>.</li>
-                  <li>Напечатайте обе строками; сверьтесь с примером: ATCCAGCT AT GATTACA GC дают ATCCAGCT и AT, а GG CC — GG дважды.</li>
-                </ol>
+                <p class="hint-idea">Функции <code>max()</code> и <code>min()</code> с ключом <code>key=len</code> сравнивают длины, а при равенстве возвращают первый из равных элементов. Поэтому отдельная обработка равных длин не нужна.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте набор: <code>seqs = input().split()</code>.</li>
+                      <li>Самая длинная: <code>max(seqs, key=len)</code>.</li>
+                      <li>Самая короткая: <code>min(seqs, key=len)</code>.</li>
+                      <li>Напечатайте обе строками; сверьтесь с примером: ATCCAGCT AT GATTACA GC дают ATCCAGCT и AT, а GG CC — GG дважды.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_06_2_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -561,12 +577,16 @@ a 90.0</pre></td><td><pre>b a</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте число записей: <code>count = int(input())</code>; заведите <code>recs = []</code>.</li>
-                  <li>Каждую запись превращайте в кортеж: <code>name, gc = input().split()</code>, затем <code>recs.append((float(gc), name))</code>.</li>
-                  <li>Отсортируйте список: <code>recs.sort()</code> — кортежи сравниваются сначала по составу, потом по имени.</li>
-                  <li>Соберите имена и напечатайте через <code>" ".join</code>; сверьтесь с примером: Rosalind_7 50.0, Rosalind_2 62.5 и Rosalind_1 50.0 дают Rosalind_1 Rosalind_7 Rosalind_2.</li>
-                </ol>
+                <p class="hint-idea">Кортежи сравниваются по первому элементу, а при равенстве по второму. Если положить в кортеж сначала состав, потом имя, обычная сортировка списка кортежей сама даст нужный порядок.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте число записей и заведите пустой список.</li>
+                      <li>Каждую запись разложите распаковкой на имя и состав и допишите в список кортеж из состава, переведенного в число, и имени.</li>
+                      <li>Отсортируйте список методом <code>sort()</code>.</li>
+                      <li>Соберите имена из кортежей в порядке списка и выведите через пробел; сверьтесь с примером: Rosalind_7 50.0, Rosalind_2 62.5 и Rosalind_1 50.0 дают Rosalind_1 Rosalind_7 Rosalind_2.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_06_2_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -637,12 +657,16 @@ a GC</pre></td><td><pre>a b</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте число записей: <code>count = int(input())</code>; заведите <code>recs = []</code>.</li>
-                  <li>Считайте состав при чтении: сложите <code>seq.count("G")</code> и <code>seq.count("C")</code>, поделите на <code>len(seq)</code> и запишите в <code>gc</code>.</li>
-                  <li>Кладите в список кортеж с минусом: <code>recs.append((-gc, name))</code>; затем <code>recs.sort()</code>.</li>
-                  <li>Соберите имена и напечатайте; сверьтесь с примером: s1 ATGC, s2 GGCA и s3 GGGC дают s3 s2 s1, а b AT и a GC — a b.</li>
-                </ol>
+                <p class="hint-idea">Нужны два порядка сразу: состав по убыванию, имя по возрастанию. Аргумент <code>reverse</code> перевернул бы оба, поэтому кладите в кортеж состав со знаком минус: тогда обычная сортировка упорядочит составы по убыванию, а равные составы по имени.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте число записей и заведите пустой список.</li>
+                      <li>Каждую запись разложите на имя и последовательность; GC-состав равен сумме чисел букв G и C (метод <code>count()</code>), деленной на длину.</li>
+                      <li>Допишите в список кортеж из состава со знаком минус и имени, затем отсортируйте список методом <code>sort()</code>.</li>
+                      <li>Соберите имена из кортежей и выведите через пробел; сверьтесь с примером: s1 ATGC, s2 GGCA и s3 GGGC дают s3 s2 s1, а b AT и a GC дают a b.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_06_2_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -712,12 +736,16 @@ a GC</pre></td><td><pre>a b</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте и отсортируйте набор по длине: <code>seqs = sorted(input().split(), key=len)</code>.</li>
-                  <li>Отрежьте первую и последнюю последовательности: срез <code>seqs[1:-1]</code>.</li>
-                  <li>Напечатайте остаток через <code>" ".join</code>.</li>
-                  <li>Сверьтесь с примером: GATTACA AT TTA C дают AT TTA, а AA C GG — AA.</li>
-                </ol>
+                <p class="hint-idea">Сначала упорядочьте набор по длине, как в упражнении 5.6.1 базового уровня, а потом отрежьте крайние элементы одним срезом: без первого и без последнего.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте и отсортируйте набор по длине: <code>seqs = sorted(input().split(), key=len)</code>.</li>
+                      <li>Отрежьте первую и последнюю последовательности: срез <code>seqs[1:-1]</code>.</li>
+                      <li>Напечатайте остаток через <code>" ".join</code>.</li>
+                      <li>Сверьтесь с примером: GATTACA AT TTA C дают AT TTA, а AA C GG — AA.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_06_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -783,12 +811,16 @@ a GC</pre></td><td><pre>a b</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор: <code>seqs = input().split()</code>; заведите <code>recs = []</code>.</li>
-                  <li>Для каждой последовательности с номером соберите кортеж: в цикле по <code>enumerate(seqs)</code> получайте <code>index</code> и <code>sequence</code>, затем вызывайте <code>recs.append</code> с тремя элементами — <code>sequence.count("G")</code>, <code>index</code> и <code>sequence</code>.</li>
-                  <li>Отсортируйте: <code>recs.sort()</code> — сначала по числу G, при равенстве по номеру index.</li>
-                  <li>Соберите последовательности и напечатайте через <code>" ".join</code>; сверьтесь с примером: GGA TTT AGG C GAG дают TTT C GGA AGG GAG.</li>
-                </ol>
+                <p class="hint-idea">Ключ сортировки удобно собрать в кортеж: сначала число букв G, потом номер в наборе. Номер сохраняет исходный порядок при равном числе G, а последовательность в конце кортежа позволяет потом ее достать.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите набор и заведите пустой список.</li>
+                      <li>Перебирайте последовательности с номерами функцией <code>enumerate()</code> и дописывайте кортеж из трех элементов: число букв G (метод <code>count()</code>), номер и саму последовательность.</li>
+                      <li>Отсортируйте список кортежей методом <code>sort()</code>.</li>
+                      <li>Соберите последовательности из кортежей в порядке списка и выведите через пробел; сверьтесь с примером: GGA TTT AGG C GAG дают TTT C GGA AGG GAG.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_06_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -854,12 +886,16 @@ a GC</pre></td><td><pre>a b</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор: <code>seqs = input().split()</code>; заведите <code>gcs = []</code>.</li>
-                  <li>Для каждой последовательности посчитайте долю: сложите <code>sequence.count("G")</code> и <code>sequence.count("C")</code>, поделите на <code>len(sequence)</code>.</li>
-                  <li>Отсортируйте копию по убыванию: <code>order = sorted(gcs, reverse=True)</code>.</li>
-                  <li>Место каждой доли — <code>order.index(gc) + 1</code>; напечатайте места через пробел; сверьтесь с примером: ATGC GGCC ATAT GCAT дают 2 1 4 2, а одна AAAA — 1.</li>
-                </ol>
+                <p class="hint-idea">Место доли равно числу долей, которые строго больше нее, плюс один. В списке долей, упорядоченном по убыванию, это число как раз равно индексу первого вхождения доли: равные доли получат одно место, а следующее место пропустится само.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите набор и соберите в список GC-долю каждой последовательности: сумму чисел букв G и C, деленную на длину.</li>
+                      <li>Упорядочьте копию списка долей по убыванию функцией <code>sorted()</code> с аргументом <code>reverse</code>.</li>
+                      <li>Для каждой доли исходного списка найдите индекс ее первого вхождения в упорядоченный список методом <code>index()</code> и прибавьте единицу.</li>
+                      <li>Выведите места через пробел в порядке набора; сверьтесь с примером: ATGC GGCC ATAT GCAT дают 2 1 4 2.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_06_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

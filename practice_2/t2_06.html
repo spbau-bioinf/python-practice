@@ -287,12 +287,16 @@ S12: blood, 2.5 мл, записала Vasilisa</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку: <code>record = input()</code>.</li>
-                  <li>Разделите запись по точке с запятой: <code>parts = record.split(";")</code>.</li>
-                  <li>Ткань — второе поле, у него индекс 1: <code>parts[1]</code>.</li>
-                  <li>Выведите ткань: <code>print(parts[1])</code>; сверьтесь с примером: у S07;plasma;1.5 ткань plasma.</li>
-                </ol>
+                <p class="hint-idea">Метод <code>split()</code> с разделителем режет строку на список полей. Ткань стоит вторым полем, а нумерация элементов списка начинается с 0.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку: <code>record = input()</code>.</li>
+                      <li>Разделите запись по точке с запятой: <code>parts = record.split(";")</code>.</li>
+                      <li>Ткань — второе поле, у него индекс 1: <code>parts[1]</code>.</li>
+                      <li>Выведите ткань: <code>print(parts[1])</code>; сверьтесь с примером: у S07;plasma;1.5 ткань plasma.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_06_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -356,12 +360,16 @@ S12: blood, 2.5 мл, записала Vasilisa</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку: <code>name = input()</code>.</li>
-                  <li><code>name.split()</code> даст список слов без лишних пробелов.</li>
-                  <li>Склейте слова через один пробел: <code>" ".join(name.split())</code>.</li>
-                  <li>Выведите результат; сверьтесь с примером: строка с лишними пробелами вокруг Homo sapiens становится Homo sapiens.</li>
-                </ol>
+                <p class="hint-idea"><code>split()</code> без аргумента режет строку по любым пробелам и выбрасывает пустые куски, а <code>join()</code> склеивает список через заданную строку. Вместе они нормализуют пробелы.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку.</li>
+                      <li>Разрежьте ее на слова методом <code>split()</code> без аргумента: лишние пробелы исчезнут.</li>
+                      <li>Склейте слова через один пробел методом <code>join()</code> и выведите.</li>
+                      <li>Сверьтесь с примером из таблицы.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_06_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -426,12 +434,16 @@ S12: blood, 2.5 мл, записала Vasilisa</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку: <code>name = input()</code>.</li>
-                  <li>Разделите название на слова: <code>parts = name.split()</code>; род — <code>parts[0]</code>, вид — <code>parts[1]</code>.</li>
-                  <li>Соберите сокращение: <code>parts[0][0].upper()</code>, затем строку <code>". "</code> и <code>parts[1].lower()</code>.</li>
-                  <li>Выведите результат; сверьтесь с примером: escherichia COLI превращается в E. coli.</li>
-                </ol>
+                <p class="hint-idea">Разрежьте название на слова, не обращая внимания на лишние пробелы. Дальше сокращение собирается из первой буквы рода, точки с пробелом и вида; регистр поправьте у каждой части отдельно.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку и разрежьте ее на слова методом <code>split()</code> без аргумента.</li>
+                      <li>Возьмите первую букву первого слова и сделайте ее заглавной.</li>
+                      <li>Второе слово приведите к строчным буквам.</li>
+                      <li>Склейте букву, точку с пробелом и вид; сверьтесь с примером: escherichia COLI превращается в E. coli.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_06_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -502,12 +514,16 @@ S12: blood, 2.5 мл, записала Vasilisa</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте имя файла: <code>name = input()</code>.</li>
-                  <li>Разделите имя по подчеркиванию: <code>parts = name.split("_")</code>; ткань — <code>parts[1]</code>.</li>
-                  <li>В <code>parts[2]</code> лежит <code>repN.fastq</code>: отделите расширение вторым <code>split(".")</code> и возьмите первую часть.</li>
-                  <li>Уберите <code>rep</code> методом <code>replace()</code> и напечатайте ткань и номер; сверьтесь с примером: P04_kidney_rep2.fastq дает kidney и 2.</li>
-                </ol>
+                <p class="hint-idea">Имя файла режется на части по подчеркиванию. Ткань сразу получится отдельным полем, а из последнего поля нужно убрать слово rep и расширение.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте имя файла: <code>name = input()</code>.</li>
+                      <li>Разделите имя по подчеркиванию: <code>parts = name.split("_")</code>; ткань — <code>parts[1]</code>.</li>
+                      <li>В <code>parts[2]</code> лежит <code>repN.fastq</code>: отделите расширение вторым <code>split(".")</code> и возьмите первую часть.</li>
+                      <li>Уберите <code>rep</code> методом <code>replace()</code> и напечатайте ткань и номер; сверьтесь с примером: P04_kidney_rep2.fastq дает kidney и 2.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_06_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -572,12 +588,16 @@ S12: blood, 2.5 мл, записала Vasilisa</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку: <code>line = input()</code>.</li>
-                  <li>Замените запятые на пробелы: <code>line.replace(",", " ")</code> — теперь все разделители одинаковые.</li>
-                  <li><code>split()</code> без аргумента оставит только коды и выбросит пустые места.</li>
-                  <li>Склейте коды через запятую: <code>",".join(...)</code>; сверьтесь с примером: S1, S2 ,,S3 , дает S1,S2,S3.</li>
-                </ol>
+                <p class="hint-idea">Пустые места появляются, когда режут по запятой. А <code>split()</code> без аргумента пустых кусков не оставляет: сделайте все разделители пробелами, разрежьте и склейте коды через запятую.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку.</li>
+                      <li>Замените запятые на пробелы методом <code>replace()</code>.</li>
+                      <li>Разрежьте строку методом <code>split()</code> без аргумента: останутся только коды.</li>
+                      <li>Склейте коды через запятую методом <code>join()</code>; сверьтесь с примером из таблицы.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_06_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -646,12 +666,16 @@ Escherichia coli (strain K12)</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку описания: <code>header = input()</code>.</li>
-                  <li>Номер записи стоит между первой и второй вертикальной чертой: <code>header.split("|")[1]</code>.</li>
-                  <li>Название организма начинается после <code>OS=</code> и кончается перед <code> OX=</code>.</li>
-                  <li>Достаньте его двумя разрезами: <code>header.split(" OS=")[1].split(" OX=")[0]</code>; сверьтесь с примером: HBA_HUMAN дает P69905 и Homo sapiens.</li>
-                </ol>
+                <p class="hint-idea">Каждое значение лежит между двумя метками. Разрежьте строку по первой метке и возьмите кусок после нее, а потом разрежьте этот кусок по второй метке и возьмите кусок до нее.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку описания.</li>
+                      <li>Номер записи стоит между первой и второй вертикальной чертой: разрежьте строку по черте и возьмите нужный кусок.</li>
+                      <li>Название организма начинается после метки « OS=»: разрежьте по ней и возьмите кусок после метки.</li>
+                      <li>В этом куске разрежьте по метке « OX=» и возьмите кусок до нее; выведите номер и название.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_06_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

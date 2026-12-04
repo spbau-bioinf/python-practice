@@ -250,12 +250,16 @@ True</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте значение pH: <code>ph = float(input())</code>.</li>
-                  <li>Кислая среда — это pH меньше 7: <code>ph &lt; 7</code>.</li>
-                  <li>Выведите результат сравнения: <code>print(ph &lt; 7)</code>.</li>
-                  <li>Сверьтесь с примером: 5.5 дает True, а 7 — False.</li>
-                </ol>
+                <p class="hint-idea">Сравнение само дает ответ <code>True</code> или <code>False</code>: его можно сразу напечатать. Важна граница: при pH, равном 7, раствор нейтральный, поэтому нужно строгое сравнение.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте значение pH: <code>ph = float(input())</code>.</li>
+                      <li>Кислая среда — это pH меньше 7: <code>ph &lt; 7</code>.</li>
+                      <li>Выведите результат сравнения: <code>print(ph &lt; 7)</code>.</li>
+                      <li>Сверьтесь с примером: 5.5 дает True, а 7 — False.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_01_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -324,12 +328,16 @@ True</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте три значения: <code>buffer_volume = float(input())</code>, <code>sample_count = int(input())</code>, <code>sample_volume = float(input())</code>.</li>
-                  <li>На все пробы нужно <code>sample_count * sample_volume</code> миллилитров.</li>
-                  <li>Буфера хватит, если запас не меньше расхода: <code>buffer_volume</code> &gt;= <code>sample_count * sample_volume</code>.</li>
-                  <li>Выведите результат сравнения через <code>print</code>: <code>buffer_volume</code> &gt;= <code>sample_count * sample_volume</code>; сверьтесь с примером: 9.5, 4, 2.5 дают False.</li>
-                </ol>
+                <p class="hint-idea">Сравните запас буфера с расходом на все пробы. Буфера хватает и тогда, когда его ровно столько, сколько нужно, поэтому сравнение нестрогое.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте объем буфера, число проб и объем на одну пробу.</li>
+                      <li>Найдите расход: число проб, умноженное на объем одной пробы.</li>
+                      <li>Выведите результат сравнения запаса с расходом оператором <code>&gt;=</code>.</li>
+                      <li>Сверьтесь с примером: 9.5, 4, 2.5 дают False.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_01_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -399,12 +407,16 @@ True</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте порог и три измерения: <code>limit</code>, <code>first</code>, <code>second</code>, <code>third</code> через <code>float(input())</code>.</li>
-                  <li>Каждое измерение сравнивается с порогом отдельно: <code>first &gt; limit</code> и так далее.</li>
-                  <li>Сложите три сравнения: <code>(first &gt; limit)</code> + <code>(second &gt; limit)</code> + <code>(third &gt; limit)</code> — каждое дает 1 или 0.</li>
-                  <li>Выведите сумму; сверьтесь с примером: порог 2.5 и измерения 3.1, 2.4, 2.9 дают 2.</li>
-                </ol>
+                <p class="hint-idea">Ветвлений еще нет, но логические значения складываются как числа: <code>True</code> считается единицей, <code>False</code> нулем. Сумма трех сравнений и есть число измерений выше порога.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте порог и три измерения как вещественные числа.</li>
+                      <li>Сравните каждое измерение с порогом строгим оператором <code>&gt;</code>.</li>
+                      <li>Сложите три результата сравнения, каждый в скобках, и выведите сумму.</li>
+                      <li>Сверьтесь с примером: порог 2.5 и измерения 3.1, 2.4, 2.9 дают 2.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_01_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -538,12 +550,16 @@ TypeError: '&gt;' not supported between instances of 'str' and 'int'</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте обе записи: <code>first = input()</code>, <code>second = input()</code>.</li>
-                  <li>Переведите обе в числа: <code>int(first)</code> и <code>int(second)</code>.</li>
-                  <li>Сравните числа: <code>int(first) == int(second)</code>.</li>
-                  <li>Выведите результат; сверьтесь с примером: 0042 и 42 дают True, а 15 и 51 — False.</li>
-                </ol>
+                <p class="hint-idea">Строки «0042» и «42» разные, а числа одинаковые. Переведите обе записи в числа функцией <code>int()</code> и сравните числа.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте обе записи: <code>first = input()</code>, <code>second = input()</code>.</li>
+                      <li>Переведите обе в числа: <code>int(first)</code> и <code>int(second)</code>.</li>
+                      <li>Сравните числа: <code>int(first) == int(second)</code>.</li>
+                      <li>Выведите результат; сверьтесь с примером: 0042 и 42 дают True, а 15 и 51 — False.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_01_2_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -610,12 +626,16 @@ abl1</pre></td><td><pre>False</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте оба названия: <code>first = input()</code>, <code>second = input()</code>.</li>
-                  <li>Приведите оба к нижнему регистру: <code>first.lower()</code> и <code>second.lower()</code>.</li>
-                  <li>Сравните: <code>first.lower() &lt; second.lower()</code>.</li>
-                  <li>Выведите результат; сверьтесь с примером: brca1 и TP53 дают True, а Myc и abl1 — False.</li>
-                </ol>
+                <p class="hint-idea">Строки сравниваются по номерам символов, а у заглавных букв номера меньше, чем у строчных. Приведите оба названия к одному регистру и только потом сравнивайте.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте два названия.</li>
+                      <li>Приведите оба к нижнему регистру методом <code>lower()</code>.</li>
+                      <li>Выведите результат сравнения строгим оператором <code>&lt;</code>.</li>
+                      <li>Сверьтесь с примером: brca1 и TP53 дают True.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_01_2_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -682,12 +702,16 @@ C12</pre></td><td><pre>False</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте оба обозначения: <code>first = input()</code>, <code>second = input()</code>.</li>
-                  <li>Буква пробы — это <code>first[0]</code>; приведите ее к верхнему регистру: <code>first[0].upper()</code>.</li>
-                  <li>Номер — это <code>first[1:]</code>; прочитайте его числом и верните строкой: <code>str(int(first[1:]))</code>.</li>
-                  <li>Склейте ключ <code>first[0].upper() + str(int(first[1:]))</code>, так же для второй пробы, и сравните ключи; сверьтесь с примером: s012 и S12 дают True, а S12 и C12 — False.</li>
-                </ol>
+                <p class="hint-idea">Соберите из каждого обозначения «ключ», в котором записаны только существенные части: букву в одном регистре и номер без ведущих нулей. Одна проба дает одинаковые ключи.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте два обозначения.</li>
+                      <li>Букву (первый символ) приведите к верхнему регистру.</li>
+                      <li>Номер (все символы после буквы) переведите в число функцией <code>int()</code> и обратно в строку, чтобы исчезли ведущие нули.</li>
+                      <li>Склейте букву и номер для каждой пробы, сравните ключи и выведите результат; сверьтесь с примером: s012 и S12 дают True.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_01_2_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -760,12 +784,16 @@ ATGTTAGGA</pre></td><td><pre>False</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте обе последовательности: <code>before = input()</code>, <code>after = input()</code>.</li>
-                  <li>Разность длин: <code>len(after) - len(before)</code>.</li>
-                  <li>Рамка сдвинута, если разность не делится на 3: <code>(len(after) - len(before)) % 3 != 0</code>.</li>
-                  <li>Выведите результат; сверьтесь с примером: ATGAGCC длиннее ATGGCC на одну букву, и это дает True, а ATGTTAGGA короче на три — False.</li>
-                </ol>
+                <p class="hint-idea">Рамка сдвигается, если число вставленных или удаленных нуклеотидов не делится на 3. Это число равно разности длин, а знак разности на делимость не влияет.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте обе последовательности: <code>before = input()</code>, <code>after = input()</code>.</li>
+                      <li>Разность длин: <code>len(after) - len(before)</code>.</li>
+                      <li>Рамка сдвинута, если разность не делится на 3: <code>(len(after) - len(before)) % 3 != 0</code>.</li>
+                      <li>Выведите результат; сверьтесь с примером: ATGAGCC длиннее ATGGCC на одну букву, и это дает True, а ATGTTAGGA короче на три — False.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_01_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -833,12 +861,16 @@ AAG</pre></td><td><pre>0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте оба кодона и сразу приведите их к верхнему регистру: <code>first_codon = input().upper()</code>, <code>second_codon = input().upper()</code>.</li>
-                  <li>Сравните три пары букв по отдельности: <code>first_codon[0] != second_codon[0]</code> и так далее.</li>
-                  <li>Сложите три сравнения: <code>(first_codon[0] != second_codon[0])</code> + <code>(first_codon[1] != second_codon[1])</code> + <code>(first_codon[2] != second_codon[2])</code>.</li>
-                  <li>Выведите сумму; сверьтесь с примером: GCA и gTa различаются только во второй позиции и дают 1.</li>
-                </ol>
+                <p class="hint-idea">Сравните три пары букв по позициям, каждое сравнение на неравенство дает <code>True</code> или <code>False</code>, а их сумма и есть число замен. Регистр уберите до сравнения.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте оба кодона и приведите их к одному регистру.</li>
+                      <li>Сравните на неравенство первые буквы, вторые и третьи.</li>
+                      <li>Сложите три результата, каждый в скобках, и выведите сумму.</li>
+                      <li>Сверьтесь с примером: GCA и gTa дают 1.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_01_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -905,12 +937,16 @@ c12</pre></td><td><pre>False</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте оба обозначения: <code>first = input()</code>, <code>second = input()</code>.</li>
-                  <li>Буква — это <code>first[0]</code> в верхнем регистре: <code>first[0].upper()</code>.</li>
-                  <li>Номер дополните нулями слева до шести цифр: <code>f"{int(first[1:]):0&gt;6}"</code>.</li>
-                  <li>Выведите результат сравнения ключей: <code>print(key1 &lt; key2)</code>; сверьтесь с примером: s9 и S10 дают True, а S007 и c12 — False.</li>
-                </ol>
+                <p class="hint-idea">Порядок проб задается сначала буквой, потом номером. Если собрать ключ, в котором номер дополнен нулями до одинаковой длины, обычное сравнение строк расставит пробы как в журнале: «C» раньше «S», а «000009» раньше «000010».</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте два обозначения.</li>
+                      <li>Для каждого: буква в верхнем регистре плюс номер, переведенный в число и записанный f-строкой в поле шириной 6 с заполнителем «0».</li>
+                      <li>Сравните ключи строгим оператором <code>&lt;</code> и выведите результат.</li>
+                      <li>Сверьтесь с примером: s9 и S10 дают True, а S007 и c12 дают False.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_01_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

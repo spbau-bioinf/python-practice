@@ -181,7 +181,7 @@ recs <span class="tok-op">=</span> <span class="tok-builtin">list</span>(<span c
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>Опишите последовательность вектором из четырех признаков: числа букв A, C, G и T, именно в таком порядке. Выведите числа вектора через пробел.</p>
-              </div>
+              <p>Вектор соберите списковым включением по строке <code>"ACGT"</code>.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -233,12 +233,16 @@ recs <span class="tok-op">=</span> <span class="tok-builtin">list</span>(<span c
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте последовательность: <code>seq = input()</code>.</li>
-                  <li>Перебирайте буквы строки "ACGT" включением: <code>[seq.count(base) for base in "ACGT"]</code> — порядок вектора задает сама строка.</li>
-                  <li>Переведите числа в строки прямо во включении: <code>str(seq.count(base))</code> для каждой <code>base</code> из <code>"ACGT"</code>.</li>
-                  <li>Напечатайте <code>" ".join(vector)</code>; сверьтесь с примером: GATTACA дает 3 1 1 2, а CCCC — 0 4 0 0.</li>
-                </ol>
+                <p class="hint-idea">Порядок признаков задает сама строка <code>"ACGT"</code>: включение перебирает ее буквы и для каждой считает, сколько раз она встречается в последовательности. Числа сразу переводите в строки, чтобы соединить их через пробел.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность: <code>seq = input()</code>.</li>
+                      <li>Перебирайте буквы строки "ACGT" включением: <code>[seq.count(base) for base in "ACGT"]</code> — порядок вектора задает сама строка.</li>
+                      <li>Переведите числа в строки прямо во включении: <code>str(seq.count(base))</code> для каждой <code>base</code> из <code>"ACGT"</code>.</li>
+                      <li>Напечатайте <code>" ".join(vector)</code>; сверьтесь с примером: GATTACA дает 3 1 1 2, а CCCC — 0 4 0 0.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_08_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -252,7 +256,7 @@ recs <span class="tok-op">=</span> <span class="tok-builtin">list</span>(<span c
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>Разберите записи FASTA и для каждой выведите строку матрицы признаков: идентификатор без знака <code>&gt;</code> и вектор из чисел букв A, C, G, T. Строки выводите в порядке записей.</p>
-              </div>
+              <p>Вектор соберите списковым включением по строке <code>"ACGT"</code>.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -311,12 +315,16 @@ A</pre></td><td><pre>x 1 0 0 0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте число записей: <code>count = int(input())</code>.</li>
-                  <li>Перебирайте записи: <code>for index in range(count):</code> — сначала заголовок <code>name = input()[1:]</code>, затем <code>seq = input()</code>.</li>
-                  <li>Для каждой записи соберите вектор: <code>str(seq.count(base))</code> для каждой <code>base</code> из <code>"ACGT"</code>.</li>
-                  <li>Напечатайте name и <code>" ".join(vector)</code>; сверьтесь с примером: записи seq_1 и seq_2 дают две строки seq_1 3 1 1 2 и seq_2 0 2 2 0.</li>
-                </ol>
+                <p class="hint-idea">Каждая запись FASTA занимает две строки: заголовок и последовательность. Для каждой записи отрежьте знак у заголовка и постройте вектор тем же включением по строке <code>"ACGT"</code>, что и в упражнении 5.8.1 базового уровня.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте число записей.</li>
+                      <li>В цикле по записям прочитайте заголовок, отрезав первый символ срезом, и затем последовательность.</li>
+                      <li>Постройте вектор включением по буквам строки ACGT: число каждой буквы (метод <code>count()</code>), переведенное в строку.</li>
+                      <li>Выведите идентификатор и вектор через пробел; сверьтесь с примером: записи seq_1 и seq_2 дают строки seq_1 3 1 1 2 и seq_2 0 2 2 0.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_08_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -392,12 +400,16 @@ only</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте записи: <code>count = int(input())</code>; для каждой сохраните <code>name = input()[1:]</code> и вектор <code>[seq.count(base) for base in "ACGT"]</code> в список matrix.</li>
-                  <li>Соберите суммы столбцов: <code>sum(col)</code> для каждого <code>col</code> из <code>zip(*matrix)</code>; <code>zip(*matrix)</code> разворачивает матрицу.</li>
-                  <li>Для каждой строки посчитайте расстояние до среднего без деления на <code>count</code>: сумма модулей разностей <code>abs(count * value - column_sum)</code> по парам <code>value</code> и <code>column_sum</code> из <code>zip(vector, sums)</code>.</li>
-                  <li>Выберите первую строку с наименьшим distance (строгое &lt;); напечатайте суммы, округленные <code>round(column_sum / count, 2)</code>, и идентификатор; сверьтесь с примером: ACGT, AAGG и CCCT дают <code>1.0 1.33 1.0 0.67</code> и s1.</li>
-                </ol>
+                <p class="hint-idea">Средний вектор состоит из средних по столбцам матрицы, а столбцы дает <code>zip()</code> со звездочкой. Сравнивать расстояния можно без деления: если умножить каждый вектор на число записей, среднее превратится в сумму столбца, и дроби не понадобятся.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте записи: идентификаторы сохраните в один список, векторы признаков (включение по буквам ACGT) в другой, это матрица.</li>
+                      <li>Суммы столбцов соберите включением по столбцам из <code>zip()</code> со звездочкой перед матрицей, складывая функцией <code>sum()</code>.</li>
+                      <li>Для каждого вектора посчитайте расстояние до среднего, умноженное на число записей: сумму модулей (функция <code>abs()</code>) разностей между элементом вектора, умноженным на число записей, и суммой его столбца. Лучший вектор меняйте только при строго меньшем расстоянии.</li>
+                      <li>Выведите суммы столбцов, деленные на число записей и округленные функцией <code>round()</code> до двух цифр, и идентификатор лучшей записи; сверьтесь с примером: ACGT, AAGG и CCCT дают <code>1.0 1.33 1.0 0.67</code> и s1.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_08_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -474,12 +486,16 @@ ACGT</pre></td><td><pre>1 1 1 1</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте число записей: <code>count = int(input())</code>.</li>
-                  <li>Для каждой записи прочитайте заголовок (он не нужен) и последовательность: <code>input()</code>, затем <code>seq = input()</code>.</li>
-                  <li>Соберите матрицу matrix из векторов <code>[seq.count(base) for base in "ACGT"]</code>, затем сложите столбцы: <code>[sum(col) for col in zip(*matrix)]</code>.</li>
-                  <li>Напечатайте суммы через пробел; сверьтесь с примером: GATTACA и CCGG дают 3 3 3 2, а одна ACGT — 1 1 1 1.</li>
-                </ol>
+                <p class="hint-idea">Постройте матрицу признаков, как в упражнении 5.8.1 базового уровня, и сложите ее столбцы: столбцы дает <code>zip()</code> со звездочкой, а сумму столбца функция <code>sum()</code>. Заголовки читать нужно, но сохранять не обязательно.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте число записей: <code>count = int(input())</code>.</li>
+                      <li>Для каждой записи прочитайте заголовок (он не нужен) и последовательность: <code>input()</code>, затем <code>seq = input()</code>.</li>
+                      <li>Соберите матрицу matrix из векторов <code>[seq.count(base) for base in "ACGT"]</code>, затем сложите столбцы: <code>[sum(col) for col in zip(*matrix)]</code>.</li>
+                      <li>Напечатайте суммы через пробел; сверьтесь с примером: GATTACA и CCGG дают 3 3 3 2, а одна ACGT — 1 1 1 1.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_08_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -552,12 +568,16 @@ ACGT</pre></td><td><pre>x 0.25 0.25 0.25 0.25</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте число записей: <code>count = int(input())</code>.</li>
-                  <li>Для каждой записи читайте <code>name = input()[1:]</code> и <code>seq = input()</code>.</li>
-                  <li>Соберите доли включением: <code>seq.count(base)</code> разделите на <code>len(seq)</code>, округлите до двух знаков (<code>round(..., 2)</code>) и переведите в строку функцией <code>str</code>.</li>
-                  <li>Напечатайте name и <code>" ".join(shares)</code>; сверьтесь с примером: GATTACA дает 0.43 0.14 0.14 0.29, а ACGT — 0.25 0.25 0.25 0.25.</li>
-                </ol>
+                <p class="hint-idea">Это вектор признаков, в котором каждое число разделено на длину последовательности. Деление и округление до двух цифр после точки делайте прямо в выражении включения, а результат переводите в строку.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте число записей.</li>
+                      <li>В цикле по записям прочитайте идентификатор (без первого символа) и последовательность.</li>
+                      <li>Включением по буквам ACGT соберите доли: число буквы (метод <code>count()</code>), деленное на длину, округленное функцией <code>round()</code> до двух цифр и переведенное в строку.</li>
+                      <li>Выведите идентификатор и доли через пробел; сверьтесь с примером: GATTACA дает 0.43 0.14 0.14 0.29.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_08_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -633,12 +653,16 @@ CCCC</pre></td><td><pre>a b 8</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте записи: <code>count = int(input())</code>; сохраните <code>name = input()[1:]</code> и вектор <code>[seq.count(base) for base in "ACGT"]</code> в список matrix.</li>
-                  <li>Перебирайте пары без повторов: <code>index</code> пробегает <code>range(count)</code>, а <code>inner_index</code> — <code>range(index + 1, count)</code>.</li>
-                  <li>Считайте расстояние: сумма <code>abs(value - other_value)</code> по парам из <code>matrix[index]</code> и <code>matrix[inner_index]</code>.</li>
-                  <li>Заменяйте лучшую пару только при строгом <code>distance &lt; best</code> (лучшее начните с None); напечатайте идентификаторы и distance; сверьтесь с примером: ACGT, AAGG и ACGG дают s1 s3 2, а AAAA и CCCC — a b 8.</li>
-                </ol>
+                <p class="hint-idea">Перебирайте пары записей так, чтобы второй номер был больше первого, как в задаче со звездочкой 5.7 среднего уровня: тогда каждая пара проверяется один раз и в нужном порядке. Лучшую пару меняйте только при строго меньшем расстоянии, и при ничьей останется первая.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте записи: идентификаторы в один список, векторы признаков в другой.</li>
+                      <li>Двумя вложенными циклами перебирайте пары номеров: внутренний начинается со следующего за внешним.</li>
+                      <li>Расстояние пары равно сумме модулей (функция <code>abs()</code>) разностей чисел по парам из <code>zip()</code> двух векторов.</li>
+                      <li>Запоминайте расстояние и номера пары, если лучшей пары еще нет (<code>None</code>) или расстояние строго меньше; выведите идентификаторы и расстояние. Сверьтесь с примером: ACGT, AAGG и ACGG дают s1 s3 2.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_08_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

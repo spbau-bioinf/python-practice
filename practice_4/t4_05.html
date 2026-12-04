@@ -137,7 +137,7 @@
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>Пурины в ДНК&nbsp;— это аденин A и гуанин G. Посчитайте, сколько пуринов в последовательности. Заведите счетчик до цикла и увеличивайте его в теле, когда буква A или G.</p>
-              </div>
+              <p>Обходите последовательность циклом <code>for</code>.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -188,12 +188,16 @@
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте последовательность: <code>seq = input()</code>.</li>
-                  <li>Заведите счетчик до цикла: <code>count = 0</code>.</li>
-                  <li>В цикле <code>for base in seq:</code> увеличивайте счетчик, когда <code>base == "A" or base == "G"</code>.</li>
-                  <li>Выведите count; сверьтесь с примером: GATTACA дает 4, а CTTC — 0.</li>
-                </ol>
+                <p class="hint-idea">Счетчик заводится до цикла и увеличивается в теле, когда буква подходит. После цикла в нем окажется ответ.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность: <code>seq = input()</code>.</li>
+                      <li>Заведите счетчик до цикла: <code>count = 0</code>.</li>
+                      <li>В цикле <code>for base in seq:</code> увеличивайте счетчик, когда <code>base == "A" or base == "G"</code>.</li>
+                      <li>Выведите count; сверьтесь с примером: GATTACA дает 4, а CTTC — 0.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_05_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -207,7 +211,7 @@
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>Масса одной цепи ДНК складывается из масс ее звеньев, нуклеотидов. Средняя масса нуклеотида в цепи: A 313, C 289, G 329, T 304&nbsp;г/моль (значения округлены до целых; источник: <a href="https://www.thermofisher.com/us/en/home/references/ambion-tech-support/rna-tools-and-calculators/dna-and-rna-molecular-weights-and-conversions.html">Thermo Fisher</a>). У отдельных нуклеотидов, не связанных в цепь, массы больше, но в задаче нужны именно эти числа. Небольшую поправку на концы цепи в задаче не учитывают, поэтому такую массу называют условной. Например, для первого примера из таблицы: <span class="formula">313 + 289 + 329 + 304 = 1235</span>. Найдите условную массу последовательности.</p>
-              </div>
+              <p>Решите задачу циклом <code>for</code>.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -258,12 +262,16 @@
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте последовательность: <code>seq = input()</code>; заведите <code>mass = 0</code>.</li>
-                  <li>В цикле <code>for base in seq:</code> добавляйте массу буквы: A — 313, C — 289, G — 329.</li>
-                  <li>Последней веткой <code>else</code> обработайте T: прибавьте 304.</li>
-                  <li>Выведите mass; сверьтесь с примером: ACGT дает 1235, а GGG — 987.</li>
-                </ol>
+                <p class="hint-idea">Это та же схема накопления, что со счетчиком, только к сумме прибавляется не единица, а масса буквы. Какую массу прибавить, выбирает цепочка условий по букве.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность и заведите сумму массы, равную нулю.</li>
+                      <li>Обходите буквы циклом <code>for</code>.</li>
+                      <li>Цепочкой <code>if</code>, <code>elif</code>, <code>else</code> прибавьте массу буквы из таблицы условия.</li>
+                      <li>После цикла выведите сумму; сверьтесь с примером: ACGT дает 1235.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_05_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -334,12 +342,16 @@ ACGT</pre></td><td><pre>NA</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте обе строки: <code>first = input()</code>, <code>second = input()</code>; заведите <code>ts = 0</code> и <code>tv = 0</code>.</li>
-                  <li>В цикле по индексам сравните буквы: при <code>first_base == "N"</code>, <code>second_base == "N"</code> или <code>first_base == second_base</code> пропускайте позицию.</li>
-                  <li>Транзиция — обе буквы из одной группы: <code>first_base in "AG"</code> и <code>second_base in "AG"</code>, либо обе из <code>"CT"</code>; все остальное — трансверсия.</li>
-                  <li>Если <code>tv == 0</code>, выведите NA, иначе <code>round(ts / tv, 2)</code>; сверьтесь с примером: AGCTAGNT и GGTTCANC дают 4.0, а две одинаковые строки — NA.</li>
-                </ol>
+                <p class="hint-idea">В одном проходе по позициям ведите два счетчика. Позиции с N и одинаковые буквы пропускайте; для остальных решите, из одной ли группы обе буквы. Деление на ноль трансверсий разберите отдельно.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте две строки и заведите счетчики транзиций и трансверсий.</li>
+                      <li>Переберите индексы; если в позиции есть N или буквы совпадают, перейдите к следующей командой <code>continue</code>.</li>
+                      <li>Если обе буквы из «AG» или обе из «CT», это транзиция, иначе трансверсия.</li>
+                      <li>Если трансверсий нет, выведите NA, иначе отношение, округленное до двух знаков. Сверьтесь с примером из таблицы.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_05_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -406,7 +418,7 @@ ACGT</pre></td><td><pre>NA</pre></td></tr>
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>Найдите GC-состав последовательности: процент букв G и C среди всех букв. Посчитайте G и C в цикле, без метода <code>count()</code>.</p>
-              </div>
+              <p>Обходите последовательность циклом <code>for</code>.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -457,12 +469,16 @@ ACGT</pre></td><td><pre>NA</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте последовательность: <code>seq = input()</code>; заведите <code>gc = 0</code>.</li>
-                  <li>В цикле <code>for base in seq:</code> считайте подходящие буквы: <code>if base in "GC": gc = gc + 1</code>.</li>
-                  <li>После цикла поделите на длину и умножьте на 100: <code>gc / len(seq) * 100</code>.</li>
-                  <li>Округлите до одного знака и выведите; сверьтесь с примером: GATTACA дает 28.6, а GGCC — 100.0.</li>
-                </ol>
+                <p class="hint-idea">Посчитайте буквы G и C в цикле, как в счетчике пуринов, а после цикла переведите счет в проценты от длины и округлите.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность: <code>seq = input()</code>; заведите <code>gc = 0</code>.</li>
+                      <li>В цикле <code>for base in seq:</code> считайте подходящие буквы: <code>if base in "GC": gc = gc + 1</code>.</li>
+                      <li>После цикла поделите на длину и умножьте на 100: <code>gc / len(seq) * 100</code>.</li>
+                      <li>Округлите до одного знака и выведите; сверьтесь с примером: GATTACA дает 28.6, а GGCC — 100.0.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_05_2_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -476,7 +492,7 @@ ACGT</pre></td><td><pre>NA</pre></td></tr>
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>Последовательность записана на нескольких строках, после последней стоит строка <code>done</code>. Найдите GC-состав всей последовательности. Здесь можно пользоваться методом <code>count()</code>: цикл нужен для строк.</p>
-              </div>
+              <p>Строки читайте в цикле <code>while</code> до строки <code>done</code>.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -530,12 +546,16 @@ done</pre></td><td><pre>100.0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Заведите <code>gc = 0</code> и <code>total = 0</code>.</li>
-                  <li>Читайте в бесконечном цикле: <code>while True:</code> — при <code>line == "done"</code> выходите через break.</li>
-                  <li>К числителю добавляйте <code>line.count("G") + line.count("C")</code>, к знаменателю — <code>len(line)</code>.</li>
-                  <li>После цикла выведите <code>round(gc / total * 100, 1)</code>; сверьтесь с примером: GGAT и TTAC дают 37.5, а CCGG — 100.0.</li>
-                </ol>
+                <p class="hint-idea">Последовательность разбита на строки, поэтому GC-состав нужно считать по всем строкам вместе: копите в цикле и число букв G и C, и общее число букв, а делите только после цикла.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Заведите два накопителя: число букв G и C и общее число букв.</li>
+                      <li>Читайте строки в цикле <code>while</code> до done.</li>
+                      <li>Для каждой строки прибавьте к первому накопителю буквы G и C (<code>count()</code>), ко второму длину строки.</li>
+                      <li>После цикла выведите процент, округленный до одного знака; сверьтесь с примером: GGAT и TTAC дают 37.5.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_05_2_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -549,7 +569,7 @@ done</pre></td><td><pre>100.0</pre></td></tr>
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>GC-состав, доля букв G и C в процентах, разобран в разделе выше. Коды IUPAC (<a href="../practice_3/t3_09.html">страница 09 практики 3</a>) обозначают позицию, где возможен один из нескольких нуклеотидов. S значит C или G, поэтому считается как целая буква G или C. W значит A или T и в GC-состав не идет. R (A или G), Y (C или T), K (G или T) и M (A или C) считаются за половину: только один из двух вариантов G или C. N значит любой нуклеотид, такая позиция не учитывается ни в числителе, ни в знаменателе. Выведите GC-состав в процентах, округленный функцией <code>round()</code> до одного знака. Если учитывать нечего, выведите 0.0.</p>
-              </div>
+              <p>Решите задачу циклом <code>for</code>.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -600,12 +620,16 @@ done</pre></td><td><pre>100.0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте последовательность: <code>seq = input()</code>; заведите <code>gc = 0</code> и <code>total = 0</code>.</li>
-                  <li>В цикле <code>for base in seq:</code> пропускайте N: <code>if base == "N": continue</code>; иначе увеличивайте total.</li>
-                  <li>Буквы <code>G, C, S</code> дают в числитель 1, а <code>R, Y, K, M</code> — 0.5.</li>
-                  <li>Если total равна нулю, выведите 0.0, иначе <code>round(100 * gc / total, 1)</code>; сверьтесь с примером: GCAT дает 50.0, а SSWN — 66.7.</li>
-                </ol>
+                <p class="hint-idea">Каждая буква добавляет в числитель свою долю: 1, 0.5 или 0. Буква N не входит ни в числитель, ни в знаменатель, поэтому ее удобно сразу пропустить <code>continue</code>. Если считать было нечего, делить нельзя.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность; заведите числитель и знаменатель, равные нулю.</li>
+                      <li>Обходите буквы; букву N пропускайте командой <code>continue</code>, для остальных увеличьте знаменатель.</li>
+                      <li>Прибавьте к числителю 1 за G, C и S и 0.5 за R, Y, K и M.</li>
+                      <li>Если знаменатель нулевой, выведите 0.0, иначе процент, округленный до одного знака; сверьтесь с примером: SSWN дает 66.7.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_05_2_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -678,12 +702,16 @@ done</pre></td><td><pre>4.0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Заведите <code>count = 0</code> и <code>total = 0</code>.</li>
-                  <li>Читайте в бесконечном цикле: <code>while True:</code> — при <code>read == "done"</code> выходите через break.</li>
-                  <li>Для каждого прочтения увеличивайте count на единицу, а total — на <code>len(read)</code>.</li>
-                  <li>Если прочтений не было, выведите 0.0, иначе <code>round(total / count, 1)</code>; сверьтесь с примером: ACGT, AC и GGGTTT дают 4.0, а одна строка done — 0.0.</li>
-                </ol>
+                <p class="hint-idea">Для среднего нужны два накопителя: число прочтений и сумма длин. Если прочтений не было, делить нельзя, и этот случай разбирается отдельно.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Заведите <code>count = 0</code> и <code>total = 0</code>.</li>
+                      <li>Читайте в бесконечном цикле: <code>while True:</code> — при <code>read == "done"</code> выходите через break.</li>
+                      <li>Для каждого прочтения увеличивайте count на единицу, а total — на <code>len(read)</code>.</li>
+                      <li>Если прочтений не было, выведите 0.0, иначе <code>round(total / count, 1)</code>; сверьтесь с примером: ACGT, AC и GGGTTT дают 4.0, а одна строка done — 0.0.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_05_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -748,12 +776,16 @@ done</pre></td><td><pre>4.0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте последовательность: <code>seq = input()</code>; заведите <code>count_c = 0</code>, <code>count_g = 0</code> и <code>cg = 0</code>.</li>
-                  <li>В цикле по индексам при <code>seq[index] == "C"</code> увеличьте count_c; проверьте соседа: <code>index + 1 &lt; len(seq)</code> и <code>seq[index + 1] == "G"</code> — тогда увеличьте cg.</li>
-                  <li>Букву G считайте веткой <code>elif</code>.</li>
-                  <li>Если <code>count_c == 0 or count_g == 0</code>, выведите 0.0, иначе округлите <code>cg * len(seq) / (count_c * count_g)</code> до двух знаков: <code>round(..., 2)</code>; сверьтесь с примером: CGCGAATT дает 4.0, а CCCC — 0.0.</li>
-                </ol>
+                <p class="hint-idea">За один проход по индексам можно посчитать и буквы C и G, и пары CG: у буквы C загляните на соседа справа, но только если он есть. Если букв C или G нет, ожидаемое число равно нулю, и делить нельзя.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность и заведите три счетчика: C, G и пар CG.</li>
+                      <li>Перебирайте индексы: при C увеличьте счетчик C и, если справа есть соседняя буква G, счетчик пар.</li>
+                      <li>При G увеличьте счетчик G.</li>
+                      <li>Если C или G нет, выведите 0.0, иначе отношение по формуле условия, округленное до двух знаков; сверьтесь с примером: CGCGAATT дает 4.0.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_05_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -820,12 +852,16 @@ done</pre></td><td><pre>4.0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте последовательность и ширину окна: <code>seq = input()</code>, <code>window_size = int(input())</code>; заведите <code>diff = 0</code> и <code>count = 0</code>.</li>
-                  <li>В цикле по индексам добавляйте вошедшую букву: G увеличивает diff, C уменьшает.</li>
-                  <li>Когда <code>index &gt;= window_size</code>, уберите вышедшую букву <code>seq[index - window_size]</code> обратными действиями.</li>
-                  <li>Когда окно уже полное (<code>index &gt;= window_size - 1</code>) и <code>diff == 0</code>, увеличьте count; сверьтесь с примером: GCAGG при window_size = 2 дает 1, а ATAT — 3.</li>
-                </ol>
+                <p class="hint-idea">Окно сбалансировано, когда разность чисел G и C в нем равна нулю. Разность не нужно пересчитывать заново: при сдвиге окна учтите только букву, которая вошла справа, и букву, которая вышла слева.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность и ширину окна; заведите разность и счетчик окон.</li>
+                      <li>Перебирайте индексы: вошедшая буква G увеличивает разность, C уменьшает.</li>
+                      <li>Если окно уже длиннее ширины, уберите вышедшую слева букву обратным действием.</li>
+                      <li>Когда окно полное и разность равна нулю, увеличьте счетчик; выведите его. Сверьтесь с примером: ATAT при ширине 2 дает 3.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t4_05_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

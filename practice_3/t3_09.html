@@ -212,7 +212,7 @@ False</pre></div>
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>Дана одна буква последовательности, прописная или строчная. Определите ее группу: пурин (A или G), пиримидин (C или T), неоднозначный код (R, Y, S, W, K, M, B, D, H, V, N) или недопустимая буква. Воспользуйтесь цепочкой <code>elif</code> и строками-алфавитами.</p>
-              </div>
+              <p>Принадлежность буквы группе проверяйте оператором <code>in</code>.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -264,12 +264,16 @@ False</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте букву и приведите ее к верхнему регистру: <code>base = input().upper()</code>.</li>
-                  <li>Пурины — <code>base in "AG"</code>, пиримидины — <code>base in "CT"</code>.</li>
-                  <li>Неоднозначные коды — <code>base in "RYSWKMBDHVN"</code>.</li>
-                  <li>Все остальное — <code>else</code>; выведите слово; сверьтесь с примером: g дает пурин, а X — недопустимая.</li>
-                </ol>
+                <p class="hint-idea">Группы проверяются цепочкой <code>elif</code>, а принадлежность группе удобно проверить оператором <code>in</code> по строке-алфавиту группы. Регистр уберите до проверок.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте букву и приведите ее к верхнему регистру: <code>base = input().upper()</code>.</li>
+                      <li>Пурины — <code>base in "AG"</code>, пиримидины — <code>base in "CT"</code>.</li>
+                      <li>Неоднозначные коды — <code>base in "RYSWKMBDHVN"</code>.</li>
+                      <li>Все остальное — <code>else</code>; выведите слово; сверьтесь с примером: g дает пурин, а X — недопустимая.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_09_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -336,12 +340,16 @@ ACGT</pre></td><td><pre>пробел в ID</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте обе строки: <code>header = input()</code>, <code>seq = input()</code>.</li>
-                  <li>Идентификатор — <code>sid = header[1:]</code>; первая проверка — <code>header.startswith("&gt;")</code>.</li>
-                  <li>Дальше по порядку: <code>" " in sid</code>, затем <code>1 &lt;= len(sid) &lt;= 25</code>, затем <code>seq</code> непустая.</li>
-                  <li>Если все правила выполнены, выведите <code>sid</code> и длину через пробел; сверьтесь с примером: NM_000546 и ATGGAGGAGCCG дают <code>NM_000546 12</code>, а seq 1 — пробел в ID.</li>
-                </ol>
+                <p class="hint-idea">Правила проверяются по порядку, и сообщается о первом нарушенном: каждое следующее правило имеет смысл проверять, только если предыдущие выполнены. Идентификатор начинается после знака >.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку-определение и последовательность; идентификатор возьмите срезом без первого символа.</li>
+                      <li>Цепочкой условий проверьте: строка начинается с > (<code>startswith()</code>), в идентификаторе нет пробела (<code>in</code>), длина идентификатора от 1 до 25.</li>
+                      <li>Последнее правило: последовательность не пустая.</li>
+                      <li>Если все правила выполнены, выведите идентификатор и длину последовательности через пробел; сверьтесь с примером из таблицы.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_09_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -407,12 +415,16 @@ ACGT</pre></td><td><pre>пробел в ID</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте последовательность: <code>seq = input()</code>; для подсчетов возьмите <code>text = seq.upper()</code>.</li>
-                  <li>Сумма известных букв: <code>known = text.count("A")</code> + <code>text.count("C")</code> + <code>text.count("G")</code> + <code>text.count("T")</code> + <code>text.count("N")</code>.</li>
-                  <li>Правила по порядку: пустая строка, <code>known != len(text)</code>, <code>text.count("N") &gt; len(text) / 2</code>, <code>seq.islower()</code>.</li>
-                  <li>Выведите результат первого сработавшего правила или <code>OK</code>; сверьтесь с примером: ACGTNNACGT дает OK, а acgtacgt — замаскирована.</li>
-                </ol>
+                <p class="hint-idea">Проверка «нет лишних символов» без циклов: посчитайте допустимые буквы методом <code>count()</code> и сравните сумму с длиной. Правила идут по порядку; подсчеты удобно делать в одном регистре, а признак маскировки смотреть в исходной строке.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность и сделайте ее копию в верхнем регистре для подсчетов.</li>
+                      <li>Сложите числа букв A, C, G, T и N в копии.</li>
+                      <li>Цепочкой условий проверьте по порядку: строка пустая; сумма не равна длине; букв N больше половины длины; исходная строка целиком строчная (<code>islower()</code>).</li>
+                      <li>Выведите сообщение первого сработавшего правила или OK; сверьтесь с примером из таблицы.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_09_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -482,12 +494,16 @@ ACGT</pre></td><td><pre>пробел в ID</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку: <code>line = input()</code>; для подсчетов возьмите <code>text = line.upper()</code>.</li>
-                  <li>Сумма допустимых букв: <code>known = text.count("A")</code> + <code>text.count("C")</code> + <code>text.count("G")</code> + <code>text.count("T")</code> + <code>text.count("N")</code>.</li>
-                  <li>Проверки по порядку: <code>not line</code>, <code>line.startswith("&gt;")</code>, <code>known == len(text)</code>.</li>
-                  <li>В оставшемся случае выведите <code>ошибка</code>; сверьтесь с примером: &gt;S7 control дает определение, а acgtnACGT — последовательность.</li>
-                </ol>
+                <p class="hint-idea">Типы проверяются по порядку. Последовательность определяется тем, что в ней нет других символов, кроме A, C, G, T и N: сумма их подсчетов совпадает с длиной строки.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку: <code>line = input()</code>; для подсчетов возьмите <code>text = line.upper()</code>.</li>
+                      <li>Сумма допустимых букв: <code>known = text.count("A")</code> + <code>text.count("C")</code> + <code>text.count("G")</code> + <code>text.count("T")</code> + <code>text.count("N")</code>.</li>
+                      <li>Проверки по порядку: <code>not line</code>, <code>line.startswith("&gt;")</code>, <code>known == len(text)</code>.</li>
+                      <li>В оставшемся случае выведите <code>ошибка</code>; сверьтесь с примером: &gt;S7 control дает определение, а acgtnACGT — последовательность.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_09_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -554,12 +570,16 @@ G</pre></td><td><pre>G</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте две буквы: <code>first_base = input()</code>, <code>second_base = input()</code>.</li>
-                  <li>Приведите пару к алфавитному порядку: если <code>first_base &lt; second_base</code>, то <code>pair = first_base + second_base</code>, иначе <code>pair = second_base + first_base</code>.</li>
-                  <li>Одинаковые буквы — сама буква; иначе сравните pair с шестью парами: AG, CT, CG, AT, GT и AC.</li>
-                  <li>Выведите код: R, Y, S, W, K, M или саму букву; сверьтесь с примером: T и C дают Y, а G и G — G.</li>
-                </ol>
+                <p class="hint-idea">Буквы приходят в любом порядке, а код у пары один. Если упорядочить пару по алфавиту, останется сравнить ее с шестью парами из таблицы.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте две буквы.</li>
+                      <li>Если буквы одинаковы, кодом будет сама буква.</li>
+                      <li>Иначе склейте буквы в алфавитном порядке: выберите порядок сравнением букв.</li>
+                      <li>Цепочкой условий сравните пару с AG, CT, CG, AT, GT и AC и выведите код; сверьтесь с примером: T и C дают Y.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_09_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -624,12 +644,16 @@ G</pre></td><td><pre>G</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте запись и приведите ее к верхнему регистру: <code>text = input().upper()</code>.</li>
-                  <li>Сосчитайте группы: двухвариантные <code>R, Y, S, W, K, M</code>, трехвариантные <code>B, D, H, V</code>, четырехвариантный <code>N</code>, точные <code>A, C, G, T</code>.</li>
-                  <li>Если сумма подсчетов не совпала с <code>len(text)</code>, в записи есть недопустимый символ.</li>
-                  <li>Иначе выведите <code>2 ** two * 3 ** three * 4 ** four</code>; сверьтесь с примером: GCNRT дает 8, а acgt — 1.</li>
-                </ol>
+                <p class="hint-idea">Варианты разных позиций перемножаются, поэтому ответ равен двойке в степени числа двухвариантных букв, умноженной на тройку и четверку в соответствующих степенях. Числа букв каждой группы дает <code>count()</code>; если сумма подсчетов меньше длины, в записи есть лишний символ.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте запись и приведите ее к верхнему регистру.</li>
+                      <li>Посчитайте отдельно двухвариантные буквы (R, Y, S, W, K, M), трехвариантные (B, D, H, V), букву N и точные буквы A, C, G, T.</li>
+                      <li>Проверьте правила из условия по порядку; если сумма всех подсчетов не равна длине, в записи недопустимый символ.</li>
+                      <li>Иначе выведите произведение степеней: 2, 3 и 4 в степенях, равных числам букв групп; сверьтесь с примером: GCNRT дает 8.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_09_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

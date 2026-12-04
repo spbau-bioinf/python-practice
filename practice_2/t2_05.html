@@ -221,12 +221,16 @@ ATGCGTACC</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку: <code>seq = input()</code>.</li>
-                  <li>В мРНК вместо каждой буквы T стоит U, остальные буквы не меняются.</li>
-                  <li>Замените все T сразу: <code>seq.replace("T", "U")</code>.</li>
-                  <li>Выведите результат: <code>print(seq.replace("T", "U"))</code>; сверьтесь с примером: ATGGCTTAA превращается в AUGGCUUAA.</li>
-                </ol>
+                <p class="hint-idea">Метод <code>replace()</code> заменяет все вхождения одной подстроки на другую сразу. Здесь нужна одна замена: T на U.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку: <code>seq = input()</code>.</li>
+                      <li>В мРНК вместо каждой буквы T стоит U, остальные буквы не меняются.</li>
+                      <li>Замените все T сразу: <code>seq.replace("T", "U")</code>.</li>
+                      <li>Выведите результат: <code>print(seq.replace("T", "U"))</code>; сверьтесь с примером: ATGGCTTAA превращается в AUGGCUUAA.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_05_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -291,12 +295,16 @@ ATGCGTACC</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку: <code>seq = input()</code>.</li>
-                  <li>Строчные буквы и есть повтор, поэтому каждую из них заменяют на N.</li>
-                  <li>Сделайте четыре замены подряд: <code>a</code>, <code>c</code>, <code>g</code> и <code>t</code> на <code>N</code>.</li>
-                  <li>Выведите результат; сверьтесь с примером: ATGacgtTGA превращается в ATGNNNNTGA.</li>
-                </ol>
+                <p class="hint-idea">Повтор записан строчными буквами, и каждую строчную букву нужно заменить на N. Метод <code>replace()</code> заменяет одну подстроку, поэтому понадобится несколько замен подряд, по одной на каждую строчную букву.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность.</li>
+                      <li>Замените строчную a на N методом <code>replace()</code>.</li>
+                      <li>Так же замените c, g и t: вызовы можно записать цепочкой.</li>
+                      <li>Выведите результат; сверьтесь с примером: ATGacgtTGA превращается в ATGNNNNTGA.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_05_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -361,12 +369,16 @@ ATGCGTACC</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку: <code>seq = input()</code>.</li>
-                  <li>Если сначала заменить A на T, а затем T на A, вторая замена вернет обратно и те буквы, которые получились из A.</li>
-                  <li>Поэтому заменяйте парами и временно переводите результат в строчные: <code>A</code> на <code>t</code>, затем <code>T</code> на <code>a</code>, затем <code>G</code> на <code>c</code> и <code>C</code> на <code>g</code>.</li>
-                  <li>Верните заглавные и разверните строку: <code>comp.upper()[::-1]</code>; сверьтесь с примером: ATGCC дает GGCAT.</li>
-                </ol>
+                <p class="hint-idea">Если заменить A на T, а потом T на A, вторая замена вернет и только что полученные T. Нужен промежуточный вид букв, которого нет в исходной строке: например, строчные буквы. После замен остается вернуть заглавные и развернуть строку.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность.</li>
+                      <li>Замените каждую букву на комплементарную строчную: A на t, T на a, G на c, C на g, цепочкой <code>replace()</code>.</li>
+                      <li>Переведите результат в заглавные буквы методом <code>upper()</code>.</li>
+                      <li>Разверните строку срезом с шагом −1 и выведите; сверьтесь с примером: ATGCC дает GGCAT.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_05_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -476,12 +488,16 @@ False</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку: <code>seq = input()</code>.</li>
-                  <li>Уберите все пробелы: <code>seq.replace(" ", "")</code>.</li>
-                  <li>Приведите буквы к заглавным: <code>seq.replace(" ", "").upper()</code>.</li>
-                  <li>Выведите запись и ее длину: <code>print(seq)</code> и <code>print(len(seq))</code>.</li>
-                </ol>
+                <p class="hint-idea">Нужны две правки: убрать все пробелы и сделать буквы заглавными. Пробел удаляется заменой на пустую строку; длину считайте уже у готовой записи.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку: <code>seq = input()</code>.</li>
+                      <li>Уберите все пробелы: <code>seq.replace(" ", "")</code>.</li>
+                      <li>Приведите буквы к заглавным: <code>seq.replace(" ", "").upper()</code>.</li>
+                      <li>Выведите запись и ее длину: <code>print(seq)</code> и <code>print(len(seq))</code>.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_05_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -545,12 +561,16 @@ False</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку: <code>seq = input()</code>.</li>
-                  <li>Уберите пробелы по краям и приведите регистр к одному: <code>seq.strip().upper()</code>.</li>
-                  <li>Уберите все допустимые буквы: четыре замены A, C, G, T на пустую строку.</li>
-                  <li>Строка пригодна, только если ничего не осталось: <code>print(rest == "")</code>; сверьтесь с примером: ACGNT дает False.</li>
-                </ol>
+                <p class="hint-idea">Удобно проверить «от противного»: уберите из строки все допустимые буквы. Строка пригодна, если после этого ничего не осталось. Пробелы по краям и регистр уберите до проверки.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку, уберите пробелы по краям методом <code>strip()</code> и приведите буквы к одному регистру.</li>
+                      <li>Удалите буквы A, C, G и T: замените каждую на пустую строку цепочкой <code>replace()</code>.</li>
+                      <li>Строка пригодна, если остаток пустой: выведите результат сравнения остатка с пустой строкой.</li>
+                      <li>Сверьтесь с примером: ACGNT дает False.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_05_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -615,12 +635,16 @@ False</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку: <code>seq = input()</code>.</li>
-                  <li>Замены делайте парами через временный символ, которого нет в последовательности, например цифру: <code>A</code> на <code>1</code>, <code>T</code> на <code>A</code>, <code>1</code> на <code>T</code>.</li>
-                  <li>Так же поступите с G и C, затем отдельно с четырьмя строчными буквами.</li>
-                  <li>Разверните результат: <code>comp[::-1]</code>; сверьтесь с примером: ATGcgtTA дает TAacgCAT.</li>
-                </ol>
+                <p class="hint-idea">Прием со строчными буквами здесь не подходит: регистр нужно сохранить. Меняйте пару букв через временный символ, которого нет в последовательности, например цифру, и так для каждой пары в обоих регистрах.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте последовательность.</li>
+                      <li>Поменяйте A и T местами через временный символ: A на цифру, T на A, цифру на T.</li>
+                      <li>Так же поменяйте G и C, затем строчные a и t, g и c (свои временные символы для каждой пары).</li>
+                      <li>Разверните результат срезом с шагом −1 и выведите; сверьтесь с примером: ATGcgtTA дает TAacgCAT.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_05_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

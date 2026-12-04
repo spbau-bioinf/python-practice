@@ -647,7 +647,7 @@ window.PRACTICE_MANIFEST = {
      "level": "exercise",
      "section": "s4",
      "id": "ex-2-advanced-task",
-     "title": "Упражнение 1.9.2. Выход ДНК в микрограммах",
+     "title": "Упражнение 1.9.2. Концентрация в трех единицах",
      "group": "ex-2",
      "variant": "advanced"
     }
@@ -1088,7 +1088,7 @@ window.PRACTICE_MANIFEST = {
     "file": "t1_09_2_advanced.py",
     "page": "t1_09.html",
     "id": "ex-2-advanced-task",
-    "title": "Упражнение 1.9.2. Выход ДНК в микрограммах",
+    "title": "Упражнение 1.9.2. Концентрация в трех единицах",
     "group": "ex-2",
     "variant": "advanced"
    },
@@ -1339,7 +1339,7 @@ window.PRACTICE_MANIFEST = {
    "file": "t1_09_2_advanced.py",
    "page": "t1_09.html",
    "id": "ex-2-advanced-task",
-   "title": "Упражнение 1.9.2. Выход ДНК в микрограммах",
+   "title": "Упражнение 1.9.2. Концентрация в трех единицах",
    "group": "ex-2",
    "variant": "advanced"
   },

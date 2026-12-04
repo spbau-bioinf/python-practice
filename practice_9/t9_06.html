@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ru" data-theory-default="full" data-theory="full" data-home="../index.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>Отладка, журнал. Практика 9. Python</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="../site-config.js"></script>
+  <script src="theme.js"></script>
+  <script src="data/practice.js"></script>
+  <script src="data/t9_06.js"></script>
+  <script src="checker.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+<div class="site">
+  <aside class="sidebar">
+    <p class="sidebar-title">Python · Практика 9</p>
+    <nav aria-label="Страницы практики">
+      <ul class="menu">
+        <li><a href="t9_00.html"><span class="menu-title"><span class="menu-code">00</span><span class="menu-name">Обзор практики</span></span></a></li>
+        <li class="menu-sub"><a href="t9_01.html"><span class="menu-title"><span class="menu-code">01</span><span class="menu-name">Чтение файла</span></span></a></li>
+        <li class="menu-sub"><a href="t9_02.html"><span class="menu-title"><span class="menu-code">02</span><span class="menu-name">Запись файла</span></span></a></li>
+        <li class="menu-sub"><a href="t9_03.html"><span class="menu-title"><span class="menu-code">03</span><span class="menu-name">CSV и TSV</span></span></a></li>
+        <li class="menu-sub"><a href="t9_04.html"><span class="menu-title"><span class="menu-code">04</span><span class="menu-name">Исключения</span></span></a></li>
+        <li class="menu-sub"><a href="t9_05.html"><span class="menu-title"><span class="menu-code">05</span><span class="menu-name"><code>raise</code> и <code>FastaError</code></span></span></a></li>
+        <li class="menu-sub"><a class="current" aria-current="page" href="t9_06.html"><span class="menu-title"><span class="menu-code">06</span><span class="menu-name">Отладка, журнал</span></span></a><ul class="menu-anchors" aria-label="Разделы и упражнения страницы"><li class="anc-group">Разделы</li><li><a href="#s1" data-section="s1"><span class="anc-num">1.</span> <span class="anc-text">Трассировка: цепочка вызовов</span></a></li><li><a href="#s2" data-section="s2"><span class="anc-num">2.</span> <span class="anc-text"><code>repr()</code> и отладчик</span></a></li><li><a href="#s3" data-section="s3"><span class="anc-num">3.</span> <span class="anc-text">Журнал: модуль <code>logging</code></span></a></li><li class="anc-group">Упражнения</li><li><a class="anc-ex" href="#ex-1" data-ex-link="ex-1"><svg class="anc-ex-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="nb-cover nb-stroke" d="M1.2 8.6v12.2c3.8-.9 7.3-.4 10.8 1.4 3.5-1.8 7-2.3 10.8-1.4V8.6z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M3.4 5.3c3-.8 6-.3 8.6 1.5v12.3c-2.6-1.7-5.6-2.2-8.6-1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M12 6.8c2.6-1.8 5.6-2.3 8.6-1.5v12.4c-3-.8-6-.3-8.6 1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-line" d="M5.3 8.6h1.5M7.9 8.8h2.1M5.3 11h4.7M5.3 13.4h1.6M7.9 13.6h2.1" stroke-width="1.1" stroke-linecap="round" fill="none"/><path class="nb-pencil nb-stroke" d="M14.7 14.2l4.4-7.7 1.8 1-4.4 7.7z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-eraser nb-stroke" d="M19.1 6.5l.8-1.3a1.05 1.05 0 0 1 1.8 1l-.8 1.3z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-tip nb-stroke" d="M14.7 14.2l-.3 2.2 2.1-1.2z" stroke-width="1" stroke-linejoin="round"/></svg><span class="anc-ex-text"><span class="anc-ex-num">9.6.1</span> <span class="anc-ex-title" data-variant="basic">Журнал подсчета</span><span class="anc-ex-title" data-variant="medium">Предупреждения о пустых записях</span><span class="anc-ex-title" data-variant="advanced">Порог журнала</span></span></a></li><li><a class="anc-star" href="#ex-star" data-ex-link="ex-star"><span class="anc-star-ic" aria-hidden="true">★</span><span class="anc-ex-text"><span class="anc-ex-num">9.6</span> <span class="anc-ex-title" data-variant="basic">Невидимые пробелы</span><span class="anc-ex-title" data-variant="medium">Ошибки FASTA в журнал</span><span class="anc-ex-title" data-variant="advanced">Сводка журнала</span></span></a></li></ul></li>
+        <li class="menu-sub"><a href="t9_07.html"><span class="menu-title"><span class="menu-code">07</span><span class="menu-name">Проверка данных</span></span></a></li>
+        <li class="menu-sub"><a href="t9_08.html"><span class="menu-title"><span class="menu-code">08</span><span class="menu-name">Вся программа</span></span></a></li>
+      </ul>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="page-header">
+      <span class="page-number" aria-hidden="true">06</span>
+      <p class="page-path"><span>Практика 9</span><span class="page-path-sep" aria-hidden="true">›</span><span>Файлы и исключения</span></p>
+      <h1>Отладка, журнал</h1>
+      <p class="page-meta"><span class="page-time" title="Время на страницу"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>30 минут</span><span class="page-author" title="Автор"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1-4 4-5.8 7.5-5.8s6.5 1.8 7.5 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ерофеев&nbsp;А.&nbsp;И.</span></p>
+    </header>
+    <div class="page-body">
+    <main class="content">
+
+      <p class="goal-line"><span class="i i-target" aria-hidden="true"></span>Читать трассировку снизу вверх, печатать строки при отладке функцией <code>repr()</code>, знать команды отладчика и вести журнал модулем <code>logging</code>.</p>
+
+      <section class="subsection" id="s1">
+        <h2>1. Трассировка: цепочка вызовов</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>Если исключение возникло в функции, которую вызвала другая функция, трассировка перечисляет всю цепочку вызовов. Слова <code>most recent call last</code> в ее первой строке значат «последний вызов внизу».</p>
+        <p class="rule">Трассировку читают снизу вверх. Внизу тип исключения и сообщение: что случилось. Над ними строка, где оно возникло: где. Еще выше строки, которые вызвали эту функцию: кто вызвал.</p>
+        <p>Ошибку часто исправляют не там, где она возникла. Исключение бросила функция, которая открывает файл, а неверное имя файла передала ей вызывающая функция.</p>
+        <p class="th-full">Каждый вызов функции добавляет в трассировку пару строк <code>File …, line …, in имя</code>: это та же цепочка вызовов, которую разбор «По шагам» показывает на странице с функциями.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 1. Где исправлять</h3>
+          <p>Окно «Ввод и файлы» показывает файл <code>sequences.fasta</code> в папке программы.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">chain.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> read_text(path):</span>
+<span class="ln">    <span class="tok-kw">with</span> <span class="tok-builtin">open</span>(path, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">        <span class="tok-kw">return</span> f.read()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-kw">def</span> main():</span>
+<span class="ln">    text <span class="tok-op">=</span> read_text(<span class="tok-str">"seqs.fasta"</span>)</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-builtin">len</span>(text))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">main()</span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre><kbd class="user-input">=== sequences.fasta ===</kbd>
+<kbd class="user-input">&gt;seq1</kbd>
+<kbd class="user-input">ATGCGATCGATCGATCG</kbd>
+<kbd class="user-input">&gt;seq2</kbd>
+<kbd class="user-input">ATATGCGCGATAT</kbd>
+<kbd class="user-input">&gt;seq3</kbd>
+<kbd class="user-input">GGCGCGATATATGC</kbd>
+</pre></div>
+            <div class="output-block error-output"><span class="output-label">Сообщение об ошибке</span><pre>Traceback (most recent call last):
+  File &quot;chain.py&quot;, line 11, in &lt;module&gt;
+    main()
+    ~~~~^^
+  File &quot;chain.py&quot;, line 7, in main
+    text = read_text(&quot;seqs.fasta&quot;)
+  File &quot;chain.py&quot;, line 2, in read_text
+    with open(path, encoding=&quot;utf-8&quot;) as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: &#x27;seqs.fasta&#x27;</pre></div>
+          </div>
+          <div class="analysis"><p>Внизу: файла <code>seqs.fasta</code> нет. Над этим: исключение возникло в строке 2, в функции <code>read_text()</code>, при вызове <code>open()</code>. Выше: <code>read_text()</code> вызвала <code>main()</code> в строке 7, а <code>main()</code> вызвала сама программа в строке 11. Исправлять нужно строку 7: там записано неверное имя.</p></div>
+        </article>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Исправьте в строке 7 имя файла на <code>"sequences.fasta"</code> и запустите: программа должна напечатать 65.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">chain.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> read_text(path):</span>
+<span class="ln">    <span class="tok-kw">with</span> <span class="tok-builtin">open</span>(path, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">        <span class="tok-kw">return</span> f.read()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-kw">def</span> main():</span>
+<span class="ln">    text <span class="tok-op">=</span> read_text(<span class="tok-str">"seqs.fasta"</span>)</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-builtin">len</span>(text))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">main()</span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre><kbd class="user-input">=== sequences.fasta ===</kbd>
+<kbd class="user-input">&gt;seq1</kbd>
+<kbd class="user-input">ATGCGATCGATCGATCG</kbd>
+<kbd class="user-input">&gt;seq2</kbd>
+<kbd class="user-input">ATATGCGCGATAT</kbd>
+<kbd class="user-input">&gt;seq3</kbd>
+<kbd class="user-input">GGCGCGATATATGC</kbd>
+</pre></div>
+            <div class="output-block error-output"><span class="output-label">Сообщение об ошибке</span><pre>FileNotFoundError: [Errno 2] No such file or directory: &#x27;seqs.fasta&#x27;</pre></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="subsection" id="s2">
+        <h2>2. <code>repr()</code> и отладчик</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>Программа, которая доработала и выдала неверный результат, хуже той, что остановилась с трассировкой: такую ошибку не видно. Первое, что делают,&nbsp;— печатают промежуточные значения. Но <code>print()</code> прячет пробелы по краям и перевод строки.</p>
+        <p class="rule">При отладке строки печатают функцией <code>repr()</code>: <code>print(repr(line))</code> показывает строку в кавычках, с пробелами и <code>\n</code>, как ее пишут в коде. Со страницы 01 вы знаете ее как способ увидеть <code>\n</code> в строке из файла.</p>
+        <p class="definition"><span class="term">Отладчик</span> (debugger)&nbsp;— программа, которая останавливает вашу программу и показывает переменные в момент остановки.</p>
+        <p>Вызов <code>breakpoint()</code> останавливает программу в отладчике <code>pdb</code>. Дальше вы набираете команды из таблицы, а программа ждет.</p>
+        <div class="table-wrap"><table class="data"><thead><tr><th>Команда</th><th>Что делает</th></tr></thead><tbody><tr><td><code>p имя</code></td><td>печатает значение</td></tr><tr><td><code>n</code></td><td>выполняет одну строку</td></tr><tr><td><code>s</code></td><td>входит в вызванную функцию</td></tr><tr><td><code>c</code></td><td>продолжает до следующей остановки</td></tr><tr><td><code>q</code></td><td>выходит из отладчика и останавливает программу</td></tr></tbody></table></div>
+        <p class="rule">Отладчик работает только на вашем компьютере. На странице сайта и в проверке ввод теста читается как команды отладчика, и программа останавливается ошибкой <code>bdb.BdbQuit</code>: перед проверкой уберите <code>breakpoint()</code> из программы.</p>
+        <div class="code-block"><span class="code-label">debug_gc.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> gc_count(seq):</span>
+<span class="ln">    gc <span class="tok-op">=</span> <span class="tok-num">0</span></span>
+<span class="ln">    <span class="tok-kw">for</span> base <span class="tok-kw">in</span> seq:</span>
+<span class="ln">        <span class="tok-builtin">breakpoint</span>()</span>
+<span class="ln">        <span class="tok-kw">if</span> base <span class="tok-kw">in</span> <span class="tok-str">"GC"</span>:</span>
+<span class="ln">            gc <span class="tok-op">=</span> gc <span class="tok-op">+</span> <span class="tok-num">1</span></span>
+<span class="ln">    <span class="tok-kw">return</span> gc</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"><span class="tok-builtin">print</span>(gc_count(<span class="tok-str">"Gc"</span>))</span></code></pre></div>
+        <p>Функция должна насчитать две буквы G и C в <code>"Gc"</code>, а возвращает 1. При первой остановке <code>p base</code> покажет <code>'G'</code>. Наберем <code>c</code>: программа дойдет до второй буквы, и <code>p base</code> покажет <code>'c'</code>, строчную букву, и проверка <code>base in "GC"</code> дает <code>False</code>. Ошибка не в счете, а в данных: перед подсчетом нужен <code>seq.upper()</code>.</p>
+        <p class="th-full">В <a href="https://code.visualstudio.com/">VS Code</a> и <a href="https://www.jetbrains.com/pycharm/">PyCharm</a> отладчик свой, но работает так же и управляется кнопками: точку остановки ставят щелчком слева от номера строки, Step Over соответствует команде <code>n</code>, Continue&nbsp;— команде <code>c</code>.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 2. <code>print()</code> обманывает</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">repr_debug.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> is_valid_dna(seq):</span>
+<span class="ln">    <span class="tok-kw">for</span> letter <span class="tok-kw">in</span> seq:</span>
+<span class="ln">        <span class="tok-kw">if</span> letter <span class="tok-kw">not</span> <span class="tok-kw">in</span> <span class="tok-str">"ACGT"</span>:</span>
+<span class="ln">            <span class="tok-kw">return</span> <span class="tok-const">False</span></span>
+<span class="ln">    <span class="tok-kw">return</span> <span class="tok-const">True</span></span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">line <span class="tok-op">=</span> <span class="tok-str">"ACGT \n"</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(line)</span>
+<span class="ln"><span class="tok-builtin">print</span>(is_valid_dna(line))          <span class="tok-out"># → False</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-builtin">repr</span>(line))                  <span class="tok-out"># → 'ACGT \n'</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(is_valid_dna(line.strip()))  <span class="tok-out"># → True</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>ACGT 
+
+False
+'ACGT \n'
+True</pre></div>
+          </div>
+          <div class="analysis"><p>Строка на экране выглядит как <code>ACGT</code>, а <code>is_valid_dna()</code> говорит <code>False</code>. <code>print()</code> не показал пробел в конце, а <code>\n</code> дал пустую строку вывода. <code>repr()</code> показывает и пробел, и <code>\n</code>: причина видна, и <code>strip()</code> ее устраняет.</p></div>
+          <script type="application/json" class="steps-data">{"file": "repr_debug.py", "code": ["<span class=\"tok-kw\">def<\/span> is_valid_dna(seq):", "    <span class=\"tok-kw\">for<\/span> letter <span class=\"tok-kw\">in<\/span> seq:", "        <span class=\"tok-kw\">if<\/span> letter <span class=\"tok-kw\">not<\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"ACGT\"<\/span>:", "            <span class=\"tok-kw\">return<\/span> <span class=\"tok-const\">False<\/span>", "    <span class=\"tok-kw\">return<\/span> <span class=\"tok-const\">True<\/span>", "", "", "line <span class=\"tok-op\">=<\/span> <span class=\"tok-str\">\"ACGT \\n\"<\/span>", "<span class=\"tok-builtin\">print<\/span>(line)", "<span class=\"tok-builtin\">print<\/span>(is_valid_dna(line))          ", "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">repr<\/span>(line))                  ", "<span class=\"tok-builtin\">print<\/span>(is_valid_dna(line.strip()))  "], "columns": [], "steps": [{"line": 1, "html": "<span class=\"tok-kw\">def<\/span> is_valid_dna(seq):", "vars": [], "out": "", "row": null, "note": "Строка 1: Python запоминает функцию is_valid_dna(); ее тело выполнится при вызове."}, {"line": 8, "html": "line <span class=\"tok-op\">=<\/span> <span class=\"tok-str\">\"ACGT \\n\"<\/span>", "vars": [["line", "\"ACGT \\n\"", true]], "out": "", "row": null, "note": "Строка 8: line = \"ACGT \\n\"."}, {"line": 9, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tv\"><span class=\"tok-str\">\"ACGT \\n\"<\/span><\/span>)", "vars": [["line", "\"ACGT \\n\"", false]], "out": "ACGT \n\n", "row": null, "note": "Строка 9: печатается \"ACGT \" и пустая строка (из-за \\n)."}, {"line": 10, "html": "<span class=\"tok-builtin\">print<\/span>(is_valid_dna(<span class=\"tv\"><span class=\"tok-str\">\"ACGT \\n\"<\/span><\/span>))", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "\"ACGT \\n\"", true]], "out": "ACGT \n\n", "row": null, "note": "Строка 10: вызывается is_valid_dna(\"ACGT \\n\"). Параметр seq получает значение \"ACGT \\n\"."}, {"line": 2, "html": "    <span class=\"tok-kw\">for<\/span> letter <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"ACGT \\n\"<\/span><\/span>:", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "\"ACGT \\n\"", false], ["letter (в is_valid_dna)", "\"A\"", true]], "out": "ACGT \n\n", "row": null, "note": "Строка 2: letter получает первое значение, letter = \"A\"."}, {"line": 3, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"A\"<\/span><\/span> <span class=\"tok-kw\">not<\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"ACGT\"<\/span>:", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "\"ACGT \\n\"", false], ["letter (в is_valid_dna)", "\"A\"", false]], "out": "ACGT \n\n", "row": null, "note": "Строка 3: условие \"A\" not in \"ACGT\" ложно, тело пропускается."}, {"line": 2, "html": "    <span class=\"tok-kw\">for<\/span> letter <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"ACGT \\n\"<\/span><\/span>:", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "\"ACGT \\n\"", false], ["letter (в is_valid_dna)", "\"C\"", true]], "out": "ACGT \n\n", "row": null, "note": "Строка 2: letter получает следующее значение, letter = \"C\"."}, {"line": 3, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"C\"<\/span><\/span> <span class=\"tok-kw\">not<\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"ACGT\"<\/span>:", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "\"ACGT \\n\"", false], ["letter (в is_valid_dna)", "\"C\"", false]], "out": "ACGT \n\n", "row": null, "note": "Строка 3: условие \"C\" not in \"ACGT\" ложно, тело пропускается."}, {"line": 2, "html": "    <span class=\"tok-kw\">for<\/span> letter <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"ACGT \\n\"<\/span><\/span>:", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "\"ACGT \\n\"", false], ["letter (в is_valid_dna)", "\"G\"", true]], "out": "ACGT \n\n", "row": null, "note": "Строка 2: letter получает следующее значение, letter = \"G\"."}, {"line": 3, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"G\"<\/span><\/span> <span class=\"tok-kw\">not<\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"ACGT\"<\/span>:", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "\"ACGT \\n\"", false], ["letter (в is_valid_dna)", "\"G\"", false]], "out": "ACGT \n\n", "row": null, "note": "Строка 3: условие \"G\" not in \"ACGT\" ложно, тело пропускается."}, {"line": 2, "html": "    <span class=\"tok-kw\">for<\/span> letter <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"ACGT \\n\"<\/span><\/span>:", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "\"ACGT \\n\"", false], ["letter (в is_valid_dna)", "\"T\"", true]], "out": "ACGT \n\n", "row": null, "note": "Строка 2: letter получает следующее значение, letter = \"T\"."}, {"line": 3, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"T\"<\/span><\/span> <span class=\"tok-kw\">not<\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"ACGT\"<\/span>:", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "\"ACGT \\n\"", false], ["letter (в is_valid_dna)", "\"T\"", false]], "out": "ACGT \n\n", "row": null, "note": "Строка 3: условие \"T\" not in \"ACGT\" ложно, тело пропускается."}, {"line": 2, "html": "    <span class=\"tok-kw\">for<\/span> letter <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"ACGT \\n\"<\/span><\/span>:", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "\"ACGT \\n\"", false], ["letter (в is_valid_dna)", "\" \"", true]], "out": "ACGT \n\n", "row": null, "note": "Строка 2: letter получает следующее значение, letter = \" \"."}, {"line": 3, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\" \"<\/span><\/span> <span class=\"tok-kw\">not<\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"ACGT\"<\/span>:", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "\"ACGT \\n\"", false], ["letter (в is_valid_dna)", "\" \"", false]], "out": "ACGT \n\n", "row": null, "note": "Строка 3: условие \" \" not in \"ACGT\" истинно, тело выполняется."}, {"line": 4, "html": "            <span class=\"tok-kw\">return<\/span> <span class=\"tok-const\">False<\/span>", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "\"ACGT \\n\"", false], ["letter (в is_valid_dna)", "\" \"", false]], "out": "ACGT \n\n", "row": null, "note": "Строка 4: функция is_valid_dna() возвращает False. Выполнение возвращается в строку 10."}, {"line": 10, "html": "<span class=\"tok-builtin\">print<\/span>(is_valid_dna(<span class=\"tv\"><span class=\"tok-str\">\"ACGT \\n\"<\/span><\/span>))", "vars": [["line", "\"ACGT \\n\"", false]], "out": "ACGT \n\nFalse\n", "row": null, "note": "Строка 10: печатается False."}, {"line": 11, "html": "<span class=\"tok-builtin\">print<\/span>(<span class=\"tok-builtin\">repr<\/span>(<span class=\"tv\"><span class=\"tok-str\">\"ACGT \\n\"<\/span><\/span>))", "vars": [["line", "\"ACGT \\n\"", false]], "out": "ACGT \n\nFalse\n'ACGT \\n'\n", "row": null, "note": "Строка 11: печатается 'ACGT \\n'."}, {"line": 12, "html": "<span class=\"tok-builtin\">print<\/span>(is_valid_dna(<span class=\"tv\"><span class=\"tok-str\">\"ACGT \\n\"<\/span><\/span>.strip()))", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "\"ACGT\"", true]], "out": "ACGT \n\nFalse\n'ACGT \\n'\n", "row": null, "note": "Строка 12: вызывается is_valid_dna(\"ACGT \\n\".strip()). Параметр seq получает значение \"ACGT\"."}, {"line": 2, "html": "    <span class=\"tok-kw\">for<\/span> letter <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"ACGT\"<\/span><\/span>:", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "\"ACGT\"", false], ["letter (в is_valid_dna)", "\"A\"", true]], "out": "ACGT \n\nFalse\n'ACGT \\n'\n", "row": null, "note": "Строка 2: letter получает первое значение, letter = \"A\"."}, {"line": 3, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"A\"<\/span><\/span> <span class=\"tok-kw\">not<\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"ACGT\"<\/span>:", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "\"ACGT\"", false], ["letter (в is_valid_dna)", "\"A\"", false]], "out": "ACGT \n\nFalse\n'ACGT \\n'\n", "row": null, "note": "Строка 3: условие \"A\" not in \"ACGT\" ложно, тело пропускается."}, {"line": 2, "html": "    <span class=\"tok-kw\">for<\/span> letter <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"ACGT\"<\/span><\/span>:", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "\"ACGT\"", false], ["letter (в is_valid_dna)", "\"C\"", true]], "out": "ACGT \n\nFalse\n'ACGT \\n'\n", "row": null, "note": "Строка 2: letter получает следующее значение, letter = \"C\"."}, {"line": 3, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"C\"<\/span><\/span> <span class=\"tok-kw\">not<\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"ACGT\"<\/span>:", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "\"ACGT\"", false], ["letter (в is_valid_dna)", "\"C\"", false]], "out": "ACGT \n\nFalse\n'ACGT \\n'\n", "row": null, "note": "Строка 3: условие \"C\" not in \"ACGT\" ложно, тело пропускается."}, {"line": 2, "html": "    <span class=\"tok-kw\">for<\/span> letter <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"ACGT\"<\/span><\/span>:", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "\"ACGT\"", false], ["letter (в is_valid_dna)", "\"G\"", true]], "out": "ACGT \n\nFalse\n'ACGT \\n'\n", "row": null, "note": "Строка 2: letter получает следующее значение, letter = \"G\"."}, {"line": 3, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"G\"<\/span><\/span> <span class=\"tok-kw\">not<\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"ACGT\"<\/span>:", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "\"ACGT\"", false], ["letter (в is_valid_dna)", "\"G\"", false]], "out": "ACGT \n\nFalse\n'ACGT \\n'\n", "row": null, "note": "Строка 3: условие \"G\" not in \"ACGT\" ложно, тело пропускается."}, {"line": 2, "html": "    <span class=\"tok-kw\">for<\/span> letter <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"ACGT\"<\/span><\/span>:", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "\"ACGT\"", false], ["letter (в is_valid_dna)", "\"T\"", true]], "out": "ACGT \n\nFalse\n'ACGT \\n'\n", "row": null, "note": "Строка 2: letter получает следующее значение, letter = \"T\"."}, {"line": 3, "html": "        <span class=\"tok-kw\">if<\/span> <span class=\"tv\"><span class=\"tok-str\">\"T\"<\/span><\/span> <span class=\"tok-kw\">not<\/span> <span class=\"tok-kw\">in<\/span> <span class=\"tok-str\">\"ACGT\"<\/span>:", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "\"ACGT\"", false], ["letter (в is_valid_dna)", "\"T\"", false]], "out": "ACGT \n\nFalse\n'ACGT \\n'\n", "row": null, "note": "Строка 3: условие \"T\" not in \"ACGT\" ложно, тело пропускается."}, {"line": 2, "html": "    <span class=\"tok-kw\">for<\/span> letter <span class=\"tok-kw\">in<\/span> <span class=\"tv\"><span class=\"tok-str\">\"ACGT\"<\/span><\/span>:", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "\"ACGT\"", false], ["letter (в is_valid_dna)", "\"T\"", false]], "out": "ACGT \n\nFalse\n'ACGT \\n'\n", "row": null, "note": "Строка 2: значений больше нет, цикл закончен."}, {"line": 5, "html": "    <span class=\"tok-kw\">return<\/span> <span class=\"tok-const\">True<\/span>", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "\"ACGT\"", false], ["letter (в is_valid_dna)", "\"T\"", false]], "out": "ACGT \n\nFalse\n'ACGT \\n'\n", "row": null, "note": "Строка 5: функция is_valid_dna() возвращает True. Выполнение возвращается в строку 12."}, {"line": 12, "html": "<span class=\"tok-builtin\">print<\/span>(is_valid_dna(<span class=\"tv\"><span class=\"tok-str\">\"ACGT \\n\"<\/span><\/span>.strip()))", "vars": [["line", "\"ACGT \\n\"", false]], "out": "ACGT \n\nFalse\n'ACGT \\n'\nTrue\n", "row": null, "note": "Строка 12: печатается True."}, {"line": 0, "html": "", "vars": [["line", "\"ACGT \\n\"", false], ["seq (в is_valid_dna)", "—", false], ["letter (в is_valid_dna)", "—", false]], "out": "ACGT \n\nFalse\n'ACGT \\n'\nTrue\n", "row": null, "note": "Программа закончилась."}]}</script>
+        </article>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Замените в строке 8 строку на <code>"ACGT"</code> без пробела и перевода строки и запустите: обе проверки дадут <code>True</code>.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">repr_debug.py</span><pre><code><span class="ln"><span class="tok-kw">def</span> is_valid_dna(seq):</span>
+<span class="ln">    <span class="tok-kw">for</span> letter <span class="tok-kw">in</span> seq:</span>
+<span class="ln">        <span class="tok-kw">if</span> letter <span class="tok-kw">not</span> <span class="tok-kw">in</span> <span class="tok-str">"ACGT"</span>:</span>
+<span class="ln">            <span class="tok-kw">return</span> <span class="tok-const">False</span></span>
+<span class="ln">    <span class="tok-kw">return</span> <span class="tok-const">True</span></span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">line <span class="tok-op">=</span> <span class="tok-str">"ACGT \n"</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(line)</span>
+<span class="ln"><span class="tok-builtin">print</span>(is_valid_dna(line))          <span class="tok-out"># → False</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-builtin">repr</span>(line))                  <span class="tok-out"># → 'ACGT \n'</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(is_valid_dna(line.strip()))  <span class="tok-out"># → True</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>ACGT 
+
+False
+'ACGT \n'
+True</pre></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="subsection" id="s3">
+        <h2>3. Журнал: модуль <code>logging</code></h2>
+
+        <div class="step step-learn">Теория</div>
+        <p><code>print()</code> печатает результат для пользователя. Журнал рассказывает, что делала программа: сколько записей прочитала, что пропустила, где споткнулась.</p>
+        <p class="definition"><span class="term">Журнал</span> (log)&nbsp;— записи программы о ее работе; в Python их ведет модуль <code>logging</code>.</p>
+        <p class="definition"><span class="term">Уровень сообщения</span> (level)&nbsp;— важность записи журнала: от DEBUG до CRITICAL.</p>
+        <div class="table-wrap"><table class="data"><thead><tr><th>Уровень</th><th>Метод</th><th>Для чего</th></tr></thead><tbody><tr><td>DEBUG</td><td><code>logger.debug()</code></td><td>подробности для поиска ошибок</td></tr><tr><td>INFO</td><td><code>logger.info()</code></td><td>обычный ход работы</td></tr><tr><td>WARNING</td><td><code>logger.warning()</code></td><td>странное, но программа работает дальше</td></tr><tr><td>ERROR</td><td><code>logger.error()</code></td><td>ошибка: часть работы не сделана</td></tr><tr><td>CRITICAL</td><td><code>logger.critical()</code></td><td>программа не может продолжать</td></tr></tbody></table></div>
+        <p class="rule">Журнал настраивают один раз в начале программы вызовом <code>logging.basicConfig()</code>. Аргумент <code>level</code> задает порог: сообщения ниже порога не записываются; без <code>level</code> порог WARNING. Аргумент <code>format</code> задает вид строки: <code>%(levelname)s</code> подставляет уровень, <code>%(message)s</code> текст.</p>
+        <p>Аргументы <code>filename="run.log"</code> и <code>encoding="utf-8"</code> направляют журнал в файл. Сообщения пишут через объект <code>logger = logging.getLogger(__name__)</code>: в <code>__name__</code> хранится имя модуля, у запускаемой программы <code>"__main__"</code>.</p>
+        <p class="th-full">Короткая запись <code>logging.info("…")</code> без объекта <code>logger</code> работает так же. В курсе пишут через <code>logger</code>: когда программа станет из нескольких модулей, в журнале будет видно, какой модуль написал строку.</p>
+        <p class="th-full">Без аргумента <code>filename</code> журнал выводится в поток ошибок (<code>sys.stderr</code>, отдельный канал для сообщений об ошибках, подробно на странице 08), а не в окно с результатом. На странице сайта и в проверке такой вывод показан отдельной секцией <code>=== sys.stderr ===</code>; в упражнениях журнал всегда пишут в файл.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 3. Уровни и порог</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">log_levels.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> logging</span>
+<span class="ln"></span>
+<span class="ln">logger <span class="tok-op">=</span> logging.getLogger(__name__)</span>
+<span class="ln">logging.basicConfig(filename<span class="tok-op">=</span><span class="tok-str">"run.log"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>, level<span class="tok-op">=</span>logging.INFO, <span class="tok-builtin">format</span><span class="tok-op">=</span><span class="tok-str">"%(levelname)s %(message)s"</span>)</span>
+<span class="ln">logger.debug(<span class="tok-str">"строка 1: &gt;seq1"</span>)</span>
+<span class="ln">logger.info(<span class="tok-str">"прочитано записей: 3"</span>)</span>
+<span class="ln">logger.warning(<span class="tok-str">"seq2: пустая"</span>)</span>
+<span class="ln">logger.error(<span class="tok-str">"seq4: символ X"</span>)</span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-str">"готово"</span>)  <span class="tok-out"># → готово</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>готово
+=== run.log ===
+INFO прочитано записей: 3
+WARNING seq2: пустая
+ERROR seq4: символ X</pre></div>
+          </div>
+          <div class="analysis"><p>Порог INFO: сообщение DEBUG ниже порога и в журнал не попало, остальные три записаны в файл <code>run.log</code> в виде «уровень, пробел, текст». На экран программа напечатала только <code>готово</code>.</p></div>
+        </article>
+        <article class="example">
+          <h3>Пример 4. Порог по умолчанию</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">log_default.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> logging</span>
+<span class="ln"></span>
+<span class="ln">logger <span class="tok-op">=</span> logging.getLogger(__name__)</span>
+<span class="ln">logging.basicConfig(filename<span class="tok-op">=</span><span class="tok-str">"run.log"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>)</span>
+<span class="ln">logger.info(<span class="tok-str">"a"</span>)</span>
+<span class="ln">logger.warning(<span class="tok-str">"b"</span>)</span>
+<span class="ln">logger.error(<span class="tok-str">"c"</span>)</span>
+<span class="ln">logger.debug(<span class="tok-str">"d"</span>)</span></code></pre></div>
+            <div class="output-block predict"><span class="output-label">Вывод</span><pre>=== run.log ===
+WARNING:__main__:b
+ERROR:__main__:c</pre></div>
+          </div>
+          <div class="analysis"><p>Порог не указан, значит, он WARNING: в журнал попали <code>b</code> и <code>c</code>, а <code>info</code> и <code>debug</code> ниже порога. Без <code>format</code> строка выглядит как <code>WARNING:__main__:b</code>: уровень, имя журнала и текст через двоеточие. Отсюда частая жалоба «<code>logger.info()</code> ничего не пишет»: забыли <code>level=logging.INFO</code>.</p></div>
+        </article>
+        <div class="mistake">
+          <p class="mistake-caption">Типичная ошибка: время в строке журнала</p>
+          <div class="code-block code-wrong"><span class="code-label">Неверно в упражнении: время</span><pre><code><span class="ln">logging.basicConfig(filename<span class="tok-op">=</span><span class="tok-str">"run.log"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>,</span>
+<span class="ln">                    <span class="tok-builtin">format</span><span class="tok-op">=</span><span class="tok-str">"%(asctime)s %(message)s"</span>)</span></code></pre></div>
+          <div class="code-block code-right"><span class="code-label">Верно</span><pre><code><span class="ln">logging.basicConfig(filename<span class="tok-op">=</span><span class="tok-str">"run.log"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>,</span>
+<span class="ln">                    <span class="tok-builtin">format</span><span class="tok-op">=</span><span class="tok-str">"%(levelname)s %(message)s"</span>)</span></code></pre></div>
+          <p>Время запуска <code>%(asctime)s</code> полезно в настоящем журнале, но в упражнении оно меняется при каждом запуске, и журнал никогда не совпадет с ожидаемым. Задавайте формат из условия.</p>
+        </div>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Замените в строке 4 <code>logging.INFO</code> на <code>logging.DEBUG</code> и запустите: в журнале должна появиться строка DEBUG.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">log_levels.py</span><pre><code><span class="ln"><span class="tok-kw">import</span> logging</span>
+<span class="ln"></span>
+<span class="ln">logger <span class="tok-op">=</span> logging.getLogger(__name__)</span>
+<span class="ln">logging.basicConfig(filename<span class="tok-op">=</span><span class="tok-str">"run.log"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>, level<span class="tok-op">=</span>logging.INFO, <span class="tok-builtin">format</span><span class="tok-op">=</span><span class="tok-str">"%(levelname)s %(message)s"</span>)</span>
+<span class="ln">logger.debug(<span class="tok-str">"строка 1: &gt;seq1"</span>)</span>
+<span class="ln">logger.info(<span class="tok-str">"прочитано записей: 3"</span>)</span>
+<span class="ln">logger.warning(<span class="tok-str">"seq2: пустая"</span>)</span>
+<span class="ln">logger.error(<span class="tok-str">"seq4: символ X"</span>)</span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-str">"готово"</span>)  <span class="tok-out"># → готово</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>готово
+=== run.log ===
+INFO прочитано записей: 3
+WARNING seq2: пустая
+ERROR seq4: символ X</pre></div>
+          </div>
+        </div>
+
+        <div class="step step-task">Задача</div>
+        <div class="level-tabs ex-variants" id="ex-1" data-exercise="ex-1">
+          <div class="tabs-list" role="tablist" aria-label="Уровень упражнения">
+            <button class="tab" type="button" role="tab" id="ex-1-tab-basic" aria-controls="ex-1-basic" data-level="basic" data-task="t9_06_1_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-medium" aria-controls="ex-1-medium" data-level="medium" data-task="t9_06_1_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-advanced" aria-controls="ex-1-advanced" data-level="advanced" data-task="t9_06_1_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-1-basic" role="tabpanel" aria-labelledby="ex-1-tab-basic">
+            <div class="panel-head"><p class="panel-note">Повторить разобранное в примере.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="basic"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-basic-task" data-level="exercise" data-variant="basic">
+              <h3>Упражнение 9.6.1. Журнал подсчета</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа считает записи в файле <code>sequences.fasta</code>, печатает их число и записывает в журнал <code>run.log</code> сообщение уровня INFO <code>прочитано записей: N</code>. Настройте журнал в начале программы: <code>logger = logging.getLogger(__name__)</code> и вызов <code>logging.basicConfig()</code> с аргументами <code>filename="run.log"</code>, <code>encoding="utf-8"</code>, <code>format="%(levelname)s %(message)s"</code> и нужным порогом <code>level</code>. Порог журнала <code>logging.INFO</code>. Файл с данными открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8"</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Файл <code>sequences.fasta</code>: от 0 до 100 записей FASTA; заголовок начинается со знака <code>&gt;</code>. Через <code>input()</code> ничего не вводится.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое число; файл <code>run.log</code> из одной строки.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">=== sequences.fasta ===<br>&gt;a<br>AC<br>&gt;b<br>GT</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">2<br>=== run.log ===<br>INFO прочитано записей: 2</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В файле две записи: программа печатает 2, а в <code>run.log</code> появляется строка <code>INFO прочитано записей: 2</code>.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>=== sequences.fasta ===
+&gt;a
+AC
+&gt;b
+GT</pre></td><td><pre>2
+=== run.log ===
+INFO прочитано записей: 2</pre></td></tr>
+                <tr><td><pre>=== sequences.fasta ===
+&gt;x
+A</pre></td><td><pre>1
+=== run.log ===
+INFO прочитано записей: 1</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Результат программа печатает для пользователя, а журнал рассказывает, что программа делала: сколько записей прочитала, что пропустила. Журнал пишут в файл, чтобы потом найти, на каком файле и на какой записи программа повела себя странно.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовый файл с последовательностями: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Заголовок FASTA</strong> — строка, которая начинается со знака <code>&gt;</code>; сразу за знаком стоит идентификатор записи.</li>
+                  <li><strong>Запись FASTA</strong> — заголовок вместе со строками последовательности под ним, до следующего заголовка или конца файла.</li>
+                  <li><strong>Журнал</strong> — записи программы о ее работе; в Python их ведет модуль <code>logging</code>, настройка <code>logging.basicConfig()</code>.</li>
+                  <li><strong>Уровень сообщения</strong> — важность записи журнала: DEBUG, INFO, WARNING, ERROR, CRITICAL; сообщения ниже порога <code>level</code> не записываются.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Журнал настраивают один раз в начале программы. Сообщение уровня INFO попадет в файл, только если порог журнала не выше INFO.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Без <code>level=logging.INFO</code> порог журнала WARNING, и сообщение INFO не запишется.</li><li>Сообщение INFO пишет <code>logger.info()</code>, текст собирайте f-строкой.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать то, что стоит до первой строки <code>=== имя ===</code> в колонке «Вывод», и записать файлы с этими именами.</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_06_1_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-medium" role="tabpanel" aria-labelledby="ex-1-tab-medium">
+            <div class="panel-head"><p class="panel-note">Применить самостоятельно.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="medium"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-medium-task" data-level="exercise" data-variant="medium">
+              <h3>Упражнение 9.6.1. Предупреждения о пустых записях</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает файл <code>sequences.fasta</code>, в котором последовательность записи может занимать несколько строк или отсутствовать. Для каждой записи без последовательности, в порядке файла, программа пишет в журнал <code>run.log</code> сообщение уровня WARNING <code>ИДЕНТИФИКАТОР: пустая запись</code>, а в конце сообщение уровня INFO <code>записей: N, пустых: K</code>. Напечатайте число непустых записей. Настройте журнал в начале программы: <code>logger = logging.getLogger(__name__)</code> и вызов <code>logging.basicConfig()</code> с аргументами <code>filename="run.log"</code>, <code>encoding="utf-8"</code>, <code>format="%(levelname)s %(message)s"</code> и нужным порогом <code>level</code>. Порог журнала <code>logging.INFO</code>. Файл с данными открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8"</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Файл <code>sequences.fasta</code>: от 1 до 100 записей; за знаком <code>&gt;</code> идентификатор без пробелов; под заголовком от 0 до 20 строк последовательности; пустых строк в файле нет.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое число; файл <code>run.log</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">=== sequences.fasta ===<br>&gt;a<br>AC<br>&gt;b<br>&gt;c<br>G<br>T</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">2<br>=== run.log ===<br>WARNING b: пустая запись<br>INFO записей: 3, пустых: 1</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">У записи <code>b</code> нет последовательности: в журнале предупреждение о ней и итог «записей: 3, пустых: 1». Непустых записей 2.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>=== sequences.fasta ===
+&gt;a
+AC
+&gt;b
+&gt;c
+G
+T</pre></td><td><pre>2
+=== run.log ===
+WARNING b: пустая запись
+INFO записей: 3, пустых: 1</pre></td></tr>
+                <tr><td><pre>=== sequences.fasta ===
+&gt;x
+A</pre></td><td><pre>1
+=== run.log ===
+INFO записей: 1, пустых: 0</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Пустая запись не останавливает программу: результат по остальным записям все равно нужен. Но о ней нужно оставить след, иначе пропажу записи никто не заметит. Для этого служит уровень WARNING: программа работает дальше, а журнал хранит предупреждение.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовый файл с последовательностями: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Запись FASTA</strong> — заголовок вместе со строками последовательности под ним, до следующего заголовка или конца файла.</li>
+                  <li><strong>Последовательность</strong> — запись цепи ДНК строкой из букв A, C, G, T; каждая буква обозначает одно звено цепи, нуклеотид.</li>
+                  <li><strong>Журнал</strong> — записи программы о ее работе; в Python их ведет модуль <code>logging</code>, настройка <code>logging.basicConfig()</code>.</li>
+                  <li><strong>Уровень сообщения</strong> — важность записи журнала: DEBUG, INFO, WARNING, ERROR, CRITICAL; сообщения ниже порога <code>level</code> не записываются.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Пустую запись видно, только когда она закончилась, поэтому удобно сначала собрать записи с длинами, а потом пройти по ним и написать предупреждения. Итоговое сообщение INFO попадет в журнал только при пороге INFO.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Сначала соберите два списка: идентификаторы и длины. Новый заголовок добавляет в каждый по элементу, строка последовательности прибавляет к последней длине. Затем пройдите по спискам и запишите предупреждения.</li><li>Предупреждение пишет метод <code>logger.warning()</code>, текст собирайте f-строкой.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать то, что стоит до первой строки <code>=== имя ===</code> в колонке «Вывод», и записать файлы с этими именами.</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_06_1_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-advanced" role="tabpanel" aria-labelledby="ex-1-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Нужно придумать, как применить изученное.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="advanced"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-advanced-task" data-level="exercise" data-variant="advanced">
+              <h3>Упражнение 9.6.1. Порог журнала</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает через <code>input()</code> порог журнала, одно из слов <code>DEBUG</code>, <code>INFO</code>, <code>WARNING</code>, и задает его в <code>logging.basicConfig()</code> через словарь, например <code>{"INFO": logging.INFO, …}</code>. Затем она читает файл <code>sequences.fasta</code> и для каждой записи в порядке файла пишет в журнал <code>run.log</code>: сообщение DEBUG <code>ИДЕНТИФИКАТОР: ДЛИНА</code>; для записи без последовательности сообщение ERROR <code>ИДЕНТИФИКАТОР: пустая запись</code>; для записи с буквой N сообщение WARNING <code>ИДЕНТИФИКАТОР: есть N</code>. В конце программа пишет сообщение INFO <code>записей: N</code> и печатает число записей. В журнал попадают только сообщения не ниже порога. Настройте журнал в начале программы: <code>logger = logging.getLogger(__name__)</code> и вызов <code>logging.basicConfig()</code> с аргументами <code>filename="run.log"</code>, <code>encoding="utf-8"</code>, <code>format="%(levelname)s %(message)s"</code> и нужным порогом <code>level</code>. Файл с данными открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8"</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: <code>DEBUG</code>, <code>INFO</code> или <code>WARNING</code>. Файл <code>sequences.fasta</code>: от 1 до 50 записей; под заголовком от 0 до 20 строк из заглавных букв A, C, G, T, N; пустых строк нет.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое число; файл <code>run.log</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">WARNING<br>=== sequences.fasta ===<br>&gt;a<br>ACGT<br>&gt;b<br>ACNT<br>&gt;c</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">3<br>=== run.log ===<br>WARNING b: есть N<br>ERROR c: пустая запись</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Порог WARNING: сообщения DEBUG и INFO в журнал не попадают. Остаются WARNING о записи <code>b</code> с буквой N и ERROR о пустой записи <code>c</code>.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>WARNING
+=== sequences.fasta ===
+&gt;a
+ACGT
+&gt;b
+ACNT
+&gt;c</pre></td><td><pre>3
+=== run.log ===
+WARNING b: есть N
+ERROR c: пустая запись</pre></td></tr>
+                <tr><td><pre>DEBUG
+=== sequences.fasta ===
+&gt;a
+AC
+GT
+&gt;b
+N</pre></td><td><pre>2
+=== run.log ===
+DEBUG a: 4
+DEBUG b: 1
+WARNING b: есть N
+INFO записей: 2</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Порог журнала выбирают под задачу: при обычной работе достаточно WARNING и выше, чтобы видеть только проблемы, а при поиске ошибки ставят DEBUG и видят все подробности. Программа при этом не меняется, меняется одна настройка.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовый файл с последовательностями: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Запись FASTA</strong> — заголовок вместе со строками последовательности под ним, до следующего заголовка или конца файла.</li>
+                  <li><strong>Последовательность</strong> — запись цепи ДНК строкой из букв A, C, G, T; каждая буква обозначает одно звено цепи, нуклеотид.</li>
+                  <li><strong>Буква N</strong> — звено цепи ДНК, которое прибор для чтения ДНК (секвенатор) не смог определить.</li>
+                  <li><strong>Журнал</strong> — записи программы о ее работе; в Python их ведет модуль <code>logging</code>, настройка <code>logging.basicConfig()</code>.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Порог приходит словом, а <code>logging.basicConfig()</code> нужен уровень из модуля: словарь переводит одно в другое. Сообщения разных уровней пишите все, журнал сам отбросит те, что ниже порога.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Уровни по возрастанию: DEBUG, INFO, WARNING, ERROR, CRITICAL.</li><li>Уровень для аргумента <code>level</code> возьмите из словаря по прочитанному слову.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать то, что стоит до первой строки <code>=== имя ===</code> в колонке «Вывод», и записать файлы с этими именами.</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_06_1_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки, введите строки над первой строкой «=== имя ===», нажимая Enter после каждой, и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="step step-star">Задача со звездочкой</div>
+        <p class="star-intro">Необязательная задача, в зачет не входит. За решение дается дополнительный опыт в игровом режиме.</p>
+        <div class="level-tabs star-variants" id="ex-star" data-star="ex-star">
+          <div class="tabs-list" role="tablist" aria-label="Уровень задачи со звездочкой">
+            <button class="tab" type="button" role="tab" id="ex-star-tab-basic" aria-controls="ex-star-basic" data-level="basic" data-task="t9_06_star_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-medium" aria-controls="ex-star-medium" data-level="medium" data-task="t9_06_star_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-advanced" aria-controls="ex-star-advanced" data-level="advanced" data-task="t9_06_star_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-star-basic" role="tabpanel" aria-labelledby="ex-star-tab-basic">
+            <div class="panel-head"><p class="panel-note">Сложнее базового упражнения.</p></div>
+            <article class="task task-star" id="ex-star-basic-task" data-level="star" data-variant="basic">
+              <h3>Задача со звездочкой 9.6. Невидимые пробелы</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает файл <code>notes.txt</code> и ищет строки с пробелами или табуляциями по краям. Для каждой такой строки, без перевода строки в конце, выведите на отдельной строке ее запись функцией <code>repr()</code>. Если таких строк нет, выведите <code>чисто</code>. Файл с данными открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8"</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Файл <code>notes.txt</code>: от 1 до 50 строк текста.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Записи строк функцией <code>repr()</code> или слово <code>чисто</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">=== notes.txt ===<br>ACGT<br>ACGT <br>	GG</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">&#x27;ACGT &#x27;<br>&#x27;\tGG&#x27;</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Во второй строке пробел в конце, в третьей табуляция в начале. <code>repr()</code> показывает их: <code>'ACGT '</code> и <code>'\tGG'</code>.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>=== notes.txt ===
+ACGT
+ACGT 
+	GG</pre></td><td><pre>'ACGT '
+'\tGG'</pre></td></tr>
+                <tr><td><pre>=== notes.txt ===
+seq1
+seq2</pre></td><td><pre>чисто</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Пробел в конце строки на экране не виден, а проверка <code>is_valid_dna()</code> из-за него дает <code>False</code>. Функция <code>repr()</code> показывает строку так, как ее пишут в коде, и лишний символ сразу заметен.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong><code>repr()</code></strong> — показывает строку так, как ее пишут в коде: в кавычках, с пробелами по краям и <code>\n</code>.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Перевод строки в конце строки файла не считается лишним символом, его снимают отдельно. Строка с пробелами или табуляциями по краям отличается от себя после <code>strip()</code>.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Перевод строки снимите методом <code>rstrip("\n")</code>: он убирает только его.</li><li>Строка с лишними символами по краям не равна себе после <code>strip()</code>.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно то, что стоит в колонке «Вывод».</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_06_star_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-medium" role="tabpanel" aria-labelledby="ex-star-tab-medium">
+            <div class="panel-head"><p class="panel-note">Сложнее среднего упражнения.</p></div>
+            <article class="task task-star" id="ex-star-medium-task" data-level="star" data-variant="medium">
+              <h3>Задача со звездочкой 9.6. Ошибки FASTA в журнал</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа проверяет записи файла <code>sequences.fasta</code> (заголовок и одна строка последовательности) функцией <code>check_seq(seq)</code>, которая бросает <code>FastaError</code> с сообщением <code>недопустимая буква X</code> для первой буквы не из A, C, G, T; исключение объявите шаблоном <code>class FastaError(ValueError):</code> и <code>pass</code>. Для каждой ошибки программа пишет в журнал <code>run.log</code> сообщение ERROR <code>ИДЕНТИФИКАТОР: СООБЩЕНИЕ</code>, в конце сообщение INFO <code>проверено: N</code>, и печатает число верных записей. Настройте журнал в начале программы: <code>logger = logging.getLogger(__name__)</code> и вызов <code>logging.basicConfig()</code> с аргументами <code>filename="run.log"</code>, <code>encoding="utf-8"</code>, <code>format="%(levelname)s %(message)s"</code> и нужным порогом <code>level</code>. Порог журнала <code>logging.INFO</code>. Файл с данными открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8"</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Файл <code>sequences.fasta</code>: от 1 до 100 записей по две строки; последняя строка файла заканчивается переводом строки.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое число; файл <code>run.log</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">=== sequences.fasta ===<br>&gt;a<br>ACGT<br>&gt;b<br>ACNT</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">1<br>=== run.log ===<br>ERROR b: недопустимая буква N<br>INFO проверено: 2</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В <code>b</code> первая недопустимая буква N: в журнале ERROR. Верных записей 1, проверено 2.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>=== sequences.fasta ===
+&gt;a
+ACGT
+&gt;b
+ACNT</pre></td><td><pre>1
+=== run.log ===
+ERROR b: недопустимая буква N
+INFO проверено: 2</pre></td></tr>
+                <tr><td><pre>=== sequences.fasta ===
+&gt;x
+AA
+&gt;y
+CC</pre></td><td><pre>2
+=== run.log ===
+INFO проверено: 2</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Исключение и журнал работают вместе: функция проверки бросает исключение с понятным сообщением, а программа перехватывает его, записывает в журнал и проверяет следующие записи.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовый файл с последовательностями: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Последовательность</strong> — запись цепи ДНК строкой из букв A, C, G, T; каждая буква обозначает одно звено цепи, нуклеотид.</li>
+                  <li><strong><code>FastaError</code></strong> — свое исключение для ошибок формата FASTA, разновидность <code>ValueError</code>; объявляется двумя строками <code>class FastaError(ValueError):</code> и <code>pass</code>.</li>
+                  <li><strong>Журнал</strong> — записи программы о ее работе; в Python их ведет модуль <code>logging</code>, настройка <code>logging.basicConfig()</code>.</li>
+                  <li><strong>Уровень сообщения</strong> — важность записи журнала: DEBUG, INFO, WARNING, ERROR, CRITICAL; сообщения ниже порога <code>level</code> не записываются.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Ошибку каждой записи перехватывайте отдельно, а сообщение исключения пишите в журнал уровнем ERROR. Программа после ошибки продолжает проверять остальные записи.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>В ветви <code>except FastaError as e:</code> запишите сообщение методом <code>logger.error()</code>, подставив в него исключение.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать то, что стоит до первой строки <code>=== имя ===</code> в колонке «Вывод», и записать файлы с этими именами.</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_06_star_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-advanced" role="tabpanel" aria-labelledby="ex-star-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Сложнее продвинутого упражнения.</p></div>
+            <article class="task task-star" id="ex-star-advanced-task" data-level="star" data-variant="advanced">
+              <h3>Задача со звездочкой 9.6. Сводка журнала</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает готовый журнал <code>run.log</code>, где каждая строка начинается с уровня и пробела, и считает строки каждого уровня. Строки, которые начинаются не с названия уровня (продолжение многострочного сообщения), не считаются. Выведите для каждого встретившегося уровня строку <code>УРОВЕНЬ ЧИСЛО</code> в порядке уровней DEBUG, INFO, WARNING, ERROR, CRITICAL. Если в журнале нет ни одной строки уровня, выведите <code>пусто</code>. Файл с данными открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8"</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Файл <code>run.log</code>: от 0 до 200 строк.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Строки <code>УРОВЕНЬ ЧИСЛО</code> или слово <code>пусто</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">=== run.log ===<br>WARNING a<br>INFO b<br>WARNING c<br>  продолжение<br>ERROR d</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">INFO 1<br>WARNING 2<br>ERROR 1</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В журнале два сообщения WARNING, одно INFO и одно ERROR. Строка с продолжением начинается с пробелов и не считается. Порядок вывода задают уровни, а не журнал.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>=== run.log ===
+WARNING a
+INFO b
+WARNING c
+  продолжение
+ERROR d</pre></td><td><pre>INFO 1
+WARNING 2
+ERROR 1</pre></td></tr>
+                <tr><td><pre>=== run.log ===
+просто текст</pre></td><td><pre>пусто</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Журнал большой программы бывает на тысячи строк. Первым делом по нему строят сводку по уровням: если есть ERROR, читать нужно их. Многострочные сообщения, например трассировки, продолжаются строками без уровня в начале.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Журнал</strong> — записи программы о ее работе; в Python их ведет модуль <code>logging</code>, настройка <code>logging.basicConfig()</code>.</li>
+                  <li><strong>Уровень сообщения</strong> — важность записи журнала: DEBUG, INFO, WARNING, ERROR, CRITICAL; сообщения ниже порога <code>level</code> не записываются.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Уровень стоит первым словом строки журнала, и считать нужно только строки, которые начинаются с названия уровня. Порядок вывода задает список уровней, а не порядок строк журнала.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Уровень стоит первым словом строки: разрежьте строку по пробелу методом <code>split()</code> и возьмите первый элемент.</li><li>Порядок вывода задает список уровней, а не порядок строк журнала.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать ровно то, что стоит в колонке «Вывод».</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_06_star_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="then">
+        <h2 class="block-title"><span class="i i-upload" aria-hidden="true"></span>Сдача работы</h2>
+        <ol class="submit-steps">
+          <li>В папке <code>projects_9</code> создайте папку <code>t9_06</code> и сохраните в нее решения упражнений этой страницы для своего уровня: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t9_06_1_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t9_06_1_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t9_06_1_advanced.py</code>.</span></li>
+          <li>Задача со звездочкой необязательная и в зачет не входит. Если вы ее решили, сохраните решение в ту же папку: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t9_06_star_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t9_06_star_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t9_06_star_advanced.py</code>.</span></li>
+          <li>Загрузите папку <code>t9_06</code> в свой репозиторий внутрь папки <code>projects_9</code> и отправьте изменения до срока. Итоговая проверка добавляет закрытые тесты, которых нет на странице: программа должна правильно работать на любых допустимых входных данных, а не только на примерах.</li>
+        </ol>
+        <p class="submit-choose">Нажмите «Выбрать уровень» в верхней панели и выберите уровень, согласованный с преподавателем: здесь останутся только имена файлов вашего уровня и появится структура папок.</p>
+        <p class="submit-tree-title">Итоговая структура папок должна выглядеть так (вместо <code>prokhorova_vp</code> имя вашей личной папки):</p>
+<pre class="tree" data-level="basic">prokhorova_vp/
+└── projects_9/
+    └── t9_06/
+        └── t9_06_1_basic.py</pre>
+<pre class="tree" data-level="medium">prokhorova_vp/
+└── projects_9/
+    └── t9_06/
+        └── t9_06_1_medium.py</pre>
+<pre class="tree" data-level="advanced">prokhorova_vp/
+└── projects_9/
+    └── t9_06/
+        └── t9_06_1_advanced.py</pre>
+      </section>
+      <nav class="pager pager-cards" aria-label="Переход между страницами">
+        <a class="pcard pcard-prev" href="t9_05.html"><span class="pcard-dir">← Назад</span><span class="pcard-title">05 <code>raise</code> и <code>FastaError</code></span></a>
+        <a class="pcard pcard-next" href="t9_07.html"><span class="pcard-dir">Дальше →</span><span class="pcard-title">07 Проверка данных</span></a>
+      </nav>
+    </main>
+    </div>
+    <footer class="site-footer">
+      <p>Материалы учебного курса «Язык программирования Python».</p>
+      <p>Академический университет им.&nbsp;Ж.&nbsp;И.&nbsp;Алферова</p>
+      <p>Санкт-Петербург, 2026</p>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

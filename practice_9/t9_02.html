@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ru" data-theory-default="full" data-theory="full" data-home="../index.html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>Запись файла. Практика 9. Python</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="../site-config.js"></script>
+  <script src="theme.js"></script>
+  <script src="data/practice.js"></script>
+  <script src="data/t9_02.js"></script>
+  <script src="checker.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+<div class="site">
+  <aside class="sidebar">
+    <p class="sidebar-title">Python · Практика 9</p>
+    <nav aria-label="Страницы практики">
+      <ul class="menu">
+        <li><a href="t9_00.html"><span class="menu-title"><span class="menu-code">00</span><span class="menu-name">Обзор практики</span></span></a></li>
+        <li class="menu-sub"><a href="t9_01.html"><span class="menu-title"><span class="menu-code">01</span><span class="menu-name">Чтение файла</span></span></a></li>
+        <li class="menu-sub"><a class="current" aria-current="page" href="t9_02.html"><span class="menu-title"><span class="menu-code">02</span><span class="menu-name">Запись файла</span></span></a><ul class="menu-anchors" aria-label="Разделы и упражнения страницы"><li class="anc-group">Разделы</li><li><a href="#s1" data-section="s1"><span class="anc-num">1.</span> <span class="anc-text">Режимы <code>"w"</code> и <code>"a"</code></span></a></li><li><a href="#s2" data-section="s2"><span class="anc-num">2.</span> <span class="anc-text">Кодировка при записи</span></a></li><li class="anc-group">Упражнения</li><li><a class="anc-ex" href="#ex-1" data-ex-link="ex-1"><svg class="anc-ex-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="nb-cover nb-stroke" d="M1.2 8.6v12.2c3.8-.9 7.3-.4 10.8 1.4 3.5-1.8 7-2.3 10.8-1.4V8.6z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M3.4 5.3c3-.8 6-.3 8.6 1.5v12.3c-2.6-1.7-5.6-2.2-8.6-1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-page nb-stroke" d="M12 6.8c2.6-1.8 5.6-2.3 8.6-1.5v12.4c-3-.8-6-.3-8.6 1.4z" stroke-width="1.2" stroke-linejoin="round"/><path class="nb-line" d="M5.3 8.6h1.5M7.9 8.8h2.1M5.3 11h4.7M5.3 13.4h1.6M7.9 13.6h2.1" stroke-width="1.1" stroke-linecap="round" fill="none"/><path class="nb-pencil nb-stroke" d="M14.7 14.2l4.4-7.7 1.8 1-4.4 7.7z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-eraser nb-stroke" d="M19.1 6.5l.8-1.3a1.05 1.05 0 0 1 1.8 1l-.8 1.3z" stroke-width="1.1" stroke-linejoin="round"/><path class="nb-tip nb-stroke" d="M14.7 14.2l-.3 2.2 2.1-1.2z" stroke-width="1" stroke-linejoin="round"/></svg><span class="anc-ex-text"><span class="anc-ex-num">9.2.1</span> <span class="anc-ex-title" data-variant="basic">Идентификаторы в файл</span><span class="anc-ex-title" data-variant="medium">Таблица длин</span><span class="anc-ex-title" data-variant="advanced">Чистый файл и журнал</span></span></a></li><li><a class="anc-star" href="#ex-star" data-ex-link="ex-star"><span class="anc-star-ic" aria-hidden="true">★</span><span class="anc-ex-text"><span class="anc-ex-num">9.2</span> <span class="anc-ex-title" data-variant="basic">Заголовки в обратном порядке</span><span class="anc-ex-title" data-variant="medium">Короткие и длинные</span><span class="anc-ex-title" data-variant="advanced">Дописать без повторов</span></span></a></li></ul></li>
+        <li class="menu-sub"><a href="t9_03.html"><span class="menu-title"><span class="menu-code">03</span><span class="menu-name">CSV и TSV</span></span></a></li>
+        <li class="menu-sub"><a href="t9_04.html"><span class="menu-title"><span class="menu-code">04</span><span class="menu-name">Исключения</span></span></a></li>
+        <li class="menu-sub"><a href="t9_05.html"><span class="menu-title"><span class="menu-code">05</span><span class="menu-name"><code>raise</code> и <code>FastaError</code></span></span></a></li>
+        <li class="menu-sub"><a href="t9_06.html"><span class="menu-title"><span class="menu-code">06</span><span class="menu-name">Отладка, журнал</span></span></a></li>
+        <li class="menu-sub"><a href="t9_07.html"><span class="menu-title"><span class="menu-code">07</span><span class="menu-name">Проверка данных</span></span></a></li>
+        <li class="menu-sub"><a href="t9_08.html"><span class="menu-title"><span class="menu-code">08</span><span class="menu-name">Вся программа</span></span></a></li>
+      </ul>
+    </nav>
+  </aside>
+  <div class="main">
+    <header class="page-header">
+      <span class="page-number" aria-hidden="true">02</span>
+      <p class="page-path"><span>Практика 9</span><span class="page-path-sep" aria-hidden="true">›</span><span>Файлы и исключения</span></p>
+      <h1>Запись файла</h1>
+      <p class="page-meta"><span class="page-time" title="Время на страницу"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>20 минут</span><span class="page-author" title="Автор"><svg class="page-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20c1-4 4-5.8 7.5-5.8s6.5 1.8 7.5 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Ерофеев&nbsp;А.&nbsp;И.</span></p>
+    </header>
+    <div class="page-body">
+    <main class="content">
+
+      <p class="goal-line"><span class="i i-target" aria-hidden="true"></span>Записывать результат в файл в режимах <code>"w"</code> и <code>"a"</code>, ставить перевод строки самим и указывать кодировку при записи.</p>
+
+      <section class="subsection" id="s1">
+        <h2>1. Режимы <code>"w"</code> и <code>"a"</code></h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>Чтобы записать результат в файл, файл открывают для записи. Второй аргумент <code>open()</code>, режим, говорит, что программа делает с файлом.</p>
+        <p class="definition"><span class="term">Режим открытия</span> (mode)&nbsp;— второй аргумент <code>open()</code>: чтение, запись или дописывание.</p>
+        <div class="table-wrap"><table class="data"><thead><tr><th>Режим</th><th>Что делает</th><th>Файла нет</th><th>Файл есть</th></tr></thead><tbody><tr><td><code>"r"</code></td><td>чтение, режим по умолчанию</td><td>ошибка <code>FileNotFoundError</code></td><td>читает</td></tr><tr><td><code>"w"</code></td><td>запись</td><td>создает</td><td>стирает и пишет</td></tr><tr><td><code>"a"</code></td><td>дописывание</td><td>создает</td><td>пишет в конец</td></tr></tbody></table></div>
+        <p class="rule">Режим <code>"w"</code> стирает существующий файл сразу при открытии, еще до первой записи. Режим <code>"a"</code> оставляет старое содержимое и пишет в конец.</p>
+        <p class="rule">Метод <code>write()</code> пишет ровно ту строку, которую получил: перевод строки <code>\n</code> программа ставит сама.</p>
+        <p>В окне «Вывод» и в колонке «Вывод» таблицы «Примеры» после напечатанного идут файлы, которые программа создала или изменила: строка <code>=== ids.txt ===</code> и под ней содержимое файла. Эту строку ставит проверка, программа ее не печатает.</p>
+        <p class="th-full">Метод <code>write()</code> возвращает число записанных символов. Обычно его не используют, но оно помогает понять, что записалось: в строке <code>"seq1\n"</code> пять символов, перевод строки тоже символ.</p>
+        <p class="th-full">Если по ошибке открыть входной файл FASTA в режиме <code>"w"</code>, он станет пустым в момент открытия, и вернуть его программа не сможет. Имена входного и выходного файлов поэтому делают разными.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 1. Запись и дописывание</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">modes.py</span><pre><code><span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"ids.txt"</span>, <span class="tok-str">"w"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> out:</span>
+<span class="ln">    n <span class="tok-op">=</span> out.write(<span class="tok-str">"seq1\n"</span>)</span>
+<span class="ln">    out.write(<span class="tok-str">"seq2\n"</span>)</span>
+<span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"ids.txt"</span>, <span class="tok-str">"a"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> out:</span>
+<span class="ln">    out.write(<span class="tok-str">"seq3\n"</span>)</span>
+<span class="ln"><span class="tok-builtin">print</span>(n)  <span class="tok-out"># → 5</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>5
+=== ids.txt ===
+seq1
+seq2
+seq3</pre></div>
+          </div>
+          <div class="analysis"><p>Строки 1–3 создают файл <code>ids.txt</code> и пишут в него две строки. Строки 4–5 открывают тот же файл в режиме <code>"a"</code> и дописывают третью строку в конец. Строка 6 печатает 5: столько символов записал первый вызов <code>write()</code>. Под напечатанным в окне вывода стоит файл <code>ids.txt</code> из трех строк.</p></div>
+        </article>
+        <article class="example">
+          <h3>Пример 2. Два открытия в режиме <code>"w"</code></h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">twice.py</span><pre><code><span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"log.txt"</span>, <span class="tok-str">"w"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">    f.write(<span class="tok-str">"A\n"</span>)</span>
+<span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"log.txt"</span>, <span class="tok-str">"w"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">    f.write(<span class="tok-str">"B\n"</span>)</span></code></pre></div>
+            <div class="output-block predict"><span class="output-label">Вывод</span><pre>=== log.txt ===
+B</pre></div>
+          </div>
+          <div class="analysis"><p>Первый блок записал в файл <code>A</code>. Второй блок открыл тот же файл в режиме <code>"w"</code>, файл сразу стал пустым, и в него записалась <code>B</code>. Чтобы получить в файле обе строки, второй раз нужен режим <code>"a"</code>.</p></div>
+        </article>
+        <div class="mistake">
+          <p class="mistake-caption">Типичная ошибка: идентификаторы без перевода строки</p>
+          <div class="code-block code-wrong"><span class="code-label">Неверно: без \n</span><pre><code><span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"ids.txt"</span>, <span class="tok-str">"w"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> out:</span>
+<span class="ln">    <span class="tok-kw">for</span> name <span class="tok-kw">in</span> [<span class="tok-str">"seq1"</span>, <span class="tok-str">"seq2"</span>]:</span>
+<span class="ln">        out.write(name)</span></code></pre></div>
+          <div class="code-block code-right"><span class="code-label">Верно</span><pre><code><span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"ids.txt"</span>, <span class="tok-str">"w"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> out:</span>
+<span class="ln">    <span class="tok-kw">for</span> name <span class="tok-kw">in</span> [<span class="tok-str">"seq1"</span>, <span class="tok-str">"seq2"</span>]:</span>
+<span class="ln">        out.write(name <span class="tok-op">+</span> <span class="tok-str">"\n"</span>)</span></code></pre></div>
+          <p>Без <code>\n</code> файл получится из одной строки <code>seq1seq2</code>. В отличие от <code>print()</code>, метод <code>write()</code> перевод строки не добавляет.</p>
+        </div>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Замените в строке 4 режим <code>"a"</code> на <code>"w"</code> и запустите: в файле <code>ids.txt</code> должна остаться одна строка <code>seq3</code>.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">modes.py</span><pre><code><span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"ids.txt"</span>, <span class="tok-str">"w"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> out:</span>
+<span class="ln">    n <span class="tok-op">=</span> out.write(<span class="tok-str">"seq1\n"</span>)</span>
+<span class="ln">    out.write(<span class="tok-str">"seq2\n"</span>)</span>
+<span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"ids.txt"</span>, <span class="tok-str">"a"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> out:</span>
+<span class="ln">    out.write(<span class="tok-str">"seq3\n"</span>)</span>
+<span class="ln"><span class="tok-builtin">print</span>(n)  <span class="tok-out"># → 5</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>5
+=== ids.txt ===
+seq1
+seq2
+seq3</pre></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="subsection" id="s2">
+        <h2>2. Кодировка при записи</h2>
+
+        <div class="step step-learn">Теория</div>
+        <p>Файл хранит байты, а кодировка переводит буквы в байты при записи и байты в буквы при чтении. Если файл записан в одной кодировке, а прочитан в другой, русские буквы превращаются в бессмысленный набор символов.</p>
+        <p class="rule">Кодировку указывают и при чтении, и при записи: <code>open(путь, "w", encoding="utf-8")</code>. До Python 3.15 кодировка по умолчанию зависит от настроек компьютера и самого Python; на Windows она может быть cp1251. Тогда файл запишется в cp1251, и программа, которая читает его как UTF-8, получит ошибку <code>UnicodeDecodeError</code> или неверные буквы.</p>
+        <p>Буквы A, C, G, T записываются одинаково в UTF-8 и cp1251, поэтому на последовательностях ошибка не видна. Она проявится на русском тексте: в отчете, в журнале, в описании записи.</p>
+        <p class="th-full">На экран <code>print()</code> выводит русский текст правильно и без аргумента <code>encoding</code>: кодировка нужна именно файлу. Поэтому программа может печатать верно, а записывать файл, который у коллеги прочитается неверно.</p>
+
+        <div class="step step-see">Пример</div>
+        <article class="example">
+          <h3>Пример 3. Запись в UTF-8, чтение в cp1251</h3>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">encoding.py</span><pre><code><span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"note.txt"</span>, <span class="tok-str">"w"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">    f.write(<span class="tok-str">"ГЦ-состав\n"</span>)</span>
+<span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"note.txt"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"cp1251"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(f.read().strip())  <span class="tok-out"># → Р“Р¦-СЃРѕСЃС‚Р°РІ</span></span>
+<span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"note.txt"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(f.read().strip())  <span class="tok-out"># → ГЦ-состав</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>Р“Р¦-СЃРѕСЃС‚Р°РІ
+ГЦ-состав
+=== note.txt ===
+ГЦ-состав</pre></div>
+          </div>
+          <div class="analysis"><p>Строки 1–2 записывают слово в UTF-8. Строки 3–4 читают те же байты как cp1251: каждая русская буква занимает в UTF-8 два байта, и cp1251 показывает их как два других знака. Строки 5–6 читают файл в той же кодировке, в которой он записан, и получают исходное слово.</p></div>
+        </article>
+
+        <div class="step step-try">Практика</div>
+        <div class="try-block">
+          <p>Замените в строке 3 <code>"cp1251"</code> на <code>"utf-8"</code> и запустите: обе строки вывода должны стать <code>ГЦ-состав</code>.</p>
+          <div class="run-pair">
+            <div class="code-block"><span class="code-label">encoding.py</span><pre><code><span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"note.txt"</span>, <span class="tok-str">"w"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">    f.write(<span class="tok-str">"ГЦ-состав\n"</span>)</span>
+<span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"note.txt"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"cp1251"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(f.read().strip())  <span class="tok-out"># → Р“Р¦-СЃРѕСЃС‚Р°РІ</span></span>
+<span class="ln"><span class="tok-kw">with</span> <span class="tok-builtin">open</span>(<span class="tok-str">"note.txt"</span>, encoding<span class="tok-op">=</span><span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(f.read().strip())  <span class="tok-out"># → ГЦ-состав</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>Р“Р¦-СЃРѕСЃС‚Р°РІ
+ГЦ-состав
+=== note.txt ===
+ГЦ-состав</pre></div>
+          </div>
+        </div>
+
+        <div class="step step-task">Задача</div>
+        <div class="level-tabs ex-variants" id="ex-1" data-exercise="ex-1">
+          <div class="tabs-list" role="tablist" aria-label="Уровень упражнения">
+            <button class="tab" type="button" role="tab" id="ex-1-tab-basic" aria-controls="ex-1-basic" data-level="basic" data-task="t9_02_1_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-medium" aria-controls="ex-1-medium" data-level="medium" data-task="t9_02_1_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-1-tab-advanced" aria-controls="ex-1-advanced" data-level="advanced" data-task="t9_02_1_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-1-basic" role="tabpanel" aria-labelledby="ex-1-tab-basic">
+            <div class="panel-head"><p class="panel-note">Повторить разобранное в примере.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="basic"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-basic-task" data-level="exercise" data-variant="basic">
+              <h3>Упражнение 9.2.1. Идентификаторы в файл</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает файл <code>sequences.fasta</code> и записывает идентификаторы записей в файл <code>ids.txt</code>, по одному в строке, в порядке файла. Каждый файл открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8"</code>. Если файл <code>ids.txt</code> уже есть, его старое содержимое должно пропасть: откройте его в режиме <code>"w"</code>. Напечатайте число записанных идентификаторов.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Файл <code>sequences.fasta</code> в папке программы: от 1 до 100 записей FASTA; у каждой записи строка-заголовок, в которой за знаком <code>&gt;</code> стоит идентификатор без пробелов, и одна строка последовательности. Через <code>input()</code> ничего не вводится. В папке программы может уже лежать файл <code>ids.txt</code> от прошлого запуска.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое число; файл <code>ids.txt</code>: идентификаторы по одному в строке.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">=== sequences.fasta ===<br>&gt;a<br>ACGT<br>&gt;b<br>GG</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">2<br>=== ids.txt ===<br>a<br>b</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В файле два заголовка, <code>&gt;a</code> и <code>&gt;b</code>. Программа печатает 2 и создает <code>ids.txt</code> из двух строк. В колонке «Вывод» файл показан под строкой <code>=== ids.txt ===</code>.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>=== sequences.fasta ===
+&gt;a
+ACGT
+&gt;b
+GG</pre></td><td><pre>2
+=== ids.txt ===
+a
+b</pre></td></tr>
+                <tr><td><pre>=== sequences.fasta ===
+&gt;x1
+AC
+&gt;x2
+G
+&gt;x3
+T
+=== ids.txt ===
+old1
+old2
+old3
+old4</pre></td><td><pre>3
+=== ids.txt ===
+x1
+x2
+x3</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Идентификатор записи&nbsp;— текст заголовка сразу за знаком <code>&gt;</code>. Список идентификаторов в отдельном файле нужен, например, чтобы потом отобрать эти записи из большой базы. Каждый идентификатор записывают с переводом строки <code>\n</code>: метод <code>write()</code> сам его не добавляет.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовый файл с последовательностями: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Заголовок FASTA</strong> — строка, которая начинается со знака <code>&gt;</code>; сразу за знаком стоит идентификатор записи.</li>
+                  <li><strong>Запись FASTA</strong> — заголовок вместе со строками последовательности под ним, до следующего заголовка или конца файла.</li>
+                  <li><strong>Последовательность</strong> — запись цепи ДНК строкой из букв A, C, G, T; каждая буква обозначает одно звено цепи, нуклеотид.</li>
+                  <li><strong>Файловый объект</strong> — то, что возвращает <code>open()</code>: через него читают и пишут файл.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Режим <code>"w"</code> создает файл заново и стирает старое содержимое. <code>write()</code> сам перевод строки не ставит, его добавляют к каждому идентификатору.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Внутри блока <code>with</code> для чтения откройте второй файл для записи или соберите идентификаторы в список и запишите после.</li><li>Строка в файл: <code>out.write(name + "\n")</code>.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать то, что стоит до первой строки <code>=== имя ===</code> в колонке «Вывод», и записать файлы с этими именами.</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_02_1_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-medium" role="tabpanel" aria-labelledby="ex-1-tab-medium">
+            <div class="panel-head"><p class="panel-note">Применить самостоятельно.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="medium"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-medium-task" data-level="exercise" data-variant="medium">
+              <h3>Упражнение 9.2.1. Таблица длин</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает файл <code>sequences.fasta</code>, где последовательность записи может занимать несколько строк, и записывает таблицу <code>lengths.tsv</code>. Каждый файл открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8"</code>. Первая строка таблицы&nbsp;— заголовок <code>id</code> и <code>length</code>, дальше для каждой записи в порядке файла идентификатор и длина. Значения в строке разделяйте табуляцией <code>\t</code>, каждую строку заканчивайте <code>\n</code>. На экран программа ничего не печатает.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Файл <code>sequences.fasta</code> в папке программы: от 1 до 100 записей FASTA; за знаком <code>&gt;</code> идентификатор без пробелов; под каждым заголовком от 1 до 20 строк последовательности. Через <code>input()</code> ничего не вводится.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>На экран ничего; файл <code>lengths.tsv</code>: строка заголовка и по строке на запись.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">=== sequences.fasta ===<br>&gt;a<br>ACGT<br>&gt;b<br>GGG<br>CC</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">=== lengths.tsv ===<br>id	length<br>a	4<br>b	5</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">У записи <code>a</code> 4 буквы, у записи <code>b</code> две строки по 3 и 2 буквы, всего 5. В колонке «Вывод» табуляция видна как широкий пробел.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>=== sequences.fasta ===
+&gt;a
+ACGT
+&gt;b
+GGG
+CC</pre></td><td><pre>=== lengths.tsv ===
+id	length
+a	4
+b	5</pre></td></tr>
+                <tr><td><pre>=== sequences.fasta ===
+&gt;x
+A</pre></td><td><pre>=== lengths.tsv ===
+id	length
+x	1</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>TSV (tab-separated values)&nbsp;— таблица в текстовом файле: каждая строка таблицы записана строкой файла, а значения разделены символом табуляции <code>\t</code>. Такой файл открывается в табличном редакторе и читается следующей программой. Первую строку с названиями столбцов называют заголовком таблицы.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовый файл с последовательностями: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Запись FASTA</strong> — заголовок вместе со строками последовательности под ним, до следующего заголовка или конца файла.</li>
+                  <li><strong>Заголовок FASTA</strong> — строка, которая начинается со знака <code>&gt;</code>; сразу за знаком стоит идентификатор записи.</li>
+                  <li><strong>Последовательность</strong> — запись цепи ДНК строкой из букв A, C, G, T; каждая буква обозначает одно звено цепи, нуклеотид.</li>
+                  <li><strong>TSV</strong> — таблица в текстовом файле, где значения в строке разделены табуляцией <code>\t</code>.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Длину записи можно узнать, только дочитав ее до следующего заголовка, поэтому сначала соберите идентификаторы и длины, а таблицу запишите после чтения. Табуляцию и перевод строки в строке таблицы ставьте сами.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Ведите два списка: идентификаторы и длины. Новый заголовок добавляет в каждый по элементу, строка последовательности прибавляет к последней длине. Таблицу запишите после чтения.</li><li>Строка таблицы: идентификатор, знак табуляции, длина числом, переведенным в строку функцией <code>str()</code>, и перевод строки в конце.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа ничего не печатает, а записывает файлы с именами из строк <code>=== имя ===</code> в колонке «Вывод».</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_02_1_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-1-advanced" role="tabpanel" aria-labelledby="ex-1-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Нужно придумать, как применить изученное.</p><div class="mine-controls"><button class="mine-btn" type="button" data-track="advanced"><span class="mine-off">Сделать моим уровнем</span><span class="mine-on">Мой уровень</span></button><button class="mine-reset" type="button">Сбросить выбор</button></div></div>
+            <article class="task task-exercise" id="ex-1-advanced-task" data-level="exercise" data-variant="advanced">
+              <h3>Упражнение 9.2.1. Чистый файл и журнал</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает через <code>input()</code> имя файла FASTA и записывает его чистую копию <code>clean.fasta</code>: у каждой записи заголовок только с идентификатором (первым словом после знака <code>&gt;</code>) и вся последовательность одной строкой заглавными буквами; пустые строки пропадают. Каждый файл открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8"</code>. Кроме того, программа дописывает в конец файла <code>run.log</code> строку: имя прочитанного файла, табуляция, число записей. Старые строки <code>run.log</code> должны остаться; если файла еще нет, он создается. На экран программа ничего не печатает.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Одна строка: имя файла FASTA. Файл лежит в папке программы, в нем от 1 до 100 записей. Первая непустая строка&nbsp;— заголовок, сразу за знаком <code>&gt;</code> стоит идентификатор без пробелов; под заголовком от 1 до 20 строк из букв A, C, G, T любого регистра; пустые строки допустимы. В папке может лежать <code>run.log</code> от прошлых запусков, каждая его строка заканчивается переводом строки.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>На экран ничего; файлы <code>clean.fasta</code> и <code>run.log</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">raw.fasta<br>=== raw.fasta ===<br>&gt;s1 human<br>acg<br>TT<br>(пустая строка)<br>&gt;s2<br>GGCC<br>=== run.log ===<br>old.fasta	5</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">=== clean.fasta ===<br>&gt;s1<br>ACGTT<br>&gt;s2<br>GGCC<br>=== run.log ===<br>old.fasta	5<br>raw.fasta	2</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Имя <code>raw.fasta</code> пришло через <code>input()</code>. Описание <code>human</code> из заголовка пропало, строки <code>acg</code> и <code>TT</code> склеены и записаны заглавными. В <code>run.log</code> к старой строке дописана новая: <code>raw.fasta</code>, табуляция, 2.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>raw.fasta
+=== raw.fasta ===
+&gt;s1 human
+acg
+TT
+<span class="io-empty">(пустая строка)</span>
+&gt;s2
+GGCC
+=== run.log ===
+old.fasta	5</pre></td><td><pre>=== clean.fasta ===
+&gt;s1
+ACGTT
+&gt;s2
+GGCC
+=== run.log ===
+old.fasta	5
+raw.fasta	2</pre></td></tr>
+                <tr><td><pre>in.fa
+=== in.fa ===
+&gt;a
+AC
+GT
+&gt;b
+T</pre></td><td><pre>=== clean.fasta ===
+&gt;a
+ACGT
+&gt;b
+T
+=== run.log ===
+in.fa	2</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Чистая копия FASTA удобна следующей программе: она может считать, что последовательность записи стоит в одной строке. Журнал запусков <code>run.log</code> хранит историю: каждый запуск дописывает строку, поэтому журнал открывают в режиме <code>"a"</code>, а не <code>"w"</code>.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовый файл с последовательностями: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Заголовок FASTA</strong> — строка, которая начинается со знака <code>&gt;</code>; сразу за знаком стоит идентификатор записи.</li>
+                  <li><strong>Запись FASTA</strong> — заголовок вместе со строками последовательности под ним, до следующего заголовка или конца файла.</li>
+                  <li><strong>Последовательность</strong> — запись цепи ДНК строкой из букв A, C, G, T; каждая буква обозначает одно звено цепи, нуклеотид.</li>
+                  <li><strong>Файловый объект</strong> — то, что возвращает <code>open()</code>: через него читают и пишут файл.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Здесь два файла с разными режимами: копия пишется заново, а журнал дописывается. Последовательность записи склеивайте из всех ее строк, а заглавными буквами ее делает <code>upper()</code>.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Склеивайте строки последовательности текущей записи в одну строку, переводя их в заглавные методом <code>upper()</code>.</li><li>Для <code>clean.fasta</code> нужен режим <code>"w"</code>, для <code>run.log</code> режим <code>"a"</code>.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа ничего не печатает, а записывает файлы с именами из строк <code>=== имя ===</code> в колонке «Вывод».</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_02_1_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки, введите строки над первой строкой «=== имя ===», нажимая Enter после каждой, и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="step step-star">Задача со звездочкой</div>
+        <p class="star-intro">Необязательная задача, в зачет не входит. За решение дается дополнительный опыт в игровом режиме.</p>
+        <div class="level-tabs star-variants" id="ex-star" data-star="ex-star">
+          <div class="tabs-list" role="tablist" aria-label="Уровень задачи со звездочкой">
+            <button class="tab" type="button" role="tab" id="ex-star-tab-basic" aria-controls="ex-star-basic" data-level="basic" data-task="t9_02_star_basic.py">Базовый</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-medium" aria-controls="ex-star-medium" data-level="medium" data-task="t9_02_star_medium.py">Средний</button>
+            <button class="tab" type="button" role="tab" id="ex-star-tab-advanced" aria-controls="ex-star-advanced" data-level="advanced" data-task="t9_02_star_advanced.py">Продвинутый</button>
+          </div>
+          <div class="tab-panel" id="ex-star-basic" role="tabpanel" aria-labelledby="ex-star-tab-basic">
+            <div class="panel-head"><p class="panel-note">Сложнее базового упражнения.</p></div>
+            <article class="task task-star" id="ex-star-basic-task" data-level="star" data-variant="basic">
+              <h3>Задача со звездочкой 9.2. Заголовки в обратном порядке</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает файл <code>sequences.fasta</code> и записывает в файл <code>headers.txt</code> заголовки записей вместе со знаком <code>&gt;</code>, по одному в строке, в обратном порядке: последний заголовок файла первым. Каждый файл открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8"</code>. На экран программа ничего не печатает.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Файл <code>sequences.fasta</code> в папке программы: от 1 до 100 записей FASTA, под каждым заголовком от 1 до 20 строк последовательности. Через <code>input()</code> ничего не вводится.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>На экран ничего; файл <code>headers.txt</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">=== sequences.fasta ===<br>&gt;a<br>A<br>&gt;b<br>C<br>&gt;c<br>G</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">=== headers.txt ===<br>&gt;c<br>&gt;b<br>&gt;a</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Заголовки идут в порядке <code>&gt;a</code>, <code>&gt;b</code>, <code>&gt;c</code>; в файл они записаны в порядке <code>&gt;c</code>, <code>&gt;b</code>, <code>&gt;a</code>.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>=== sequences.fasta ===
+&gt;a
+A
+&gt;b
+C
+&gt;c
+G</pre></td><td><pre>=== headers.txt ===
+&gt;c
+&gt;b
+&gt;a</pre></td></tr>
+                <tr><td><pre>=== sequences.fasta ===
+&gt;x
+AC
+GT</pre></td><td><pre>=== headers.txt ===
+&gt;x</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Чтобы записать строки в обратном порядке, их сначала собирают в список: файл читается только от начала к концу.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовый файл с последовательностями: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Заголовок FASTA</strong> — строка, которая начинается со знака <code>&gt;</code>; сразу за знаком стоит идентификатор записи.</li>
+                  <li><strong>Запись FASTA</strong> — заголовок вместе со строками последовательности под ним, до следующего заголовка или конца файла.</li>
+                  <li><strong>Последовательность</strong> — запись цепи ДНК строкой из букв A, C, G, T; каждая буква обозначает одно звено цепи, нуклеотид.</li>
+                  <li><strong>Файловый объект</strong> — то, что возвращает <code>open()</code>: через него читают и пишут файл.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Обратный порядок нельзя получить при чтении сверху вниз: сначала соберите все заголовки, потом запишите их в обратном порядке.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Обратный порядок списка дает срез <code>[::-1]</code>.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа ничего не печатает, а записывает файлы с именами из строк <code>=== имя ===</code> в колонке «Вывод».</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_02_star_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-medium" role="tabpanel" aria-labelledby="ex-star-tab-medium">
+            <div class="panel-head"><p class="panel-note">Сложнее среднего упражнения.</p></div>
+            <article class="task task-star" id="ex-star-medium-task" data-level="star" data-variant="medium">
+              <h3>Задача со звездочкой 9.2. Короткие и длинные</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>Программа читает файл <code>sequences.fasta</code> и раскладывает записи по двум файлам: записи с последовательностью короче 10 букв в <code>short.fasta</code>, остальные в <code>long.fasta</code>. Запись переносится целиком: заголовок и строка последовательности, порядок внутри файла как в исходном. Каждый файл открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8"</code>. Оба файла создаются всегда, даже если какой-то останется пустым. Напечатайте через пробел, сколько записей попало в каждый файл: сначала в <code>short.fasta</code>, затем в <code>long.fasta</code>.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Файл <code>sequences.fasta</code> в папке программы: от 1 до 100 записей FASTA, у каждой заголовок и одна строка последовательности. Через <code>input()</code> ничего не вводится.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Два целых числа через пробел; файлы <code>short.fasta</code> и <code>long.fasta</code>.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">=== sequences.fasta ===<br>&gt;a<br>ACGT<br>&gt;b<br>ACGTACGTACGT</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">1 1<br>=== long.fasta ===<br>&gt;b<br>ACGTACGTACGT<br>=== short.fasta ===<br>&gt;a<br>ACGT</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">Последовательность записи <code>a</code> из 4 букв короче 10, запись <code>b</code> из 12 букв длинная. В выводе <code>1 1</code> и оба файла.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>=== sequences.fasta ===
+&gt;a
+ACGT
+&gt;b
+ACGTACGTACGT</pre></td><td><pre>1 1
+=== long.fasta ===
+&gt;b
+ACGTACGTACGT
+=== short.fasta ===
+&gt;a
+ACGT</pre></td></tr>
+                <tr><td><pre>=== sequences.fasta ===
+&gt;x
+A
+&gt;y
+C</pre></td><td><pre>2 0
+=== long.fasta ===
+=== short.fasta ===
+&gt;x
+A
+&gt;y
+C</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Разложить записи по длине нужно, когда короткие фрагменты обрабатывают отдельно от длинных. Оба выходных файла открывают в режиме <code>"w"</code> одной инструкцией <code>with</code> через запятую или двумя вложенными.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовый файл с последовательностями: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Запись FASTA</strong> — заголовок вместе со строками последовательности под ним, до следующего заголовка или конца файла.</li>
+                  <li><strong>Заголовок FASTA</strong> — строка, которая начинается со знака <code>&gt;</code>; сразу за знаком стоит идентификатор записи.</li>
+                  <li><strong>Последовательность</strong> — запись цепи ДНК строкой из букв A, C, G, T; каждая буква обозначает одно звено цепи, нуклеотид.</li>
+                  <li><strong>Файловый объект</strong> — то, что возвращает <code>open()</code>: через него читают и пишут файл.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Оба выходных файла держите открытыми на время чтения и решайте для каждой записи, в какой из них она пойдет. Файл, открытый в режиме <code>"w"</code>, существует, даже если в него ничего не записано.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Оба файла можно открыть одной инструкцией <code>with</code>: два вызова <code>open()</code> через запятую, у каждого свое имя после <code>as</code>.</li><li>Пустой файл получится, если открыть его в режиме <code>"w"</code> и ничего не записать.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать то, что стоит до первой строки <code>=== имя ===</code> в колонке «Вывод», и записать файлы с этими именами.</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_02_star_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+          <div class="tab-panel" id="ex-star-advanced" role="tabpanel" aria-labelledby="ex-star-tab-advanced">
+            <div class="panel-head"><p class="panel-note">Сложнее продвинутого упражнения.</p></div>
+            <article class="task task-star" id="ex-star-advanced-task" data-level="star" data-variant="advanced">
+              <h3>Задача со звездочкой 9.2. Дописать без повторов</h3>
+              <div class="todo-box"><p class="todo-title">Условие задачи</p><p>В папке программы лежат <code>sequences.fasta</code> и список идентификаторов <code>ids.txt</code>, по одному в строке. Программа дописывает в конец <code>ids.txt</code> идентификаторы записей из <code>sequences.fasta</code>, которых в списке еще нет, в порядке файла, каждый один раз, и печатает, сколько дописано. Каждый файл открывайте инструкцией <code>with</code> и функцией <code>open()</code> с аргументом <code>encoding="utf-8"</code>. Старые строки <code>ids.txt</code> не меняются. Последняя строка <code>ids.txt</code> может не заканчиваться переводом строки: новый идентификатор все равно должен начаться с новой строки. Если дописывать нечего, файл <code>ids.txt</code> не меняется.</p></div>
+              <div class="task-io">
+                <div class="io-col"><h4>Входные данные</h4><p>Файл <code>sequences.fasta</code>: от 1 до 100 записей FASTA, за знаком <code>&gt;</code> идентификатор без пробелов. Файл <code>ids.txt</code>: от 0 до 100 идентификаторов по одному в строке, может быть пустым. Через <code>input()</code> ничего не вводится.</p></div>
+                <div class="io-col"><h4>Выходные данные</h4><p>Одно целое число; файл <code>ids.txt</code>, если в него что-то дописано.</p></div>
+              </div>
+              <details class="task-spoiler sp-example">
+                <summary>Пример</summary>
+                <div class="worked-example">
+                  <p class="we-title">Разберем пример</p>
+                  <div class="we-pair">
+                    <div class="we-side">
+                      <span class="we-label">Ввод</span>
+                      <code class="we-seq">=== sequences.fasta ===<br>&gt;a<br>A<br>&gt;b<br>C<br>&gt;c<br>G<br>=== ids.txt ===<br>a</code>
+                    </div>
+                    <span class="we-arrow" aria-hidden="true">→</span>
+                    <div class="we-side">
+                      <span class="we-label">Вывод</span>
+                      <code class="we-seq"><span class="we-hl">2<br>=== ids.txt ===<br>a<br>b<br>c</span></code>
+                    </div>
+                  </div>
+                  <p class="we-note">В <code>ids.txt</code> уже есть <code>a</code>, и строка не кончается переводом строки. Дописываются <code>b</code> и <code>c</code>, а перед ними перевод строки, чтобы <code>b</code> не приклеилась к <code>a</code>.</p>
+                </div>
+                <div class="table-wrap"><table class="data tests"><caption>Примеры</caption><thead><tr><th>Ввод</th><th>Вывод</th></tr></thead><tbody>
+                <tr><td><pre>=== sequences.fasta ===
+&gt;a
+A
+&gt;b
+C
+&gt;c
+G
+=== ids.txt ===
+a</pre></td><td><pre>2
+=== ids.txt ===
+a
+b
+c</pre></td></tr>
+                <tr><td><pre>=== sequences.fasta ===
+&gt;x
+A
+&gt;y
+C
+=== ids.txt ===
+x
+y</pre></td><td><pre>0</pre></td></tr>
+              </tbody></table></div>
+              </details>
+              <details class="task-spoiler sp-bio">
+                <summary>Контекст</summary>
+                <p>Файл, который правил человек, часто кончается без перевода строки. Если дописать в такой файл строку, она приклеится к последней. Поэтому перед дописыванием проверяют последний символ файла.</p>
+                <h4 class="definitions-title">Основные определения</h4>
+                <ul class="definitions-list">
+                  <li><strong>Формат FASTA</strong> — текстовый файл с последовательностями: строка-заголовок со знаком <code>&gt;</code> в начале и строки последовательности под ней.</li>
+                  <li><strong>Заголовок FASTA</strong> — строка, которая начинается со знака <code>&gt;</code>; сразу за знаком стоит идентификатор записи.</li>
+                  <li><strong>Запись FASTA</strong> — заголовок вместе со строками последовательности под ним, до следующего заголовка или конца файла.</li>
+                  <li><strong>Файловый объект</strong> — то, что возвращает <code>open()</code>: через него читают и пишут файл.</li>
+                  <li><strong>Инструкция <code>with</code></strong> — открывает блок; в конце блока файл закрывается сам, даже если в блоке случилась ошибка.</li>
+                </ul>
+              </details>
+              <details class="task-spoiler sp-hint">
+                <summary>Подсказка</summary>
+                <p class="hint-idea">Сначала узнайте, какие идентификаторы уже есть в списке и кончается ли он переводом строки, затем дописывайте режимом <code>"a"</code>; недостающий перевод строки допишите один раз, перед первым новым идентификатором. Новый идентификатор сразу считайте известным, чтобы повтор в FASTA не попал в список дважды.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps"><li>Прочитайте <code>ids.txt</code> целиком методом <code>read()</code>: так видно, кончается ли текст на <code>\n</code>.</li><li>Записанный идентификатор добавляйте и в список известных, чтобы повтор в FASTA не записался дважды.</li><li>Сверьтесь с первым примером из таблицы «Примеры»: программа должна напечатать то, что стоит до первой строки <code>=== имя ===</code> в колонке «Вывод», и записать файлы с этими именами.</li></ol>
+                </details>
+              </details>
+              <div class="checker" data-split data-file="t9_02_star_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: создайте в папке программы файлы из левой колонки таблицы «Примеры» (текст под строкой «=== имя ===», в кодировке UTF-8), запустите программу из этой папки и сравните напечатанное и созданные файлы с правой колонкой.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="then">
+        <h2 class="block-title"><span class="i i-upload" aria-hidden="true"></span>Сдача работы</h2>
+        <ol class="submit-steps">
+          <li>В папке <code>projects_9</code> создайте папку <code>t9_02</code> и сохраните в нее решения упражнений этой страницы для своего уровня: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t9_02_1_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t9_02_1_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t9_02_1_advanced.py</code>.</span></li>
+          <li>Задача со звездочкой необязательная и в зачет не входит. Если вы ее решили, сохраните решение в ту же папку: <span class="submit-level" data-level="basic"><span class="lvl-tag lvl-basic">Базовый</span> <code>t9_02_star_basic.py</code>.</span><span class="submit-level" data-level="medium"><span class="lvl-tag lvl-medium">Средний</span> <code>t9_02_star_medium.py</code>.</span><span class="submit-level" data-level="advanced"><span class="lvl-tag lvl-advanced">Продвинутый</span> <code>t9_02_star_advanced.py</code>.</span></li>
+          <li>Загрузите папку <code>t9_02</code> в свой репозиторий внутрь папки <code>projects_9</code> и отправьте изменения до срока. Итоговая проверка добавляет закрытые тесты, которых нет на странице: программа должна правильно работать на любых допустимых входных данных, а не только на примерах.</li>
+        </ol>
+        <p class="submit-choose">Нажмите «Выбрать уровень» в верхней панели и выберите уровень, согласованный с преподавателем: здесь останутся только имена файлов вашего уровня и появится структура папок.</p>
+        <p class="submit-tree-title">Итоговая структура папок должна выглядеть так (вместо <code>prokhorova_vp</code> имя вашей личной папки):</p>
+<pre class="tree" data-level="basic">prokhorova_vp/
+└── projects_9/
+    └── t9_02/
+        └── t9_02_1_basic.py</pre>
+<pre class="tree" data-level="medium">prokhorova_vp/
+└── projects_9/
+    └── t9_02/
+        └── t9_02_1_medium.py</pre>
+<pre class="tree" data-level="advanced">prokhorova_vp/
+└── projects_9/
+    └── t9_02/
+        └── t9_02_1_advanced.py</pre>
+      </section>
+      <nav class="pager pager-cards" aria-label="Переход между страницами">
+        <a class="pcard pcard-prev" href="t9_01.html"><span class="pcard-dir">← Назад</span><span class="pcard-title">01 Чтение файла</span></a>
+        <a class="pcard pcard-next" href="t9_03.html"><span class="pcard-dir">Дальше →</span><span class="pcard-title">03 CSV и TSV</span></a>
+      </nav>
+    </main>
+    </div>
+    <footer class="site-footer">
+      <p>Материалы учебного курса «Язык программирования Python».</p>
+      <p>Академический университет им.&nbsp;Ж.&nbsp;И.&nbsp;Алферова</p>
+      <p>Санкт-Петербург, 2026</p>
+    </footer>
+  </div>
+</div>
+</body>
+</html>

@@ -194,7 +194,7 @@ G
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>Для каждой последовательности набора посчитайте, сколько в ней букв G и C вместе. Выведите результаты через пробел в порядке набора.</p>
-              </div>
+              <p>Числа соберите списковым включением и сразу переведите их в строки функцией <code>str()</code>.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -245,12 +245,16 @@ G
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор: <code>seqs = input().split()</code>.</li>
-                  <li>Соберите числа включением: <code>sequence.count("G")</code> плюс <code>sequence.count("C")</code> для каждой <code>sequence</code> из <code>seqs</code>.</li>
-                  <li>Переведите в строки прямо во включении: <code>[str(...) for sequence in seqs]</code> — join соединяет только строки.</li>
-                  <li>Напечатайте <code>" ".join(counts)</code>; сверьтесь с примером: GATTACA CCGG AT дают 2 4 0, а ATTA — 0.</li>
-                </ol>
+                <p class="hint-idea">Списковое включение строит новый список одной строкой: выражение для элемента, затем <code>for</code> по набору. Выражение здесь сумма чисел букв G и C, сразу переведенная в строку, чтобы список можно было соединить через пробел.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте набор: <code>seqs = input().split()</code>.</li>
+                      <li>Соберите числа включением: <code>sequence.count("G")</code> плюс <code>sequence.count("C")</code> для каждой <code>sequence</code> из <code>seqs</code>.</li>
+                      <li>Переведите в строки прямо во включении: <code>[str(...) for sequence in seqs]</code> — join соединяет только строки.</li>
+                      <li>Напечатайте <code>" ".join(counts)</code>; сверьтесь с примером: GATTACA CCGG AT дают 2 4 0, а ATTA — 0.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_07_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -264,7 +268,7 @@ G
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>Посчитайте GC-состав каждой последовательности, округлите его функцией <code>round()</code> до одной цифры после точки и выведите округленные значения, которые не меньше порога <code>threshold</code>, в порядке набора. С порогом сравнивайте округленное значение. Если таких нет, выведите слово <code>нет</code>.</p>
-              </div>
+              <p>Значения соберите списковым включением с условием <code>if</code>.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -318,12 +322,16 @@ G
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор и порог: <code>seqs = input().split()</code>, <code>threshold = float(input())</code>.</li>
-                  <li>Соберите округленные составы включением: сумму <code>sequence.count("G")</code> + <code>sequence.count("C")</code> разделите на <code>len(sequence)</code>, умножьте на 100 и округлите до одного знака: <code>round(..., 1)</code>.</li>
-                  <li>Отберите подходящие (<code>gc &gt;= threshold</code>) и переведите в строки функцией <code>str</code>.</li>
-                  <li>Напечатайте <code>" ".join(rich)</code> или слово <code>нет</code>; сверьтесь с примером: ACGTTA CC AT GCAT при threshold = 50 дают 100.0 50.0, а AT TA при threshold = 10 — нет.</li>
-                </ol>
+                <p class="hint-idea">Удобно решить задачу двумя включениями: первое считает округленные составы всех последовательностей, второе оставляет те, что не меньше порога, и переводит их в строки. С порогом сравнивайте уже округленное значение, как требует условие.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите набор и прочитайте порог вещественным числом.</li>
+                      <li>Первым включением соберите составы: сумму чисел букв G и C разделите на длину, умножьте на 100 и округлите функцией <code>round()</code> до одной цифры после точки.</li>
+                      <li>Вторым включением с условием <code>if</code> оставьте составы не меньше порога и переведите их в строки функцией <code>str()</code>.</li>
+                      <li>Выведите отобранные через пробел или слово нет; сверьтесь с примером: ACGTTA CC AT GCAT при threshold = 50 дают 100.0 50.0.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_07_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -337,7 +345,7 @@ G
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>Сравнивая две последовательности, считают пары окон, одно из первой строки, другое из второй, в которых буквы совпадают: так строят точечную диаграмму сходства. Посчитайте число таких пар. Например, у <code>AAA</code> и <code>AA</code> при <code>window = 2</code> два окна <code>AA</code> в первой строке и одно во второй дают 2 пары.</p>
-              </div>
+              <p>Пары окон соберите одним списковым включением с двумя <code>for</code>.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -393,12 +401,16 @@ TTTT
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строки и window: <code>first = input()</code>, <code>second = input()</code>, <code>window = int(input())</code>.</li>
-                  <li>Включение перебирает оба начала: <code>index</code> пробегает <code>range(len(first) - window + 1)</code>, <code>inner_index</code> — <code>range(len(second) - window + 1)</code>.</li>
-                  <li>Добавьте условие совпадения окон: срез длиной <code>window</code> от <code>index</code> равен срезу от <code>inner_index</code>.</li>
-                  <li>Выведите <code>len(hits)</code>; сверьтесь с примером: ACGT и CGTA при window = 2 дают 2, а AAAA и TTTT при window = 1 — 0.</li>
-                </ol>
+                <p class="hint-idea">Каждое окно задается своим началом, поэтому пара окон это пара начал: одно в первой строке, другое во второй. Включение с двумя <code>for</code> перебирает все такие пары, условие оставляет пары с равными срезами, а ответ равен длине получившегося списка.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте обе строки и размер окна числом.</li>
+                      <li>Последнее начало окна в строке равно ее длине минус размер окна; диапазон начал для каждой строки задайте функцией <code>range()</code> так, чтобы это начало в него вошло.</li>
+                      <li>Соберите одно включение с двумя <code>for</code>: внешний перебирает начала в первой строке, внутренний во второй; условие <code>if</code> сравнивает срезы длиной в размер окна от этих начал.</li>
+                      <li>Выведите длину собранного списка функцией <code>len()</code>; сверьтесь с примером: ACGT и CGTA при window = 2 дают 2.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_07_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -468,12 +480,16 @@ TTTT
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор: <code>seqs = input().split()</code>.</li>
-                  <li>Берите последнюю букву индексом -1: <code>sequence[-1]</code>.</li>
-                  <li>Добавьте условие: <code>sequence[-1]</code> для каждой <code>sequence</code> из <code>seqs</code>, если <code>len(sequence) &gt; 1</code>.</li>
-                  <li>Склейте без пробелов: <code>"".join(...)</code>; сверьтесь с примером: GATTACA T CCG AT дают AGT, а одна AC — C.</li>
-                </ol>
+                <p class="hint-idea">Нужен список последних букв, но только у последовательностей длиннее одной буквы: это включение с условием <code>if</code>. Последнюю букву дает индекс <code>-1</code>, а склеить буквы без пробелов можно методом <code>join()</code> у пустой строки.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте набор: <code>seqs = input().split()</code>.</li>
+                      <li>Берите последнюю букву индексом -1: <code>sequence[-1]</code>.</li>
+                      <li>Добавьте условие: <code>sequence[-1]</code> для каждой <code>sequence</code> из <code>seqs</code>, если <code>len(sequence) &gt; 1</code>.</li>
+                      <li>Склейте без пробелов: <code>"".join(...)</code>; сверьтесь с примером: GATTACA T CCG AT дают AGT, а одна AC — C.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_07_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -538,12 +554,16 @@ TTTT
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор: <code>seqs = input().split()</code>; запомните <code>count = len(seqs)</code>.</li>
-                  <li>Перебирайте пары без повторов: <code>index</code> пробегает <code>range(count)</code>, а <code>inner_index</code> — <code>range(index + 1, count)</code>.</li>
-                  <li>Оставьте равные длины: <code>len(seqs[index])</code> равно <code>len(seqs[inner_index])</code>.</li>
-                  <li>Выведите <code>len(pairs)</code>; сверьтесь с примером: AT GC A TTT CG дают 3, а A CC GGG — 0.</li>
-                </ol>
+                <p class="hint-idea">Чтобы каждая пара считалась один раз, второй номер должен быть больше первого: внутренний перебор начинается со следующего номера. Включение с двумя <code>for</code> и условием равенства длин собирает подходящие пары, а их число дает длина списка.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите набор и запомните число последовательностей.</li>
+                      <li>Внешний <code>for</code> включения перебирает первые номера, внутренний перебирает вторые номера, начиная со следующего за первым.</li>
+                      <li>Условие <code>if</code> оставляет пары, у которых длины последовательностей с этими номерами равны.</li>
+                      <li>Выведите длину собранного списка; сверьтесь с примером: AT GC A TTT CG дают 3.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_07_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -609,12 +629,16 @@ TTTT
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор: <code>seqs = input().split()</code>.</li>
-                  <li>Перебирайте столбцы с номерами: <code>enumerate(zip(*seqs), start=1)</code> дает <code>position</code> и <code>col</code>.</li>
-                  <li>Столбец консервативен, когда <code>col.count(col[0]) == len(col)</code>.</li>
-                  <li>Соберите номера строками включением и напечатайте через <code>" ".join</code> или слово <code>нет</code>; сверьтесь с примером: ATGCA ACGCT ATGGA дают 1 3, а AC GT — нет.</li>
-                </ol>
+                <p class="hint-idea">Столбцы с номерами дает <code>enumerate()</code> поверх <code>zip()</code> со звездочкой. Столбец консервативен, если его первая буква встречается в нем столько раз, сколько в нем всего букв.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите набор в список.</li>
+                      <li>Перебирайте столбцы с номерами: <code>enumerate()</code> с нумерацией с 1 поверх <code>zip()</code> со звездочкой перед списком.</li>
+                      <li>Включением с условием <code>if</code> оставьте номера столбцов, в которых число вхождений первой буквы (метод <code>count()</code>) равно длине столбца, и переведите номера в строки.</li>
+                      <li>Выведите номера через пробел или слово нет; сверьтесь с примером: ATGCA ACGCT ATGGA дают 1 3.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_07_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

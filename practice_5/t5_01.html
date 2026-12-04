@@ -251,12 +251,16 @@ GATTACA</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Превратите строку в список: <code>seqs = input().split()</code>.</li>
-                  <li>Число последовательностей дает <code>len(seqs)</code> — напечатайте его первой строкой.</li>
-                  <li>Последний элемент берите по индексу -1: <code>seqs[-1]</code>.</li>
-                  <li>Напечатайте его второй строкой; сверьтесь с примером: ATG CCA TTTT дают 3 и TTTT, а GATTACA — 1 и GATTACA.</li>
-                </ol>
+                <p class="hint-idea">Метод <code>split()</code> превращает строку в список последовательностей. Дальше нужны две готовые вещи: число элементов списка и элемент с конца, к которому ведет отрицательный индекс.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Превратите строку в список: <code>seqs = input().split()</code>.</li>
+                      <li>Число последовательностей дает <code>len(seqs)</code> — напечатайте его первой строкой.</li>
+                      <li>Последний элемент берите по индексу -1: <code>seqs[-1]</code>.</li>
+                      <li>Напечатайте его второй строкой; сверьтесь с примером: ATG CCA TTTT дают 3 и TTTT, а GATTACA — 1 и GATTACA.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_01_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -326,12 +330,16 @@ AAA</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор: <code>seqs = input().split()</code>.</li>
-                  <li>Переберите партию: <code>for sequence in input().split():</code>.</li>
-                  <li>Дописывайте только новые: при <code>sequence not in seqs</code> вызывайте <code>seqs.append(sequence)</code> — повтор в партии к этому моменту уже лежит в seqs.</li>
-                  <li>Выведите <code>len(seqs)</code> и <code>" ".join(seqs)</code>; сверьтесь с примером: ATG CCA и партия CCA GGT ATG TTA дают 4 и ATG CCA GGT TTA.</li>
-                </ol>
+                <p class="hint-idea">Проверяйте каждую последовательность партии перед тем, как дописать: если ее еще нет в наборе, она новая. Повтор внутри партии к своему второму появлению уже лежит в наборе, поэтому отдельная проверка для него не нужна.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите набор в список методом <code>split()</code>.</li>
+                      <li>Обходите последовательности партии циклом <code>for</code>, разобрав вторую строку тем же методом.</li>
+                      <li>Если последовательности еще нет в наборе (оператор <code>not in</code>), допишите ее в конец методом <code>append()</code>.</li>
+                      <li>Выведите длину пополненного набора и сам набор через пробел (метод <code>join()</code>); сверьтесь с примером: ATG CCA и партия CCA GGT ATG TTA дают 4 и ATG CCA GGT TTA.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_01_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -396,12 +404,16 @@ AAA</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Заведите два пустых списка: <code>seen = []</code> и <code>repeats = []</code>.</li>
-                  <li>Перебирайте последовательности: <code>for sequence in input().split():</code>.</li>
-                  <li>Повтор — это <code>sequence in seen</code> и при этом <code>sequence not in repeats</code>; тогда допишите sequence в repeats, а seen пополняйте всегда.</li>
-                  <li>Если repeats непуст, напечатайте <code>" ".join(repeats)</code>, иначе слово <code>нет</code>; сверьтесь с примером: ATG CC ATG GA CC ATG дают ATG CC.</li>
-                </ol>
+                <p class="hint-idea">Храните два списка: уже встреченные последовательности и найденные повторы. Последовательность становится повтором в тот момент, когда встречается снова, а в список повторов попадает только один раз.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Заведите два пустых списка: встреченные последовательности и повторы.</li>
+                      <li>Обходите последовательности набора циклом <code>for</code>.</li>
+                      <li>Если последовательность уже встречалась и ее еще нет среди повторов, допишите ее в повторы; в список встреченных дописывайте каждую.</li>
+                      <li>После цикла выведите повторы через пробел или слово нет, если список пуст; сверьтесь с примером: ATG CC ATG GA CC ATG дают ATG CC.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_01_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -552,12 +564,16 @@ A ATG</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор: <code>seqs = input().split()</code>.</li>
-                  <li>В первом проходе накопите суммарную длину: в цикле <code>for sequence in seqs:</code> прибавляйте <code>len(sequence)</code> к <code>total</code>; средняя — <code>total / len(seqs)</code>.</li>
-                  <li>Во втором проходе отбирайте подходящие в новый список: при <code>len(sequence) &gt;= average</code> вызывайте <code>result.append(sequence)</code>.</li>
-                  <li>Напечатайте <code>" ".join(result)</code>; сверьтесь с примером: AT, GCA и TTTT дают GCA TTTT, а AC и GT — обе.</li>
-                </ol>
+                <p class="hint-idea">Средняя длина известна только после того, как просмотрены все последовательности. Поэтому нужно два прохода: первый считает сумму длин, второй отбирает последовательности не короче средней.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте набор: <code>seqs = input().split()</code>.</li>
+                      <li>В первом проходе накопите суммарную длину: в цикле <code>for sequence in seqs:</code> прибавляйте <code>len(sequence)</code> к <code>total</code>; средняя — <code>total / len(seqs)</code>.</li>
+                      <li>Во втором проходе отбирайте подходящие в новый список: при <code>len(sequence) &gt;= average</code> вызывайте <code>result.append(sequence)</code>.</li>
+                      <li>Напечатайте <code>" ".join(result)</code>; сверьтесь с примером: AT, GCA и TTTT дают GCA TTTT, а AC и GT — обе.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_01_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -624,12 +640,16 @@ CA TG</pre></td><td><pre>нет</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте оба набора: <code>first = input().split()</code>, <code>second = input().split()</code>; заведите <code>common = []</code>.</li>
-                  <li>Перебирайте первый набор: <code>for sequence in first:</code>.</li>
-                  <li>Последовательность общая, если <code>sequence in second</code>; чтобы не повторяться, добавьте условие <code>sequence not in common</code>.</li>
-                  <li>Напечатайте общие через <code>" ".join(common)</code> или слово <code>нет</code>; сверьтесь с примером: ATG CCA GGT TTA и TTA ATG CAT дают ATG TTA.</li>
-                </ol>
+                <p class="hint-idea">Обходите первый набор: последовательность подходит, если она есть во втором наборе и еще не попала в ответ. Порядок обхода первого набора и задает порядок ответа.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите оба набора в списки и заведите пустой список общих последовательностей.</li>
+                      <li>Обходите первый набор циклом <code>for</code>.</li>
+                      <li>Если последовательность есть во втором наборе и ее еще нет среди общих, допишите ее.</li>
+                      <li>Выведите общие через пробел или слово нет; сверьтесь с примером: ATG CCA GGT TTA и TTA ATG CAT дают ATG TTA.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_01_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -694,12 +714,16 @@ CA TG</pre></td><td><pre>нет</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор: <code>seqs = input().split()</code>; заведите <code>uniq = []</code> и <code>counts = []</code>.</li>
-                  <li>Перебирайте последовательности: <code>for sequence in seqs:</code> — новая (<code>sequence not in uniq</code>) получает счетчик 1.</li>
-                  <li>Для известной найдите ее номер циклом <code>for index in range(len(uniq)):</code> и увеличьте <code>counts[index]</code> на единицу.</li>
-                  <li>Лучший номер ищите строгим <code>counts[index] &gt; counts[best]</code>; выведите <code>uniq[best]</code> и его счетчик; сверьтесь с примером: AT GC AT CC GC AT дают AT 3.</li>
-                </ol>
+                <p class="hint-idea">Два списка рядом работают как таблица: в одном разные последовательности, в другом под тем же индексом их счетчики. Новая последовательность добавляет строку таблицы, известная увеличивает свой счетчик; победителя ищите потом строгим сравнением, чтобы при равенстве осталась более ранняя.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите набор и заведите два пустых списка: разные последовательности и их счетчики.</li>
+                      <li>Обходите набор: новую последовательность допишите в первый список, а во второй допишите счетчик 1.</li>
+                      <li>Для уже известной последовательности найдите ее индекс в первом списке перебором индексов и увеличьте счетчик под этим индексом на единицу.</li>
+                      <li>Найдите индекс наибольшего счетчика, заменяя лучший только при строго большем значении, и выведите последовательность и ее счетчик; сверьтесь с примером: AT GC AT CC GC AT дают AT 3.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_01_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

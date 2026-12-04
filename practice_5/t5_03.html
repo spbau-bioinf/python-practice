@@ -122,7 +122,7 @@ ATCC</pre></div>
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>Выведите первые <code>count</code> последовательностей набора и последние <code>count</code> последовательностей.</p>
-              </div>
+              <p>Возьмите обе части набора срезами.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -154,13 +154,13 @@ ATCC</pre></div>
                   <table class="data tests"><caption>Примеры</caption>
                     <thead><tr><th>Ввод</th><th>Вывод</th></tr></thead>
                     <tbody>
-                      <tr><td><pre>A C G T TT
+                <tr><td><pre>A C G T TT
 2</pre></td><td><pre>A C
 T TT</pre></td></tr>
-                      <tr><td><pre>ACG TGA
+                <tr><td><pre>ACG TGA
 2</pre></td><td><pre>ACG TGA
 ACG TGA</pre></td></tr>
-                    </tbody>
+              </tbody>
                   </table>
                 </div>
               </details>
@@ -177,12 +177,16 @@ ACG TGA</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор и число: <code>seqs = input().split()</code>, <code>count = int(input())</code>.</li>
-                  <li>Первые count элементов берите срезом от начала: <code>seqs[:count]</code>.</li>
-                  <li>Последние count — срезом с отрицательным началом: <code>seqs[-count:]</code>.</li>
-                  <li>Напечатайте оба среза через <code>" ".join</code>; сверьтесь с примером: A C G T TT при count = 2 дают A C и T TT.</li>
-                </ol>
+                <p class="hint-idea">Срез без начала берет элементы с начала списка, а срез с отрицательным началом отсчитывает элементы с конца. Каждая часть берется одним срезом, без цикла.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте набор и число: <code>seqs = input().split()</code>, <code>count = int(input())</code>.</li>
+                      <li>Первые count элементов берите срезом от начала: <code>seqs[:count]</code>.</li>
+                      <li>Последние count — срезом с отрицательным началом: <code>seqs[-count:]</code>.</li>
+                      <li>Напечатайте оба среза через <code>" ".join</code>; сверьтесь с примером: A C G T TT при count = 2 дают A C и T TT.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_03_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -196,7 +200,7 @@ ACG TGA</pre></td></tr>
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>Последовательности набора пронумерованы с 1. Выведите в первой строке последовательности с нечетными номерами (первую, третью, пятую…), во второй с четными (вторую, четвертую…). Если последовательность одна, вторая строка пустая.</p>
-              </div>
+              <p>Выберите последовательности срезами с шагом.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -228,10 +232,11 @@ ACG TGA</pre></td></tr>
                   <table class="data tests"><caption>Примеры</caption>
                     <thead><tr><th>Ввод</th><th>Вывод</th></tr></thead>
                     <tbody>
-                      <tr><td><pre>A C G T TT</pre></td><td><pre>A G TT
+                <tr><td><pre>A C G T TT</pre></td><td><pre>A G TT
 C T</pre></td></tr>
-                      <tr><td><pre>GATTACA</pre></td><td><pre>GATTACA</pre></td></tr>
-                    </tbody>
+                <tr><td><pre>GATTACA</pre></td><td><pre>GATTACA
+<span class="io-empty">(пустая строка)</span></pre></td></tr>
+              </tbody>
                   </table>
                 </div>
               </details>
@@ -249,12 +254,16 @@ C T</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор: <code>seqs = input().split()</code>.</li>
-                  <li>Нечетные номера — это индексы 0, 2, 4…: срез <code>seqs[::2]</code>.</li>
-                  <li>Четные номера — индексы 1, 3, 5…: срез <code>seqs[1::2]</code>.</li>
-                  <li>Напечатайте обе строки через <code>" ".join</code>; сверьтесь с примером: A C G T TT дают A G TT и C T, а один GATTACA — нечетную строку и пустую вторую.</li>
-                </ol>
+                <p class="hint-idea">Номера с 1 сдвинуты относительно индексов: нечетные номера это индексы 0, 2, 4, а четные это 1, 3, 5. Срез с шагом 2 выбирает каждый второй элемент, а начало среза решает, с какого начинать.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите набор в список.</li>
+                      <li>Последовательности с нечетными номерами возьмите срезом с шагом 2 от начала списка.</li>
+                      <li>Последовательности с четными номерами возьмите срезом с шагом 2, который начинается с индекса 1.</li>
+                      <li>Выведите оба среза через пробел, каждый своей строкой; сверьтесь с примером: A C G T TT дают A G TT и C T.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_03_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -300,13 +309,13 @@ C T</pre></td></tr>
                   <table class="data tests"><caption>Примеры</caption>
                     <thead><tr><th>Ввод</th><th>Вывод</th></tr></thead>
                     <tbody>
-                      <tr><td><pre>A C G T TT
+                <tr><td><pre>A C G T TT
 2
 4</pre></td><td><pre>C G T</pre></td></tr>
-                      <tr><td><pre>A C G T TT
+                <tr><td><pre>A C G T TT
 4
 1</pre></td><td><pre>T G C A</pre></td></tr>
-                    </tbody>
+              </tbody>
                   </table>
                 </div>
               </details>
@@ -324,12 +333,16 @@ C T</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор и оба номера: <code>seqs = input().split()</code>, <code>start = int(input())</code>, <code>end = int(input())</code>.</li>
-                  <li>Переведите номера в границы среза: левая граница <code>start - 1</code>, правая <code>end</code> (она в срез не входит).</li>
-                  <li>При <code>start &lt;= end</code> берите срез <code>seqs[start - 1:end]</code>, иначе тот же участок <code>seqs[end - 1:start]</code> разверните через <code>[::-1]</code>.</li>
-                  <li>Напечатайте <code>" ".join(part)</code>; сверьтесь с примером: A C G T TT с номерами 2 и 4 дают C G T, а 4 и 1 — T G C A.</li>
-                </ol>
+                <p class="hint-idea">Номера с 1 переводятся в границы среза так: левая граница на единицу меньше номера, правая равна номеру, ведь она в срез не входит. Если номера идут в обратном порядке, возьмите тот же участок обычным срезом и разверните его.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите набор и прочитайте оба номера числами.</li>
+                      <li>Если первый номер не больше второго, возьмите срез с левой границей на единицу меньше первого номера и правой границей, равной второму.</li>
+                      <li>Иначе возьмите такой же срез, поменяв номера ролями, и разверните его срезом с шагом <code>-1</code>.</li>
+                      <li>Выведите участок через пробел; сверьтесь с примером: A C G T TT с номерами 2 и 4 дают C G T, а с номерами 4 и 1 дают T G C A.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_03_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -511,7 +524,7 @@ range(0, 5)
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>Последовательности обрабатывают по очереди, начиная с первой. Удалите из набора первую последовательность и выведите ее, а затем оставшийся набор.</p>
-              </div>
+              <p>Удалите первую последовательность методом <code>pop(0)</code>: он вернет удаленный элемент.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -543,11 +556,11 @@ range(0, 5)
                   <table class="data tests"><caption>Примеры</caption>
                     <thead><tr><th>Ввод</th><th>Вывод</th></tr></thead>
                     <tbody>
-                      <tr><td><pre>ATG CCA TTTT</pre></td><td><pre>ATG
+                <tr><td><pre>ATG CCA TTTT</pre></td><td><pre>ATG
 CCA TTTT</pre></td></tr>
-                      <tr><td><pre>GG CC</pre></td><td><pre>GG
+                <tr><td><pre>GG CC</pre></td><td><pre>GG
 CC</pre></td></tr>
-                    </tbody>
+              </tbody>
                   </table>
                 </div>
               </details>
@@ -564,12 +577,16 @@ CC</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор: <code>seqs = input().split()</code>.</li>
-                  <li>Удалите первую последовательность и сохраните ее: <code>first = seqs.pop(0)</code>.</li>
-                  <li>Напечатайте удаленную последовательность первой строкой.</li>
-                  <li>Второй строкой напечатайте <code>" ".join(seqs)</code>; сверьтесь с примером: ATG CCA TTTT дают ATG и CCA TTTT.</li>
-                </ol>
+                <p class="hint-idea">Метод <code>pop()</code> с индексом 0 делает сразу два дела: удаляет первый элемент из списка и возвращает его. Сохраните возвращенное значение, чтобы его напечатать.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте набор: <code>seqs = input().split()</code>.</li>
+                      <li>Удалите первую последовательность и сохраните ее: <code>first = seqs.pop(0)</code>.</li>
+                      <li>Напечатайте удаленную последовательность первой строкой.</li>
+                      <li>Второй строкой напечатайте <code>" ".join(seqs)</code>; сверьтесь с примером: ATG CCA TTTT дают ATG и CCA TTTT.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_03_2_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -615,11 +632,11 @@ CC</pre></td></tr>
                   <table class="data tests"><caption>Примеры</caption>
                     <thead><tr><th>Ввод</th><th>Вывод</th></tr></thead>
                     <tbody>
-                      <tr><td><pre>ACGT GA TTTTT C GGCC
+                <tr><td><pre>ACGT GA TTTTT C GGCC
 3</pre></td><td><pre>ACGT TTTTT GGCC</pre></td></tr>
-                      <tr><td><pre>AC GT
+                <tr><td><pre>AC GT
 5</pre></td><td><pre>нет</pre></td></tr>
-                    </tbody>
+              </tbody>
                   </table>
                 </div>
               </details>
@@ -637,12 +654,16 @@ CC</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор и порог: <code>seqs = input().split()</code>, <code>min_length = int(input())</code>.</li>
-                  <li>Перебирайте копию: <code>for sequence in seqs[:]:</code>.</li>
-                  <li>Короткие удаляйте из исходного списка: если <code>len(sequence) &lt; min_length</code>, вызовите <code>seqs.remove(sequence)</code>.</li>
-                  <li>Если seqs непуст, напечатайте <code>" ".join(seqs)</code>, иначе слово <code>нет</code>; сверьтесь с примером: ACGT GA TTTTT C GGCC при min_length = 3 дают ACGT TTTTT GGCC, а AC GT при min_length = 5 — нет.</li>
-                </ol>
+                <p class="hint-idea">Удалять элементы из списка, по которому идет цикл, опасно: после удаления элементы сдвигаются, и следующий пропускается. Поэтому перебирайте копию списка, а удаляйте из исходного.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите набор и прочитайте порог числом.</li>
+                      <li>Перебирайте копию набора (полный срез), а не сам набор.</li>
+                      <li>Если последовательность короче порога, удалите ее из исходного набора методом <code>remove()</code>.</li>
+                      <li>Выведите оставшийся набор через пробел или слово нет, если он пуст; сверьтесь с примером: ACGT GA TTTTT C GGCC при min_length = 3 дают ACGT TTTTT GGCC.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_03_2_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -688,13 +709,13 @@ CC</pre></td></tr>
                   <table class="data tests"><caption>Примеры</caption>
                     <thead><tr><th>Ввод</th><th>Вывод</th></tr></thead>
                     <tbody>
-                      <tr><td><pre>ATG CCA ATG
+                <tr><td><pre>ATG CCA ATG
 -ATG +GG -TT</pre></td><td><pre>CCA ATG GG
 1</pre></td></tr>
-                      <tr><td><pre>AC
+                <tr><td><pre>AC
 -AC</pre></td><td><pre>нет
 0</pre></td></tr>
-                    </tbody>
+              </tbody>
                   </table>
                 </div>
               </details>
@@ -712,12 +733,16 @@ CC</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор: <code>seqs = input().split()</code>; заведите <code>skipped = 0</code>.</li>
-                  <li>Перебирайте команды: <code>for cmd in input().split():</code> — знак это cmd[0], последовательность — cmd[1:].</li>
-                  <li>На плюс дописывайте последовательность в конец: <code>seqs.append(cmd[1:])</code>.</li>
-                  <li>На минус удаляйте первое вхождение, если оно есть: <code>if cmd[1:] in seqs: seqs.remove(cmd[1:])</code>, иначе увеличивайте skipped; напечатайте набор (или слово нет) и skipped; сверьтесь с примером: ATG CCA ATG с командами -ATG +GG -TT дают CCA ATG GG и 1.</li>
-                </ol>
+                <p class="hint-idea">Каждая команда состоит из знака и последовательности: первый символ говорит, что делать, остаток строки говорит, с чем. Удаление выполнимо, только если последовательность есть в наборе, иначе команда идет в счет пропущенных.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите набор и заведите счетчик пропущенных команд, равный нулю.</li>
+                      <li>Обходите команды циклом <code>for</code>: знак берите индексом 0, последовательность срезом с индекса 1.</li>
+                      <li>На плюс допишите последовательность в конец методом <code>append()</code>; на минус удалите ее методом <code>remove()</code>, если она есть в наборе, а иначе увеличьте счетчик.</li>
+                      <li>Выведите набор через пробел (или слово нет, если он пуст) и число пропущенных команд; сверьтесь с примером: ATG CCA ATG с командами -ATG +GG -TT дают CCA ATG GG и 1.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_03_2_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -768,9 +793,9 @@ CC</pre></td></tr>
                   <table class="data tests"><caption>Примеры</caption>
                     <thead><tr><th>Ввод</th><th>Вывод</th></tr></thead>
                     <tbody>
-                      <tr><td><pre>A A C C C A</pre></td><td><pre>A C A</pre></td></tr>
-                      <tr><td><pre>AC GT</pre></td><td><pre>AC GT</pre></td></tr>
-                    </tbody>
+                <tr><td><pre>A A C C C A</pre></td><td><pre>A C A</pre></td></tr>
+                <tr><td><pre>AC GT</pre></td><td><pre>AC GT</pre></td></tr>
+              </tbody>
                   </table>
                 </div>
               </details>
@@ -788,12 +813,16 @@ CC</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор: <code>seqs = input().split()</code>.</li>
-                  <li>Заведите результат с первым элементом: <code>result = [seqs[0]]</code>.</li>
-                  <li>Перебирайте остальные: <code>for sequence in seqs[1:]:</code> — при <code>sequence != result[-1]</code> дописывайте sequence в result.</li>
-                  <li>Напечатайте <code>" ".join(result)</code>; сверьтесь с примером: A A C C C A дают A C A, а AC GT остаются AC GT.</li>
-                </ol>
+                <p class="hint-idea">Сравнивайте каждую последовательность не со всеми, а только с последней в результате: одинаковые соседи совпадут с ней, а повтор через одну уже нет. Результат удобно начать с первой последовательности.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте набор: <code>seqs = input().split()</code>.</li>
+                      <li>Заведите результат с первым элементом: <code>result = [seqs[0]]</code>.</li>
+                      <li>Перебирайте остальные: <code>for sequence in seqs[1:]:</code> — при <code>sequence != result[-1]</code> дописывайте sequence в result.</li>
+                      <li>Напечатайте <code>" ".join(result)</code>; сверьтесь с примером: A A C C C A дают A C A, а AC GT остаются AC GT.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_03_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -839,11 +868,11 @@ CC</pre></td></tr>
                   <table class="data tests"><caption>Примеры</caption>
                     <thead><tr><th>Ввод</th><th>Вывод</th></tr></thead>
                     <tbody>
-                      <tr><td><pre>A C G T AA CC GG
+                <tr><td><pre>A C G T AA CC GG
 3</pre></td><td><pre>G C A CC AA T GG</pre></td></tr>
-                      <tr><td><pre>A C G T
+                <tr><td><pre>A C G T
 4</pre></td><td><pre>T G C A</pre></td></tr>
-                    </tbody>
+              </tbody>
                   </table>
                 </div>
               </details>
@@ -861,12 +890,16 @@ CC</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор и ширину блока: <code>seqs = input().split()</code>, <code>block_size = int(input())</code>; заведите <code>result = []</code>.</li>
-                  <li>Идите по началам блоков: <code>index</code> пробегает <code>range(0, len(seqs), block_size)</code>.</li>
-                  <li>Дописывайте развернутый блок: <code>seqs[index:index + block_size]</code> в обратном порядке (<code>[::-1]</code>) прибавляйте к <code>result</code>.</li>
-                  <li>Напечатайте <code>" ".join(result)</code>; сверьтесь с примером: A C G T AA CC GG при block_size = 3 дают G C A CC AA T GG.</li>
-                </ol>
+                <p class="hint-idea">Начала блоков идут с шагом, равным размеру блока. Каждый блок берется срезом, разворачивается и дописывается к результату; короткий последний блок срез обработает сам.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите набор, прочитайте размер блока числом и заведите пустой результат.</li>
+                      <li>Перебирайте начала блоков функцией <code>range()</code> с шагом, равным размеру блока.</li>
+                      <li>Возьмите блок срезом длиной в размер блока, разверните его срезом с шагом <code>-1</code> и допишите к результату сложением списков.</li>
+                      <li>Выведите результат через пробел; сверьтесь с примером: A C G T AA CC GG при block_size = 3 дают G C A CC AA T GG.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_03_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -912,11 +945,11 @@ CC</pre></td></tr>
                   <table class="data tests"><caption>Примеры</caption>
                     <thead><tr><th>Ввод</th><th>Вывод</th></tr></thead>
                     <tbody>
-                      <tr><td><pre>A T C GG CC
+                <tr><td><pre>A T C GG CC
 2</pre></td><td><pre>T GG A CC C</pre></td></tr>
-                      <tr><td><pre>AC GT
+                <tr><td><pre>AC GT
 1</pre></td><td><pre>AC GT</pre></td></tr>
-                    </tbody>
+              </tbody>
                   </table>
                 </div>
               </details>
@@ -934,12 +967,16 @@ CC</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте набор и шаг счета: <code>seqs = input().split()</code>, <code>step = int(input())</code>; заведите <code>order = []</code> и <code>index = 0</code>.</li>
-                  <li>Пока в наборе есть пробы (<code>while seqs:</code>), считайте номер: <code>index = (index + step - 1) % len(seqs)</code>.</li>
-                  <li>Забирайте пробу: <code>order.append(seqs.pop(index))</code> — следующий счет начнется с того же номера, то есть со следующей пробы.</li>
-                  <li>Напечатайте <code>" ".join(order)</code>; сверьтесь с примером: A T C GG CC при step = 2 дают T GG A CC C, а AC GT при step = 1 — AC GT.</li>
-                </ol>
+                <p class="hint-idea">Храните индекс пробы, с которой начинается счет. Забранная проба стоит на <code>step - 1</code> мест дальше него по кругу, то есть индекс берется по остатку от деления на текущий размер набора. После удаления пробы на ее место встает следующая, поэтому новый счет начинается с того же индекса.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите набор, прочитайте шаг числом; заведите пустой список забранных проб и индекс начала счета 0.</li>
+                      <li>Повторяйте циклом <code>while</code>, пока в наборе есть пробы.</li>
+                      <li>Сдвиньте индекс на шаг без единицы и возьмите остаток от деления на текущую длину набора; удалите пробу с этим индексом методом <code>pop()</code> и допишите ее в список забранных.</li>
+                      <li>Выведите забранные пробы через пробел; сверьтесь с примером: A T C GG CC при step = 2 дают T GG A CC C.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_03_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

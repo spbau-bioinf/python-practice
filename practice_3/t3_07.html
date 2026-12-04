@@ -236,12 +236,16 @@ False</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте поле: <code>text = input()</code>.</li>
-                  <li>Заведите переменную массы: <code>mass = None</code>; если поле непустое, замените ее числом: <code>if text: mass = float(text)</code>.</li>
-                  <li>Проверьте результат: <code>if mass is None</code> — масса не измерена.</li>
-                  <li>Иначе выведите массу в миллиграммах: <code>print(mass * 1000)</code>; сверьтесь с примером: 0.25 дает 250.0, а пустое поле — не измерено.</li>
-                </ol>
+                <p class="hint-idea"><code>None</code> означает «значения нет», и это не то же самое, что ноль. Сначала положите в переменную <code>None</code>, замените ее числом, только если поле заполнено, а потом проверьте <code>is None</code>.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте поле: <code>text = input()</code>.</li>
+                      <li>Заведите переменную массы: <code>mass = None</code>; если поле непустое, замените ее числом: <code>if text: mass = float(text)</code>.</li>
+                      <li>Проверьте результат: <code>if mass is None</code> — масса не измерена.</li>
+                      <li>Иначе выведите массу в миллиграммах: <code>print(mass * 1000)</code>; сверьтесь с примером: 0.25 дает 250.0, а пустое поле — не измерено.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_07_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -308,12 +312,16 @@ False</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте оба поля: <code>text_a = input()</code>, <code>text_b = input()</code>.</li>
-                  <li>Заведите <code>concentration_a = None</code> и <code>concentration_b = None</code>; заполненные поля замените числами: если <code>text_a</code> непустое, присвойте <code>concentration_a = float(text_a)</code>.</li>
-                  <li>Пустые случаи разберите первыми: оба None — нет данных, один None — результат берется из другого.</li>
-                  <li>Если оба числа есть, выберите меньшее и выведите; сверьтесь с примером: 4.2 и 3.9 дают 3.9, а пустое поле и 5.1 — 5.1.</li>
-                </ol>
+                <p class="hint-idea">Каждое измерение может отсутствовать, поэтому храните его как число или <code>None</code>. Сначала разберите случаи с отсутствующими значениями, а сравнивайте числа, только когда есть оба.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте два поля строками.</li>
+                      <li>Для каждого прибора заведите переменную со значением <code>None</code> и замените ее числом, если поле непустое.</li>
+                      <li>Разберите случаи по порядку: нет обоих значений, нет одного из них.</li>
+                      <li>Если оба есть, выведите меньшее, выбрав его ветвлением; сверьтесь с примером: пустое поле и 5.1 дают 5.1.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_07_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -384,12 +392,16 @@ False</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте порог и три поля: <code>limit = float(input())</code>, затем <code>text0</code>, <code>text1</code>, <code>text2</code> через <code>input()</code>.</li>
-                  <li>Заведите <code>value0 = None</code>, <code>value1 = None</code>, <code>value2 = None</code> и замените заполненные поля числами.</li>
-                  <li>Ищите первый подходящий цикл цепочкой: <code>if value0 is not None and value0 &gt; limit</code> — 0, <code>elif value1 ...</code> — 1, <code>elif value2 ...</code> — 2.</li>
-                  <li>Если номер остался None, выведите <code>нет сигнала</code>, иначе номер; сверьтесь с примером: при пороге 10 измерения 3.5, 12.1 и 15 дают 1, а 11, 2 и пустое поле — 0.</li>
-                </ol>
+                <p class="hint-idea">Измерение может отсутствовать, а может быть и нулем. Храните отсутствующие значения как <code>None</code> и в каждом условии сначала проверяйте, что значение есть, а уже потом сравнивайте с порогом.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте порог как число, затем три поля строками.</li>
+                      <li>Для каждого цикла заведите значение <code>None</code> и замените его числом, если поле непустое.</li>
+                      <li>Цепочкой <code>if</code>, <code>elif</code> найдите первый цикл, где значение есть и больше порога.</li>
+                      <li>Если такого нет, выведите «нет сигнала», иначе номер цикла; сверьтесь с примером из таблицы.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_07_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -463,12 +475,16 @@ False</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте три поля: <code>value1 = input()</code>, <code>value2 = input()</code>, <code>value3 = input()</code>.</li>
-                  <li>Заведите <code>last = None</code>.</li>
-                  <li>Каждое заполненное поле перезаписывает результат: <code>if value1: last = float(value1)</code> и так далее для value2 и value3.</li>
-                  <li>Если <code>last is None</code>, выведите <code>нет данных</code>, иначе саму массу; сверьтесь с примером: 2.5, 2.25 и пустое поле дают 2.25, а три пустых поля — нет данных.</li>
-                </ol>
+                <p class="hint-idea">Начните с <code>None</code> и просматривайте поля по порядку: каждое заполненное поле перезаписывает результат. После трех проверок в переменной окажется последнее записанное значение или <code>None</code>.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте три поля: <code>value1 = input()</code>, <code>value2 = input()</code>, <code>value3 = input()</code>.</li>
+                      <li>Заведите <code>last = None</code>.</li>
+                      <li>Каждое заполненное поле перезаписывает результат: <code>if value1: last = float(value1)</code> и так далее для value2 и value3.</li>
+                      <li>Если <code>last is None</code>, выведите <code>нет данных</code>, иначе саму массу; сверьтесь с примером: 2.5, 2.25 и пустое поле дают 2.25, а три пустых поля — нет данных.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_07_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -537,12 +553,16 @@ False</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте три поля: <code>value1 = input()</code>, <code>value2 = input()</code>, <code>value3 = input()</code>.</li>
-                  <li>Заведите <code>low = None</code>; первое заполненное поле задает минимум: <code>if value1: low = float(value1)</code>.</li>
-                  <li>Заменяйте минимум, только когда поле заполнено и меньше текущего: проверьте <code>value2</code>, а затем <code>low is None</code> или <code>float(value2) &lt; low</code>; при истине присвойте <code>low = float(value2)</code>.</li>
-                  <li>Выведите минимум или <code>нет данных</code>; сверьтесь с примером: 4.8, пустое поле и 3.9 дают 3.9, а три пустых поля — нет данных.</li>
-                </ol>
+                <p class="hint-idea">Ищите минимум постепенно: переменная сначала равна <code>None</code>. Каждое заполненное поле становится новым минимумом, если минимума еще нет или значение меньше текущего.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте три поля строками.</li>
+                      <li>Заведите переменную минимума со значением <code>None</code>.</li>
+                      <li>Для каждого поля: если оно заполнено и (минимума еще нет или значение меньше минимума), запишите значение в минимум.</li>
+                      <li>Выведите минимум или «нет данных», если он остался <code>None</code>; сверьтесь с примером: 4.8, пустое поле и 3.9 дают 3.9.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_07_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -613,12 +633,16 @@ False</pre></div>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте порог difference и три поля: <code>difference = float(input())</code>, затем <code>value0</code>, <code>value1</code>, <code>value2</code> через <code>input()</code>.</li>
-                  <li>Заведите <code>previous = None</code> и <code>jump = None</code>; заполненный цикл 0 задает prev: <code>if value0: previous = float(value0)</code>.</li>
-                  <li>Скачок в цикле 1: если <code>value1</code> заполнено, <code>previous</code> не <code>None</code> и разность <code>float(value1) - previous</code> больше <code>difference</code>, присвойте <code>jump = 1</code>; затем перезапишите prev, если value1 заполнено.</li>
-                  <li>Скачок в цикле 2 ищите только при <code>jump is None</code>; выведите номер или <code>нет скачка</code>; сверьтесь с примером: 1.2, 1.9 и 2.0 при difference = 0.5 дают скачок в цикле 1, а 0.8, пустое поле и 1.6 — в цикле 2.</li>
-                </ol>
+                <p class="hint-idea">Для каждого цикла нужно «предыдущее записанное измерение», а оно может быть не в соседнем цикле. Храните его в отдельной переменной: сначала <code>None</code>, и обновляйте после каждого заполненного поля. Номер скачка тоже храните как <code>None</code>, пока скачка нет.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте порог как число, затем три поля строками.</li>
+                      <li>Заведите переменную предыдущего измерения и переменную номера скачка, обе <code>None</code>; заполненный цикл 0 становится предыдущим.</li>
+                      <li>Для цикла 1: если поле заполнено, предыдущее есть и рост больше порога, запомните номер 1; затем, если поле заполнено, оно становится предыдущим.</li>
+                      <li>Для цикла 2 то же самое, но только пока скачок не найден; выведите номер или «нет скачка». Сверьтесь с примером: 0.8, пустое поле и 1.6 при пороге 0.5 дают 2.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t3_07_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

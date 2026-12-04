@@ -170,12 +170,16 @@ False</pre></div></div><ol class="code-explain-text"><li>Число гуанин
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте четыре числа: <code>count_a = int(input())</code>, <code>count_t = int(input())</code>, <code>count_g = int(input())</code>, <code>count_c = int(input())</code>.</li>
-                  <li>Длина последовательности — сумма счетчиков <code>count_a</code>, <code>count_t</code>, <code>count_g</code> и <code>count_c</code>; запишите ее в <code>length</code>.</li>
-                  <li>Доля гуанинов и цитозинов: <code>(count_g + count_c) / length</code>.</li>
-                  <li>Выведите длину, затем долю с тремя знаками: <code>print(length)</code> и второй <code>print</code> с f-строкой — сумма <code>count_g + count_c</code>, деленная на <code>length</code>, с форматом <code>:0.3f</code>.</li>
-                </ol>
+                <p class="hint-idea">Длина последовательности равна сумме чисел нуклеотидов всех четырех видов. GC-состав как доля равен числу G и C, деленному на длину; три знака после точки дает формат в f-строке.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте четыре числа: <code>count_a = int(input())</code>, <code>count_t = int(input())</code>, <code>count_g = int(input())</code>, <code>count_c = int(input())</code>.</li>
+                      <li>Длина последовательности — сумма счетчиков <code>count_a</code>, <code>count_t</code>, <code>count_g</code> и <code>count_c</code>; запишите ее в <code>length</code>.</li>
+                      <li>Доля гуанинов и цитозинов: <code>(count_g + count_c) / length</code>.</li>
+                      <li>Выведите длину, затем долю с тремя знаками: <code>print(length)</code> и второй <code>print</code> с f-строкой — сумма <code>count_g + count_c</code>, деленная на <code>length</code>, с форматом <code>:0.3f</code>.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_10_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -241,12 +245,16 @@ False</pre></div></div><ol class="code-explain-text"><li>Число гуанин
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте два числа: <code>count_g = int(input())</code> и <code>count_c = int(input())</code>.</li>
-                  <li>Перекос: разность <code>count_g - count_c</code> поделите на сумму <code>count_g + count_c</code> и запишите в <code>skew</code>.</li>
-                  <li>Сохраните значение в переменной и выведите с тремя знаками: <code>print(f'{skew:0.3f}')</code>.</li>
-                  <li>Сверьтесь с примером: (10 − 30) / (10 + 30) = −0.5, на экране −0.500.</li>
-                </ol>
+                <p class="hint-idea">Перекос равен разности чисел G и C, деленной на их сумму; обе части выражения возьмите в скобки. Отрицательное значение здесь не ошибка: оно значит, что цитозинов больше.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте два целых числа: гуанины и цитозины.</li>
+                      <li>Найдите перекос: разность в скобках разделите на сумму в скобках; сохраните значение в переменной.</li>
+                      <li>Выведите значение f-строкой с форматом <code>:0.3f</code>.</li>
+                      <li>Сверьтесь с примером: (10 − 30) / (10 + 30) = −0.5, на экране −0.500.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_10_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -316,12 +324,16 @@ False</pre></div></div><ol class="code-explain-text"><li>Число гуанин
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте четыре числа: <code>length = int(input())</code>, <code>count_g = int(input())</code>, <code>count_c = int(input())</code>, <code>count_n = int(input())</code>.</li>
-                  <li>Определенных нуклеотидов: <code>length − count_n</code>.</li>
-                  <li>GC-состав в процентах: сумму <code>count_g + count_c</code> поделите на <code>length - count_n</code>, умножьте на <code>100</code> и запишите в <code>gc</code>.</li>
-                  <li>Выведите с одним знаком: <code>print(f'{gc:0.1f}')</code>.</li>
-                </ol>
+                <p class="hint-idea">Буквы N не определены, поэтому их не учитывают ни в числителе, ни в знаменателе: делить нужно на число определенных нуклеотидов, а не на всю длину.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте четыре целых числа: длину и числа G, C и N.</li>
+                      <li>Найдите число определенных нуклеотидов: длина без букв N.</li>
+                      <li>GC-состав в процентах: сумма G и C, деленная на число определенных нуклеотидов и умноженная на 100.</li>
+                      <li>Выведите результат с одним знаком после точки.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_10_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -413,12 +425,16 @@ N</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте две строки: <code>record_id = input()</code> и <code>seq = input()</code>.</li>
-                  <li>Длина последовательности — <code>len(seq)</code>.</li>
-                  <li>Соберите строку описания f-строкой: <code>f'&gt;{record_id} length={len(seq)}'</code>.</li>
-                  <li>Выведите описание, затем последовательность: <code>print(seq)</code>.</li>
-                </ol>
+                <p class="hint-idea">Запись FASTA состоит из двух строк: описания и последовательности. Описание собирается f-строкой: знак >, идентификатор, пробел, слово length, знак равенства и длина последовательности.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте две строки: <code>record_id = input()</code> и <code>seq = input()</code>.</li>
+                      <li>Длина последовательности — <code>len(seq)</code>.</li>
+                      <li>Соберите строку описания f-строкой: <code>f'&gt;{record_id} length={len(seq)}'</code>.</li>
+                      <li>Выведите описание, затем последовательность: <code>print(seq)</code>.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_10_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -488,12 +504,16 @@ N</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте четыре значения: <code>length1 = int(input())</code>, <code>gc1 = float(input())</code>, <code>length2 = int(input())</code>, <code>gc2 = float(input())</code>.</li>
-                  <li>Число G и C в каждой последовательности: <code>length1 * gc1</code> и <code>length2 * gc2</code>.</li>
-                  <li>Доля в склейке: сложите <code>length1 * gc1</code> и <code>length2 * gc2</code>, поделите на сумму <code>length1 + length2</code> и запишите в <code>gc</code>.</li>
-                  <li>Выведите с тремя знаками: <code>print(f'{gc:0.3f}')</code>.</li>
-                </ol>
+                <p class="hint-idea">Доли нельзя просто усреднить: у последовательностей разная длина. Найдите, сколько букв G и C в каждой, сложите и разделите на общую длину склейки.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте длину и долю первой последовательности, затем длину и долю второй.</li>
+                      <li>Число G и C в каждой равно длине, умноженной на долю.</li>
+                      <li>Доля в склейке равна сумме этих чисел, деленной на сумму длин.</li>
+                      <li>Выведите результат с тремя знаками после точки.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_10_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -569,12 +589,16 @@ N</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте шесть чисел: <code>length1</code>, <code>gc1</code>, <code>length2</code>, <code>gc2</code>, <code>overlap_length</code> и <code>gc_overlap</code> через <code>int(input())</code>.</li>
-                  <li>Длина сборки — <code>length1 + length2</code> минус <code>overlap_length</code>; запишите ее в <code>assembly_length</code>.</li>
-                  <li>Число G и C в сборке: <code>gc1 + gc2 − gc_overlap</code>.</li>
-                  <li>GC-состав в процентах: из суммы <code>gc1 + gc2</code> вычтите <code>gc_overlap</code>, поделите на <code>assembly_length</code>, умножьте на <code>100</code> и запишите в <code>gc</code>; выведите длину, затем <code>gc</code> с форматом <code>:0.1f</code>.</li>
-                </ol>
+                <p class="hint-idea">Перекрытие при склейке записывается один раз, поэтому его буквы иначе посчитались бы дважды. Вычтите перекрытие и из длины, и из числа букв G и C, а потом посчитайте GC-состав сборки.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте шесть целых чисел: длины и числа G и C прочтений, длину перекрытия и число G и C в нем.</li>
+                      <li>Длина сборки равна сумме длин без длины перекрытия.</li>
+                      <li>Число G и C в сборке равно сумме по прочтениям без числа в перекрытии.</li>
+                      <li>GC-состав равен этому числу, деленному на длину сборки и умноженному на 100; выведите длину и GC-состав с одним знаком после точки.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t1_10_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

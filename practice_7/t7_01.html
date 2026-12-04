@@ -311,7 +311,16 @@ C</pre></td><td><pre>1
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps"><li>Заголовок функции: <code>def print_at(seq):</code>. Тело пишется с отступом.</li><li>В теле сложите <code>seq.count("A")</code> и <code>seq.count("T")</code> и напечатайте сумму.</li><li>Ниже определения, без отступа, вызовите функцию три раза: аргументом служит прочитанная строка.</li><li>Сверьтесь с примером: для ввода <code>GATTACA</code>, <code>GGCC</code>, <code>AT</code> программа печатает <code>5</code>, <code>0</code>, <code>2</code>.</li></ol>
+                <p class="hint-idea">Функция объявляется заголовком <code>def</code> с именем и параметром, а тело с отступом выполняется при каждом вызове. Тело здесь только печатает число, поэтому функцию нужно вызвать три раза, по разу на прочитанную строку.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Заголовок функции: <code>def print_at(seq):</code>. Тело пишется с отступом.</li>
+                      <li>В теле сложите <code>seq.count("A")</code> и <code>seq.count("T")</code> и напечатайте сумму.</li>
+                      <li>Ниже определения, без отступа, вызовите функцию три раза: аргументом служит прочитанная строка.</li>
+                      <li>Сверьтесь с примером: для ввода <code>GATTACA</code>, <code>GGCC</code>, <code>AT</code> программа печатает <code>5</code>, <code>0</code>, <code>2</code>.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t7_01_1_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
             </article>
@@ -365,7 +374,16 @@ G</pre></td><td><pre>1 1</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps"><li>Приведите строку к заглавным буквам в теле функции, а не перед вызовом.</li><li>Число вызовов задает первая строка ввода: прочитайте ее как целое число и повторите вызов в цикле.</li><li>Сверьтесь с примером: для ввода <code>2</code>, <code>ggcATT</code>, <code>AT</code> программа печатает <code>6 3</code>, <code>2 0</code>.</li></ol>
+                <p class="hint-idea">Регистр букв удобно убрать внутри функции: тогда каждый вызов работает с любой записью. Число вызовов задает первая строка ввода, поэтому вызов стоит в цикле.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Объявите функцию <code>print_stats</code> с параметром последовательности.</li>
+                      <li>В теле переведите последовательность в заглавные буквы методом <code>upper()</code> и напечатайте длину и число букв G и C через пробел.</li>
+                      <li>Прочитайте число последовательностей и в цикле вызывайте функцию для каждой прочитанной строки.</li>
+                      <li>Сверьтесь с примером: для ввода 2, ggcATT и AT программа печатает 6 3 и 2 0.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t7_01_1_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
             </article>
@@ -417,7 +435,16 @@ TAA stop</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps"><li>Начала кодонов: 0, 3, 6 и так далее. Последнее начало должно оставлять после себя три буквы.</li><li>Сравнивайте кодон целиком с каждым из трех стоп-кодонов: проверка <code>codon in "TAATAGTGA"</code> примет за стоп-кодон и тройку AAT.</li><li>Сверьтесь с примером: для ввода <code>ATGGCCTAAGA</code> программа печатает <code>ATG start</code>, <code>GCC -</code>, <code>TAA stop</code>.</li></ol>
+                <p class="hint-idea">Функции разделяют работу: одна знает, как пометить один кодон, другая знает, как разрезать последовательность на кодоны. Вторая вызывает первую для каждого кодона, а неполную тройку в конце отсекает граница перебора.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Объявите <code>print_codon</code>: цепочкой <code>if</code>, <code>elif</code>, <code>else</code> выберите метку start, stop или знак <code>-</code> и напечатайте кодон с меткой.</li>
+                      <li>Стоп-кодон проверяйте сравнением кодона целиком с каждым из трех вариантов, а не поиском в склеенной строке.</li>
+                      <li>Объявите <code>print_codons</code>: перебирайте начала кодонов с шагом 3 так, чтобы после последнего начала оставалось три буквы, и вызывайте <code>print_codon</code> для каждого среза.</li>
+                      <li>Вызовите <code>print_codons</code> для прочитанной строки; сверьтесь с примером: ATGGCCTAAGA дает <code>ATG start</code>, <code>GCC -</code> и <code>TAA stop</code>.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t7_01_1_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
             </article>
@@ -480,7 +507,15 @@ ACGTAC</pre></td><td><pre>ACGTAC</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps"><li>Последние три буквы дает срез <code>seq[-3:]</code>.</li><li>Проверьте строку ровно из шести и ровно из семи букв.</li><li>Сверьтесь с примером: для ввода <code>2</code>, <code>GATTACAGG</code>, <code>ACGT</code> программа печатает <code>GAT...AGG</code>, <code>ACGT</code>.</li></ol>
+                <p class="hint-idea">Функция выбирает одно из двух действий по длине строки: длинную сокращает, короткую печатает целиком. Граница проходит между шестью и семью буквами, поэтому сравнение строгое.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Последние три буквы дает срез <code>seq[-3:]</code>.</li>
+                      <li>Проверьте строку ровно из шести и ровно из семи букв.</li>
+                      <li>Сверьтесь с примером: для ввода <code>2</code>, <code>GATTACAGG</code>, <code>ACGT</code> программа печатает <code>GAT...AGG</code>, <code>ACGT</code>.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t7_01_star_basic.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
             </article>
@@ -531,7 +566,16 @@ G 1</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps"><li>Срез <code>seq[begin:begin + 4]</code> в конце строки сам вернет короткий блок.</li><li>Сверьтесь с примером: для ввода <code>GGCATTACG</code> программа печатает <code>GGCA 3</code>, <code>TTAC 1</code>, <code>G 1</code>.</li></ol>
+                <p class="hint-idea">Устройство то же, что в разметке кодонов, только блоки идут с шагом 4 и последний может быть короче. Срез сам вернет короткий хвост, поэтому граница перебора равна длине строки.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Объявите <code>print_block</code>: она печатает блок и число букв G и C в нем через пробел.</li>
+                      <li>Объявите <code>print_blocks</code>: перебирайте начала блоков с шагом 4 до длины строки.</li>
+                      <li>Для каждого начала вызывайте <code>print_block</code> со срезом из четырех букв.</li>
+                      <li>Вызовите <code>print_blocks</code> для прочитанной строки; сверьтесь с примером: GGCATTACG дает GGCA 3, TTAC 1 и G 1.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t7_01_star_medium.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
             </article>
@@ -585,7 +629,16 @@ GGC</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps"><li>Сдвиг рамки задается срезом в аргументе: <code>seq[1:]</code> и <code>seq[2:]</code>.</li><li>Соберите кодоны в список и проверьте, не пуст ли он.</li><li>Сверьтесь с примером: для ввода <code>ATGGCCT</code> программа печатает <code>ATG GCC</code>, <code>TGG CCT</code>, <code>GGC</code>.</li></ol>
+                <p class="hint-idea">Рамку считывания можно сдвинуть, не трогая функцию печати кодонов: достаточно передать ей строку без первой буквы или без первых двух. Кодоны удобно сначала собрать в список, чтобы отличить случай, когда их нет.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Объявите <code>print_codons</code>: соберите полные кодоны в список, перебирая начала с шагом 3.</li>
+                      <li>Если список пуст, напечатайте знак <code>-</code>, иначе кодоны через пробел.</li>
+                      <li>Объявите <code>print_frames</code>: три вызова <code>print_codons</code> со всей строкой и со срезами без одной и без двух первых букв.</li>
+                      <li>Вызовите <code>print_frames</code>; сверьтесь с примером: ATGGCCT дает ATG GCC, TGG CCT и GGC.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t7_01_star_advanced.py"><p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p></div>
             </article>

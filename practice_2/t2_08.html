@@ -183,12 +183,16 @@ G</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте символ и номер: <code>symbol = input()</code>, <code>number = int(input())</code>.</li>
-                  <li>Код символа дает функция <code>ord()</code>: <code>ord(symbol)</code>.</li>
-                  <li>Символ по номеру дает функция <code>chr()</code>: <code>chr(number)</code>.</li>
-                  <li>Напечатайте обе строки: <code>print(ord(symbol))</code>, затем <code>print(chr(number))</code>; сверьтесь с примером: G дает 71, а номер 1046 — букву Ж.</li>
-                </ol>
+                <p class="hint-idea">Функция <code>ord()</code> переводит символ в его номер, а <code>chr()</code> делает обратное: номер в символ.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте символ и номер: <code>symbol = input()</code>, <code>number = int(input())</code>.</li>
+                      <li>Код символа дает функция <code>ord()</code>: <code>ord(symbol)</code>.</li>
+                      <li>Символ по номеру дает функция <code>chr()</code>: <code>chr(number)</code>.</li>
+                      <li>Напечатайте обе строки: <code>print(ord(symbol))</code>, затем <code>print(chr(number))</code>; сверьтесь с примером: G дает 71, а номер 1046 — букву Ж.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_08_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -256,12 +260,16 @@ G</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку качества: <code>quality = input()</code>.</li>
-                  <li>Первый символ — <code>quality[0]</code>, последний — <code>quality[-1]</code>.</li>
-                  <li>Оценка — номер символа минус 33: <code>ord(quality[0]) - 33</code> и <code>ord(quality[-1]) - 33</code>.</li>
-                  <li>Напечатайте обе оценки; сверьтесь с примером: строка CCFFFFHHHHHJJJ дает 34 и 41.</li>
-                </ol>
+                <p class="hint-idea">Оценка качества символа равна его номеру минус 33, а номер символа дает <code>ord()</code>. Нужны два символа: первый и последний в строке.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку качества.</li>
+                      <li>Возьмите первый символ строки и последний (отрицательным индексом).</li>
+                      <li>Для каждого найдите номер функцией <code>ord()</code> и вычтите 33.</li>
+                      <li>Выведите обе оценки; сверьтесь с примером: CCFFFFHHHHHJJJ дает 34 и 41.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_08_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -327,12 +335,16 @@ G</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку: <code>text = input()</code>.</li>
-                  <li>Длина строки в байтах: <code>len(text.encode("utf-8"))</code>.</li>
-                  <li>Каждая русская буква дает лишний байт, поэтому их число — разность длин: <code>len(text.encode("utf-8")) - len(text)</code>.</li>
-                  <li>Выведите результат; сверьтесь с примером: в Ген BRCA1 кодирует белок 16 русских букв, а в GATTACA — ни одной.</li>
-                </ol>
+                <p class="hint-idea">В UTF-8 латинская буква занимает один байт, а русская два. Сравните длину строки в символах с длиной в байтах: разница и есть число русских букв.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку.</li>
+                      <li>Переведите ее в байты методом <code>encode()</code> с кодировкой utf-8 и найдите длину байтов.</li>
+                      <li>Вычтите длину строки в символах и выведите разность.</li>
+                      <li>Сверьтесь с примером: в «Ген BRCA1 кодирует белок» 16 русских букв.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_08_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -405,12 +417,16 @@ I</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте символ: <code>symbol = input()</code>.</li>
-                  <li>Оценка в старой схеме Illumina — номер минус 64: <code>quality = ord(symbol) - 64</code>.</li>
-                  <li>В схеме Sanger к оценке прибавляют 33: символ — <code>chr(quality + 33)</code>.</li>
-                  <li>Напечатайте оценку и символ; сверьтесь с примером: h дает оценку 40 и символ I.</li>
-                </ol>
+                <p class="hint-idea">Сначала найдите саму оценку: номер символа минус смещение старой схемы. Потом получите символ новой схемы: прибавьте новое смещение и переведите номер в символ.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте символ: <code>symbol = input()</code>.</li>
+                      <li>Оценка в старой схеме Illumina — номер минус 64: <code>quality = ord(symbol) - 64</code>.</li>
+                      <li>В схеме Sanger к оценке прибавляют 33: символ — <code>chr(quality + 33)</code>.</li>
+                      <li>Напечатайте оценку и символ; сверьтесь с примером: h дает оценку 40 и символ I.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_08_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -476,12 +492,16 @@ I</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте испорченную строку: <code>text = input()</code>.</li>
-                  <li>Каждый неверно прочитанный символ когда-то был одним байтом UTF-8: верните байты методом <code>text.encode("cp1251")</code>.</li>
-                  <li>Соберите байты заново как UTF-8: <code>.decode("utf-8")</code>.</li>
-                  <li>Выведите текст: перекодируйте его методом <code>encode("cp1251")</code>, затем примените <code>decode("utf-8")</code>; сверьтесь с примером: РєСЂРѕРІСЊ S12 превращается в кровь S12.</li>
-                </ol>
+                <p class="hint-idea">Ошибку можно повернуть вспять: та же кодировка, которой строку неверно прочитали, переводит символы обратно в исходные байты. Эти байты остается прочитать в правильной кодировке.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте испорченную строку.</li>
+                      <li>Получите исходные байты методом <code>encode()</code> с той кодировкой, в которой текст прочитали по ошибке.</li>
+                      <li>Прочитайте байты методом <code>decode()</code> в той кодировке, в которой текст сохраняли.</li>
+                      <li>Выведите результат; сверьтесь с примером из таблицы.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_08_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -546,12 +566,16 @@ I</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте строку качества: <code>quality = input()</code>.</li>
-                  <li>Оценки концов: <code>q_first = ord(quality[0]) - 33</code>, <code>q_last = ord(quality[-1]) - 33</code>.</li>
-                  <li>Вероятности ошибки: <code>p_first = 10 ** (-q_first / 10)</code>, так же для последнего.</li>
-                  <li>Искомая вероятность — <code>f"{(1 - p_first) * (1 - p_last):.4f}"</code>; сверьтесь с примером: 5FFJJ+ дает 0.8910.</li>
-                </ol>
+                <p class="hint-idea">Оба конца прочитаны верно, если не ошибся ни первый, ни последний нуклеотид. Вероятность, что нуклеотид верен, равна единице минус вероятность ошибки, а вероятности независимых событий перемножаются.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте строку качества.</li>
+                      <li>Найдите оценки первого и последнего символа: номер символа минус 33.</li>
+                      <li>Для каждой оценки найдите вероятность ошибки по формуле из условия (возведение в степень <code>**</code>).</li>
+                      <li>Перемножьте вероятности того, что каждый конец верен, и выведите с четырьмя знаками после точки; сверьтесь с примером: 5FFJJ+ дает 0.8910.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t2_08_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>

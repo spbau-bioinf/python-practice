@@ -181,7 +181,7 @@ T [1, 5, 0, 0, 0, 1, 1, 6]
               <div class="todo-box">
                 <p class="todo-title">Условие задачи</p>
                 <p>Выведите строку профиля для заданной буквы: сколько раз эта буква стоит в каждом столбце выравнивания, по порядку столбцов.</p>
-              </div>
+              <p>Столбцы выравнивания получите вызовом <code>zip(*seqs)</code> по списку последовательностей <code>seqs</code>.</p></div>
               <div class="task-io">
                 <div class="io-col">
                   <h4>Входные данные</h4>
@@ -235,12 +235,16 @@ T</pre></td><td><pre>0 0 0 0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте выравнивание и букву: <code>seqs = input().split()</code>, <code>letter = input()</code>.</li>
-                  <li>Перебирайте столбцы: <code>zip(*seqs)</code> — распаковка звездочкой передает все строки сразу.</li>
-                  <li>Считайте букву в каждом столбце: <code>col.count(letter)</code>; число сразу переводите в строку функцией <code>str()</code>.</li>
-                  <li>Напечатайте <code>" ".join(row)</code>; сверьтесь с примером: ATGCA ACGCT ATGGA и буква G дают 0 0 3 1 0, а AAAA CCCC и T — 0 0 0 0.</li>
-                </ol>
+                <p class="hint-idea">Столбцы выравнивания дает <code>zip()</code> со звездочкой перед списком последовательностей. Строка профиля это число заданной буквы в каждом столбце по порядку; метод <code>count()</code> работает и для столбца-кортежа.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте выравнивание и букву: <code>seqs = input().split()</code>, <code>letter = input()</code>.</li>
+                      <li>Перебирайте столбцы: <code>zip(*seqs)</code> — распаковка звездочкой передает все строки сразу.</li>
+                      <li>Считайте букву в каждом столбце: <code>col.count(letter)</code>; число сразу переводите в строку функцией <code>str()</code>.</li>
+                      <li>Напечатайте <code>" ".join(row)</code>; сверьтесь с примером: ATGCA ACGCT ATGGA и буква G дают 0 0 3 1 0, а AAAA CCCC и T — 0 0 0 0.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_09_1_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -308,12 +312,16 @@ T</pre></td><td><pre>0 0 0 0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте выравнивание: <code>seqs = input().split()</code>.</li>
-                  <li>Для каждого столбца берите самую частую букву: <code>max("ACGT", key=col.count)</code> — при ничьей max оставит первую.</li>
-                  <li>Соберите консенсус из букв в порядке столбцов и напечатайте его первой строкой.</li>
-                  <li>Для каждой последовательности посчитайте расстояние включением по <code>zip(sequence, cons)</code> с условием <code>base != consensus_base</code>; напечатайте числа через пробел; сверьтесь с примером: ACGT AAGT CCGA дают консенсус ACGT и расстояния 0 1 2, а одна GATTACA — GATTACA и 0.</li>
-                </ol>
+                <p class="hint-idea">Консенсус собирается по столбцам: в каждом берется буква, которая встречается в столбце чаще всего. Функция <code>max()</code> по строке ACGT с ключом, считающим букву в столбце, при ничьей оставит первую, то есть более раннюю в порядке A, C, G, T; расстояние до консенсуса считается как расстояние Хэмминга.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите выравнивание и заведите пустую строку консенсуса.</li>
+                      <li>Для каждого столбца из <code>zip()</code> со звездочкой допишите к консенсусу самую частую букву: <code>max()</code> по строке ACGT с ключом, равным методу <code>count</code> этого столбца.</li>
+                      <li>Для каждой последовательности посчитайте различия с консенсусом по парам букв из <code>zip()</code> и переведите число в строку.</li>
+                      <li>Выведите консенсус, а затем расстояния через пробел; сверьтесь с примером: ACGT AAGT CCGA дают ACGT и 0 1 2.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_09_1_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -379,12 +387,16 @@ T</pre></td><td><pre>0 0 0 0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте выравнивание: <code>seqs = input().split()</code>.</li>
-                  <li>Для каждого столбца посчитайте буквы: соберите в <code>counts</code> числа <code>col.count(base)</code> для каждой буквы из <code>"ACGT"</code> — пропуски не участвуют.</li>
-                  <li>Найдите максимум <code>best = max(counts)</code>: при 0 ставьте -, при <code>counts.count(best) &gt; 1</code> — N.</li>
-                  <li>Иначе возьмите букву <code>"ACGT"[counts.index(best)]</code>; соберите консенсус и напечатайте; сверьтесь с примером: AC-T AG-T CG-A дают AG-T, а AC GT — NN.</li>
-                </ol>
+                <p class="hint-idea">В каждом столбце сначала посчитайте четыре числа, по одному на буквы A, C, G, T: пропуски тогда в подсчет не попадут сами. Дальше все решает наибольшее из чисел: ноль значит столбец из одних пропусков, несколько равных наибольших значат N, иначе ставится буква наибольшего числа.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите выравнивание и заведите пустую строку консенсуса.</li>
+                      <li>Для каждого столбца из <code>zip()</code> со звездочкой соберите включением список чисел букв по строке ACGT.</li>
+                      <li>Найдите наибольшее число функцией <code>max()</code>: если оно ноль, допишите знак <code>-</code>; если оно встречается в списке больше одного раза (метод <code>count()</code>), допишите N.</li>
+                      <li>Иначе допишите букву строки ACGT с тем индексом, под которым стоит наибольшее число (метод <code>index()</code>); выведите консенсус. Сверьтесь с примером: AC-T AG-T CG-A дают AG-T, а AC GT дают NN.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_09_1_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -454,12 +466,16 @@ T</pre></td><td><pre>0 0 0 0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте выравнивание: <code>seqs = input().split()</code>.</li>
-                  <li>Перебирайте столбцы с номерами: <code>enumerate</code> по <code>zip(*seqs)</code> с <code>start=1</code> дает номер <code>position</code> и столбец <code>col</code>.</li>
-                  <li>Для каждого столбца найдите число самой частой буквы: <code>max</code> по значениям <code>col.count(base)</code> для букв из <code>"ACGT"</code>, запишите в <code>top</code>.</li>
-                  <li>При строгом <code>top &lt; best_count</code> запоминайте номер и число (лучшее начните с len(seqs) + 1); напечатайте их; сверьтесь с примером: GTACA GCTCA GTTGA дают 2 2, а AAA AAA — 1 2.</li>
-                </ol>
+                <p class="hint-idea">Для каждого столбца найдите, сколько раз встречается его самая частая буква, и ищите наименьшее такое число. Лучший столбец меняйте только при строго меньшем числе, тогда при равенстве останется первый.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте выравнивание: <code>seqs = input().split()</code>.</li>
+                      <li>Перебирайте столбцы с номерами: <code>enumerate</code> по <code>zip(*seqs)</code> с <code>start=1</code> дает номер <code>position</code> и столбец <code>col</code>.</li>
+                      <li>Для каждого столбца найдите число самой частой буквы: <code>max</code> по значениям <code>col.count(base)</code> для букв из <code>"ACGT"</code>, запишите в <code>top</code>.</li>
+                      <li>При строгом <code>top &lt; best_count</code> запоминайте номер и число (лучшее начните с len(seqs) + 1); напечатайте их; сверьтесь с примером: GTACA GCTCA GTTGA дают 2 2, а AAA AAA — 1 2.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_09_star_basic.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -527,12 +543,16 @@ AC AG AC</pre></td><td><pre>нет</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте обе группы: <code>group_a = input().split()</code>, <code>group_b = input().split()</code>.</li>
-                  <li>Консенсус каждой группы: для каждого столбца <code>col</code> из <code>zip(*group)</code> берем <code>max("ACGT", key=col.count)</code>.</li>
-                  <li>Сравнивайте по позициям: <code>enumerate</code> по парам <code>zip(cons_a, cons_b)</code> с <code>start=1</code> дает номер <code>position</code> и пару <code>base_a</code> и <code>base_b</code>; при <code>base_a != base_b</code> номер идет в ответ.</li>
-                  <li>Напечатайте номера через пробел или слово нет; сверьтесь с примером: ACGT ACGA AGGT и TCGT TCAT ACAT дают 1 3, а AC AC и AC AG AC — нет.</li>
-                </ol>
+                <p class="hint-idea">Постройте консенсус каждой группы тем же способом, что в упражнении 5.9.1 среднего уровня, а потом сравните два консенсуса по позициям: <code>enumerate()</code> поверх <code>zip()</code> даст номер и пару букв.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Разберите обе группы в списки.</li>
+                      <li>Для каждой группы соберите консенсус: в каждом столбце из <code>zip()</code> со звездочкой самая частая буква, <code>max()</code> по строке ACGT с ключом, равным методу <code>count</code> столбца.</li>
+                      <li>Перебирайте пары букв двух консенсусов с номерами (<code>enumerate()</code> с нумерацией с 1 поверх <code>zip()</code>) и оставляйте номера, где буквы различаются.</li>
+                      <li>Выведите номера через пробел или слово нет; сверьтесь с примером: ACGT ACGA AGGT и TCGT TCAT ACAT дают 1 3.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_09_star_medium.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
@@ -613,12 +633,16 @@ T: 0 0 1 1 0 0 0</pre></td></tr>
               </details>
               <details class="task-spoiler sp-hint">
                 <summary>Подсказка</summary>
-                <ol class="hint-steps">
-                  <li>Прочитайте число строк: <code>line_count = int(input())</code>; заведите <code>seqs = []</code>.</li>
-                  <li>Разбирайте строки: если <code>line.startswith("&gt;")</code>, начинайте новую запись <code>seqs.append("")</code>, иначе дописывайте к последней <code>seqs[-1] += line</code>.</li>
-                  <li>Соберите столбцы <code>cols = list(zip(*seqs))</code> и консенсус: для каждого столбца <code>column</code> из <code>cols</code> берем <code>max("ACGT", key=column.count)</code> и соединяем результаты через <code>"".join</code>.</li>
-                  <li>Профиль печатайте четырьмя строками: для каждой буквы base из "ACGT" строку base + ":" и числа <code>[column.count(base) for column in cols]</code>; сверьтесь с примером: записи ACGT и AAGT дают консенсус AAGT и строку профиля A: 2 1 0 0.</li>
-                </ol>
+                <p class="hint-idea">Строки последовательности одной записи нужно склеить: заголовок начинает новую запись, а каждая следующая строка дописывается к последней записи. Когда последовательности собраны, консенсус и профиль строятся по столбцам из <code>zip()</code> со звездочкой, как в упражнениях 5.9.1 базового и среднего уровня.</p>
+                <details class="hint-plan">
+                  <summary>Пошаговый план (если идея не помогла)</summary>
+                  <ol class="hint-steps">
+                      <li>Прочитайте число строк и заведите пустой список последовательностей.</li>
+                      <li>В цикле по строкам: строка со знаком &gt; в начале (метод <code>startswith()</code>) начинает новую запись, для нее допишите в список пустую строку; любую другую строку приклейте к последнему элементу списка.</li>
+                      <li>Соберите столбцы функцией <code>zip()</code> со звездочкой в список и постройте консенсус: самая частая буква каждого столбца, <code>max()</code> по строке ACGT с ключом, равным методу <code>count</code> столбца.</li>
+                      <li>Выведите консенсус, затем четыре строки профиля: буква, двоеточие и числа этой буквы во всех столбцах через пробел. Сверьтесь с примером: записи ACGT и AAGT дают консенсус AAGT и строку профиля A: 2 1 0 0.</li>
+                  </ol>
+                </details>
               </details>
               <div class="checker" data-split data-file="t5_09_star_advanced.py">
                 <p class="checker-fallback">Проверка на этой странице работает в браузере с JavaScript и доступом в интернет. Без них проверьте программу в редакторе сами: запустите ее, введите строки из левой колонки таблицы «Примеры» по одной, как они записаны, завершая каждую клавишей Enter, и сравните вывод с правой колонкой.</p>
