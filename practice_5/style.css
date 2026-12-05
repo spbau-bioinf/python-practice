@@ -4025,6 +4025,14 @@ details.task-spoiler details.hint-plan .hint-plan-lock::before { content: "· ";
   .has-topbar:not(.side-pinned).side-collapsed .sidebar { position: fixed; left: 0; top: var(--topbar-h); z-index: 40; width: var(--sidebar-w); transform: translateX(-102%); }
   .has-topbar:not(.side-pinned).side-collapsed.side-peek .sidebar { transform: none; box-shadow: 8px 0 32px rgba(0,0,0,.28); }
   .side-peek .side-tab { display: none; }
+  /* версия 151: меню на время выбора практики — поверх текста и при закрепленном меню */
+  .has-topbar.side-collapsed.side-temp .sidebar { position: fixed; left: 0; top: var(--topbar-h); z-index: 40; width: var(--sidebar-w);
+    padding: 1.1rem 1.1rem 1.6rem; transform: none; box-shadow: 8px 0 32px rgba(0,0,0,.28); border-right-color: var(--c-border); animation: side-in .28s ease; }
+  .side-collapsed.side-temp .sidebar > * { opacity: 1; visibility: visible; }
+  /* окно выбора практики живет в верхней панели (z-index 30): меню и затемнение на это время ниже нее */
+  .has-topbar.side-collapsed.side-temp .sidebar { z-index: 29; }
+  .side-peek.side-temp .side-scrim { z-index: 28; }
+  @keyframes side-in { from { transform: translateX(-102%); } }
   .side-peek .side-scrim { display: block; position: fixed; inset: var(--topbar-h) 0 0 0; z-index: 39; background: rgba(10,12,14,.35); animation: side-fade .2s ease; }
   @keyframes side-fade { from { opacity: 0; } }
   .side-toast { display: block; position: fixed; z-index: 70; left: 50%; top: calc(var(--topbar-h) + .8rem); transform: translate(-50%, -8px); opacity: 0;

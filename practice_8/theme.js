@@ -1339,7 +1339,7 @@
     }
     function shut() {
       var back = side.contains(document.activeElement);
-      if (peek()) { root.classList.remove("side-peek"); side.removeAttribute("role"); label(); } else set(true, true);
+      if (peek()) { root.classList.remove("side-peek", "side-temp"); side.removeAttribute("role"); label(); } else set(true, true);
       if (back && hidden()) setTimeout(function () { tab.focus(); }, 30);
     }
     [pin, close].forEach(function (b) {   // кольцо Jelena при каждом нажатии
@@ -1371,6 +1371,19 @@
         e.preventDefault(); (hidden() && !peek()) ? open() : shut();
       }
     });
+    /* версия 151: «Практика N ▾» при скрытом меню. Окно выбора практики стоит на месте бокового меню (версия 123),
+       поэтому меню на время выезжает поверх текста, а когда окно закрывается, снова прячется. */
+    var trig = document.querySelector(".tb-practice-trigger"), pop = document.querySelector(".tb-practice-pop");
+    if (trig && pop) {
+      trig.addEventListener("click", function () {
+        if (!wide() || !pop.hidden || !hidden() || peek()) return;
+        root.classList.add("side-peek", "side-temp");
+        setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 300);   // place() по выехавшему меню
+      }, true);
+      new MutationObserver(function () {
+        if (pop.hidden && root.classList.contains("side-temp")) root.classList.remove("side-peek", "side-temp");
+      }).observe(pop, { attributes: true, attributeFilter: ["hidden"] });
+    }
     root.classList.toggle("side-pinned", get(PK) !== "0");                 // по умолчанию закреплено
     set(get(SK) === "hidden" || get(PK) === "0", false);                   // по умолчанию показано; откреплённое начинает спрятанным
   }
