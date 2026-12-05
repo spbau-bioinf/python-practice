@@ -1288,6 +1288,93 @@
     refresh();
   }
 
+  /* версия 150: скрываемое содержание на экранах шире 900 px (CSS — блок «Версия 150» в style.css).
+     Закреплено (по умолчанию): «« прячет меню, вкладка «Содержание» у края возвращает его. Откреплено: вкладка
+     открывает меню поверх текста. Выбор хранится для всего сайта: practice-html-sidebar (shown|hidden),
+     practice-html-sidebar-pin (1|0). Клавиша [ скрывает и показывает меню. */
+  function sideCollapse() {
+    var side = document.querySelector(".sidebar");
+    if (!side || !document.querySelector(".topbar")) return;
+    if (!side.id) side.id = "site-menu";
+    var SK = "practice-html-sidebar", PK = "practice-html-sidebar-pin";
+    var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    var put = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
+    var PANEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M13 10l2 2-2 2"/></svg>';
+    var head = el("div", "side-head");
+    head.innerHTML = '<span class="side-head-title">Содержание</span><span class="side-head-btns">' +
+      '<button type="button" class="side-ibtn side-pin-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3-1-6zM12 13v7"/></svg></button>' +
+      '<button type="button" class="side-ibtn side-close" aria-controls="' + side.id + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg></button></span>';
+    side.insertBefore(head, side.firstChild);
+    var pin = head.querySelector(".side-pin-btn"), close = head.querySelector(".side-close");
+    var tab = el("button", "side-tab");
+    tab.type = "button"; tab.setAttribute("aria-controls", side.id);
+    tab.innerHTML = PANEL + '<span class="side-tab-text">Содержание</span>';
+    var scrim = el("div", "side-scrim"), toast = el("div", "side-toast");
+    toast.setAttribute("role", "status");
+    document.body.appendChild(tab); document.body.appendChild(scrim); document.body.appendChild(toast);
+    var wide = function () { return !window.matchMedia || window.matchMedia("(min-width: 901px)").matches; };
+    var pinned = function () { return root.classList.contains("side-pinned"); };
+    var hidden = function () { return root.classList.contains("side-collapsed"); };
+    var peek = function () { return root.classList.contains("side-peek"); };
+    var toastT;
+    function say(t) { toast.textContent = t; toast.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(function () { toast.classList.remove("on"); }, 2200); }
+    function label() {
+      var t = peek() ? "Закрыть содержание (Esc)" : "Скрыть содержание (клавиша [)";
+      close.setAttribute("aria-label", t); close.setAttribute("data-tip", t); close.title = t;
+      tab.title = "Показать содержание (клавиша [)"; tab.setAttribute("aria-label", tab.title);
+      tab.setAttribute("aria-expanded", String(peek()));
+      var p = pinned() ? "Открепить содержание: оно будет открываться поверх текста" : "Закрепить содержание: оно останется рядом с текстом";
+      pin.title = p; pin.setAttribute("aria-label", p); pin.setAttribute("aria-pressed", String(pinned()));
+    }
+    function settle() { setTimeout(syncProgressWidth, 300); }
+    function set(h, save) {
+      root.classList.toggle("side-collapsed", h); root.classList.remove("side-peek"); side.removeAttribute("role");
+      label(); settle(); if (save) put(SK, h ? "hidden" : "shown");
+    }
+    function focusIn() { var a = side.querySelector('.menu a[aria-current="page"]') || close; setTimeout(function () { a.focus(); }, 30); }
+    function open() {
+      if (!pinned() && hidden()) { root.classList.add("side-peek"); side.setAttribute("role", "dialog"); side.setAttribute("aria-label", "Содержание"); label(); }
+      else set(false, true);
+      focusIn();
+    }
+    function shut() {
+      var back = side.contains(document.activeElement);
+      if (peek()) { root.classList.remove("side-peek"); side.removeAttribute("role"); label(); } else set(true, true);
+      if (back && hidden()) setTimeout(function () { tab.focus(); }, 30);
+    }
+    [pin, close].forEach(function (b) {   // кольцо Jelena при каждом нажатии
+      b.addEventListener("click", function () { b.classList.remove("is-click"); void b.offsetWidth; b.classList.add("is-click"); });
+      b.addEventListener("animationend", function () { b.classList.remove("is-click"); });
+    });
+    close.addEventListener("click", shut);
+    tab.addEventListener("click", open);
+    scrim.addEventListener("click", shut);
+    pin.addEventListener("click", function () {
+      if (pinned()) { root.classList.remove("side-pinned"); put(PK, "0"); set(true, true); say("Содержание откреплено: открывайте его вкладкой слева"); }
+      else { root.classList.add("side-pinned"); put(PK, "1"); set(false, true); say("Содержание закреплено"); }
+    });
+    side.addEventListener("click", function (e) { if (peek() && e.target.closest && e.target.closest('a[href^="#"]')) shut(); });
+    document.addEventListener("keydown", function (e) {
+      if (!wide()) return;
+      if (e.key === "Escape" && peek()) { shut(); tab.focus(); return; }
+      if (e.key === "Tab" && peek()) {   // пока меню поверх текста, Tab ходит только внутри него
+        var f = [].filter.call(side.querySelectorAll("a[href], button"), function (x) { return x.offsetParent !== null; });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        else if (!side.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+        return;
+      }
+      var t = e.target && e.target.tagName;
+      if (e.key === "[" && !e.ctrlKey && !e.metaKey && !e.altKey && t !== "INPUT" && t !== "TEXTAREA" && t !== "SELECT" && !(e.target && e.target.isContentEditable)) {
+        e.preventDefault(); (hidden() && !peek()) ? open() : shut();
+      }
+    });
+    root.classList.toggle("side-pinned", get(PK) !== "0");                 // по умолчанию закреплено
+    set(get(SK) === "hidden" || get(PK) === "0", false);                   // по умолчанию показано; откреплённое начинает спрятанным
+  }
+
   /* ссылки на соседние страницы передают режим (для файлов с диска) */
   function isLocalPage(a) {
     var h = a.getAttribute("href") || "";
@@ -1470,6 +1557,7 @@
   function init() {
     siteStub();
     buildTopbar();
+    sideCollapse();
     normalizeAncStars();
     sidebarNote();
     syncProgressWidth();
