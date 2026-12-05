@@ -111,19 +111,22 @@
 
         <div class="step step-see">Пример</div>
         <article class="example">
-          <h3>Пример 2. Сложение и вычитание счетчиков</h3>
+          <h3>Пример 2. Пустая разность</h3>
           <div class="run-pair">
-            <div class="code-block"><span class="code-label">reads.py</span><pre><code><span class="ln"><span class="tok-kw">from</span> collections <span class="tok-kw">import</span> Counter</span>
-<span class="ln">first <span class="tok-op">=</span> Counter(<span class="tok-str">"AACG"</span>)</span>
-<span class="ln">second <span class="tok-op">=</span> Counter(<span class="tok-str">"ACCT"</span>)</span>
-<span class="ln"><span class="tok-builtin">print</span>(first <span class="tok-op">+</span> second)</span>
-<span class="ln"><span class="tok-builtin">print</span>(first <span class="tok-op">-</span> second)  <span class="tok-out"># → Counter({'A': 1, 'G': 1})</span></span>
-<span class="ln"><span class="tok-builtin">print</span>(second <span class="tok-op">-</span> first)  <span class="tok-out"># → Counter({'C': 1, 'T': 1})</span></span></code></pre></div>
-            <div class="output-block"><span class="output-label">Вывод</span><pre>Counter({'A': 3, 'C': 3, 'G': 1, 'T': 1})
-Counter({'A': 1, 'G': 1})
-Counter({'C': 1, 'T': 1})</pre></div>
+            <div class="code-block"><span class="code-label">empty_diff.py</span><pre><code><span class="ln"><span class="tok-kw">from</span> collections <span class="tok-kw">import</span> Counter</span>
+<span class="ln">first <span class="tok-op">=</span> Counter(<span class="tok-str">"AAC"</span>)</span>
+<span class="ln">second <span class="tok-op">=</span> Counter(<span class="tok-str">"AACGT"</span>)</span>
+<span class="ln"><span class="tok-builtin">print</span>(first <span class="tok-op">-</span> second)         <span class="tok-out"># → Counter()</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(second <span class="tok-op">-</span> first)         <span class="tok-out"># → Counter({'G': 1, 'T': 1})</span></span>
+<span class="ln"><span class="tok-kw">if</span> first <span class="tok-op">-</span> second:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-str">"в первом есть лишние буквы"</span>)</span>
+<span class="ln"><span class="tok-kw">else</span>:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-str">"лишних букв нет"</span>)  <span class="tok-out"># → лишних букв нет</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>Counter()
+Counter({'G': 1, 'T': 1})
+лишних букв нет</pre></div>
           </div>
-          <div class="analysis"><p>В сумме A и C по три. В разности <code>first - second</code> остались A (2 − 1) и G (1 − 0); у C разность 1 − 2 отрицательна, у T 0 − 1 тоже, их нет. Обратная разность показывает C и T.</p></div>
+          <div class="analysis"><p>Все буквы первого прочтения есть во втором, и не меньше раз, поэтому <code>first - second</code> дает пустой счетчик <code>Counter()</code>, а <code>if</code> выбирает ветку <code>else</code>. Обратная разность не пустая: во втором прочтении есть G и T, которых нет в первом.</p></div>
         </article>
         <div class="mistake th-full">
           <p class="mistake-caption">Типичная ошибка: вычитание в обратную сторону</p>
@@ -362,20 +365,19 @@ ACGT</pre></td><td><pre>нет</pre></td></tr>
           <div class="analysis"><p>Для новой буквы фабрика <code>int</code> создала 0, и <code>+= 1</code> сделал его единицей; для новой длины фабрика <code>list</code> создала пустой список. <code>dict()</code> печатает результат как обычный словарь.</p></div>
         </article>
         <article class="example">
-          <h3>Пример 4. Чтение создает ключ</h3>
+          <h3>Пример 4. Проверка скобками добавляет ключ</h3>
           <div class="run-pair">
-            <div class="code-block"><span class="code-label">trap.py</span><pre><code><span class="ln"><span class="tok-kw">from</span> collections <span class="tok-kw">import</span> defaultdict</span>
-<span class="ln">groups <span class="tok-op">=</span> defaultdict(<span class="tok-builtin">list</span>)</span>
-<span class="ln"><span class="tok-builtin">print</span>(groups.get(<span class="tok-num">5</span>))             <span class="tok-out"># → None</span></span>
-<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-num">5</span> <span class="tok-kw">in</span> groups)               <span class="tok-out"># → False</span></span>
-<span class="ln"><span class="tok-builtin">print</span>(groups[<span class="tok-num">5</span>])                 <span class="tok-out"># → []</span></span>
-<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-num">5</span> <span class="tok-kw">in</span> groups, <span class="tok-builtin">len</span>(groups))  <span class="tok-out"># → True 1</span></span></code></pre></div>
-            <div class="output-block predict"><span class="output-label">Вывод</span><pre>None
-False
-[]
-True 1</pre></div>
+            <div class="code-block"><span class="code-label">check.py</span><pre><code><span class="ln"><span class="tok-kw">from</span> collections <span class="tok-kw">import</span> defaultdict</span>
+<span class="ln">counts <span class="tok-op">=</span> defaultdict(<span class="tok-builtin">int</span>)</span>
+<span class="ln"><span class="tok-kw">for</span> base <span class="tok-kw">in</span> <span class="tok-str">"GAT"</span>:</span>
+<span class="ln">    counts[base] <span class="tok-op">+=</span> <span class="tok-num">1</span></span>
+<span class="ln"><span class="tok-kw">if</span> counts[<span class="tok-str">"N"</span>] <span class="tok-op">==</span> <span class="tok-num">0</span>:</span>
+<span class="ln">    <span class="tok-builtin">print</span>(<span class="tok-str">"буквы N нет"</span>)  <span class="tok-out"># → буквы N нет</span></span>
+<span class="ln"><span class="tok-builtin">print</span>(<span class="tok-builtin">dict</span>(counts))       <span class="tok-out"># → {'G': 1, 'A': 1, 'T': 1, 'N': 0}</span></span></code></pre></div>
+            <div class="output-block"><span class="output-label">Вывод</span><pre>буквы N нет
+{'G': 1, 'A': 1, 'T': 1, 'N': 0}</pre></div>
           </div>
-          <div class="analysis"><p><code>get()</code> и <code>in</code> ключ 5 не создали. Чтение <code>groups[5]</code> создало пару «5 : пустой список», и после него <code>in</code> дает <code>True</code>.</p></div>
+          <div class="analysis"><p>Условие <code>counts["N"] == 0</code> верно, но само чтение <code>counts["N"]</code> записало в счетчик пару <code>"N": 0</code>. Теперь в словаре четыре ключа, хотя буквы N в строке нет. Проверку, которая словарь не меняет, делает <code>"N" in counts</code>.</p></div>
         </article>
         <div class="mistake th-full">
           <p class="mistake-caption">Типичная ошибка: фабрика со скобками</p>
