@@ -1,0 +1,105 @@
+/* Стили относятся только к железнодорожным сценам практики 9. */
+.p9r-scene,#arcade-entry.p9r-entry{display:none}
+[data-profile="game"] .p9r-scene,[data-profile="game"] #arcade-entry.p9r-entry{display:block}
+.p9r-scene,.p9r-dialog,#arcade-entry.p9r-entry{
+  --rail-paper:#f4f4e9;--rail-panel:#203e34;--rail-gold:#f5c46e;
+  font:400 1rem/1.45 "Golos Text",system-ui,sans-serif;text-align:left;box-sizing:border-box;color-scheme:light;
+}
+.p9r-scene{container-type:inline-size;margin:1rem 0 0;min-width:0;max-width:100%;overflow:hidden;border:1px solid #405e4e;border-radius:12px;background:#193d32;color:#f5f4e8}
+.p9r-dialog *,.p9r-scene *,#arcade-entry.p9r-entry *{box-sizing:border-box}
+.p9r-scene [hidden],.p9r-dialog [hidden]{display:none!important}
+.p9r-scene :is(p,h3,strong,output),.p9r-dialog :is(p,h2,h3,h4,pre,ol){margin:0}
+.p9r-result{padding:.48rem .9rem;color:#d5e1d0;background:#162f27;font-size:.84rem;font-weight:700}
+[data-rail-state="retry"] .p9r-result,[data-rail-state="unavailable"] .p9r-result{color:#ffd2b5}
+.p9r-board{min-width:0;background:#193d32;color:#f3f5e9}
+.p9r-head,.p9r-strip,.p9r-levers,.p9r-transport,.p9r-shift-status,.p9r-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem .7rem}
+.p9r-head{padding:.65rem .9rem .22rem;background:var(--rail-panel)}
+.p9r-head h3,.p9r-dialog .p9r-head h3{margin:0 auto 0 0;color:#fff5da;font:700 1.06rem/1.2 "Golos Text",system-ui,sans-serif}
+.p9r-counter,.p9r-transport output{color:#eee0b9;font:400 .74rem/1.4 "JetBrains Mono",monospace;white-space:nowrap}
+.p9r-meta{padding:.22rem .9rem .62rem;color:#d0dccb;background:var(--rail-panel);font-size:.79rem}
+.p9r-map{display:block;width:100%;height:clamp(258px,30vw,380px);max-width:100%;background:#294b3c;border-block:1px solid #819174;image-rendering:auto}
+.p9r-strip{justify-content:space-between;padding:.45rem .8rem;background:#253e35;border-bottom:1px solid #52675a}
+.p9r-stops{display:flex;flex-wrap:wrap;gap:.35rem .85rem;min-width:0;color:#e7eddf;font-size:.78rem}
+.p9r-stops>span{display:inline-flex;align-items:center;gap:5px;overflow-wrap:anywhere}
+.p9r-stops b{display:inline-grid;place-items:center;min-width:1.13rem;height:1.13rem;flex:none;border:1px solid var(--station-color);color:var(--station-color);border-radius:50%;font:700 .65rem "JetBrains Mono",monospace}
+.p9r-callout{display:flex;align-items:flex-start;gap:.7rem;min-height:4.15rem;padding:.68rem .9rem}
+.p9r-callout>div{min-width:0}.p9r-callout strong{color:#ffdf9d;font:700 .9rem/1.4 "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.p9r-callout p{color:#edf1e8;font-size:.91rem;line-height:1.45}
+.p9r-tag{flex:none;max-width:12em;padding:.18rem .4rem;margin-top:.08rem;border:1px solid #9fa377;border-radius:4px;color:#f7d794;font:400 .72rem/1.35 "JetBrains Mono",monospace}
+.p9r-tag.fault{color:#ffd1b6;border-color:#c99578}
+:is(.p9r-scene,.p9r-dialog,#arcade-entry.p9r-entry) :is(button,select,a,input){touch-action:manipulation}
+:is(.p9r-scene,.p9r-dialog,#arcade-entry.p9r-entry) :is(button,select){
+  font:600 .85rem/1.3 "Golos Text",system-ui,sans-serif;border-radius:6px;border:1px solid #78917a;background:#2e4d3e;color:#f8edcc;padding:.38rem .65rem;cursor:pointer;box-shadow:none;letter-spacing:normal;text-transform:none;
+}
+:is(.p9r-scene,.p9r-dialog,#arcade-entry.p9r-entry) :is(button,select):hover:not(:disabled){background:#416149}
+:is(.p9r-scene,.p9r-dialog,#arcade-entry.p9r-entry) button:disabled{opacity:.5;cursor:default}
+:is(.p9r-scene,.p9r-dialog,#arcade-entry.p9r-entry) :is(button,select,input,a,canvas):focus-visible{outline:3px solid #e8a24d;outline-offset:2px}
+:is(.p9r-scene,.p9r-dialog,#arcade-entry.p9r-entry) button.p9r-quiet{background:transparent;color:#ffe2ab}
+:is(.p9r-scene,.p9r-dialog,#arcade-entry.p9r-entry) button.p9r-gold,#arcade-entry.p9r-entry .arc-play{color:#23372d;border-color:#dbab63;background:var(--rail-gold);font-weight:700}
+:is(.p9r-scene,.p9r-dialog,#arcade-entry.p9r-entry) button.p9r-gold:hover:not(:disabled),#arcade-entry.p9r-entry .arc-play:hover:not(:disabled){background:#ffda8b}
+.p9r-transport,.p9r-levers{padding:.55rem .8rem;gap:.4rem;border-top:1px solid #586f5f;background:#203b32}
+.p9r-transport input{flex:1 1 4rem;width:auto;min-width:1rem;height:auto;accent-color:var(--rail-gold);margin:0 .2rem}
+.p9r-transport select{width:auto;min-width:3.5rem}.p9r-transport [data-rail=play]{min-width:6.4rem}
+#arcade-entry.p9r-entry{background:#1b3d31;color:#f6f1db;border:1px solid #647c66;padding:1.15rem 1.35rem;border-radius:12px;box-shadow:none}
+#arcade-entry.p9r-entry h2{color:#fff1cf;font:700 clamp(1.25rem,3vw,1.65rem)/1.22 "Golos Text",system-ui,sans-serif;margin:.23rem 0 .4rem}
+#arcade-entry.p9r-entry p{margin:0;color:#e4ecdd}
+.p9r-actions{margin-top:.85rem}
+#arcade-entry.p9r-entry .p9r-kicker,.p9r-dialog .p9r-kicker{color:#edce8f;font:600 .68rem/1.4 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em}
+.p9r-dialog{width:min(1020px,calc(100% - 24px));max-width:100%;max-height:90vh;max-height:90dvh;margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid #7e8d76;border-radius:12px;background:var(--rail-paper);color:#19392e;box-shadow:0 22px 65px #112c265e}
+.p9r-dialog::backdrop{background:#102a25b8}
+.p9r-modal-head{display:flex;justify-content:space-between;align-items:center;gap:.7rem;background:#1b3d32;padding:1rem 1.35rem;color:#fff3d4}
+.p9r-modal-head h2{font:700 clamp(1.3rem,3vw,1.8rem)/1.25 "Golos Text",system-ui,sans-serif;color:inherit}
+.p9r-atlas-tools,.p9r-rules{padding:.75rem 1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem 1rem;font-size:.9rem;color:#344f40}
+.p9r-atlas-tools select{color:#294134;background:#edf0e3}
+.p9r-atlas-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0 1.25rem 1.25rem}
+.p9r-dialog a.p9r-card{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:#19392e;background:#fffdf6;border:1px solid #b8c2b3;border-radius:7px;overflow:hidden}
+.p9r-dialog a.p9r-card:hover,.p9r-card[aria-current=true]{border-color:#486a51;box-shadow:0 0 0 1px #486a51}
+.p9r-card canvas{display:block;width:100%;height:auto;aspect-ratio:2.5/1}
+.p9r-card>span{display:grid;gap:.2rem;padding:.55rem .65rem}.p9r-card strong{color:#1b362b;font-size:.87rem;line-height:1.24}.p9r-card small{color:#496252;font-size:.77rem}
+.p9r-rules{justify-content:flex-start}
+.p9r-shift-layout{padding:0 1.1rem 1rem;display:grid;grid-template-columns:minmax(135px,.75fr) minmax(0,3.8fr);gap:.85rem;align-items:start}
+.p9r-queue{padding:.65rem;border:1px solid #b7c1ae;border-radius:8px;background:#fdfcf3;min-width:0}
+.p9r-queue h3,.p9r-records h3{color:#203e30;font:700 1rem/1.3 "Golos Text",system-ui,sans-serif}
+.p9r-queue>p{font:400 .73rem/1.45 "JetBrains Mono",monospace;color:#546653;margin:.16rem 0 .5rem;overflow-wrap:anywhere}
+.p9r-queue ol{display:grid;gap:3px;padding:0;list-style:none}
+.p9r-queue .ticket{display:flex;align-items:center;gap:.38rem;padding:.35rem;line-height:1.2;border-radius:5px;color:#455a4b}
+.p9r-queue .ticket b{font:700 .85rem "JetBrains Mono",monospace;width:1.1rem}
+.p9r-queue .ticket span{font-size:.79rem}.p9r-queue .ticket small{display:block;font-size:.68rem;color:#5f7060}
+.p9r-queue .ticket.active{background:#f2deb0;color:#37452c}.p9r-queue .ticket.done{background:#e2edde}
+.p9r-console{min-width:0}.p9r-console .p9r-board{border-radius:8px;border:1px solid #405d4c;overflow:hidden}
+.p9r-levers>button{flex:1 1 0;min-width:0}.p9r-levers span,.p9r-levers b{display:block}.p9r-levers span{font-size:.73rem;font-weight:400;color:#d8dfce}
+.p9r-records{margin-top:.7rem;padding:.65rem;border:1px solid #b6c1af;border-radius:8px;background:#fbfbf1}
+.p9r-shift-status{margin-bottom:.45rem}.p9r-shift-status h3{margin-right:auto}
+.p9r-sheets{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}.p9r-sheets section{min-width:0}.p9r-sheets h4{color:#36503f;font-size:.82rem}
+.p9r-sheets pre{overflow:auto;color:#233c30;background:#edf1e5;border:0;box-shadow:none;padding:.45rem;border-radius:4px;font:400 .72rem/1.45 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.p9r-help{padding-top:.5rem;color:#566c58;font-size:.78rem}.p9r-sr{position:absolute;width:1px;height:1px;white-space:nowrap;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:780px){
+  .p9r-atlas-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.p9r-shift-layout{grid-template-columns:minmax(0,1fr)}.p9r-queue{order:2}.p9r-queue ol{grid-template-columns:repeat(auto-fit,minmax(86px,1fr))}
+}
+@media(max-width:580px){
+  .p9r-atlas-cards{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 .65rem .75rem;gap:7px}
+  .p9r-atlas-tools,.p9r-rules,.p9r-modal-head{padding:.65rem .8rem}.p9r-shift-layout{padding:0 .55rem .65rem}.p9r-sheets{grid-template-columns:1fr}
+  .p9r-map{height:270px}.p9r-head,.p9r-strip,.p9r-callout,.p9r-levers,.p9r-transport{padding-inline:.55rem}.p9r-callout{gap:.4rem}.p9r-tag{max-width:8.7em}.p9r-meta{padding-inline:.55rem}
+  .p9r-transport{display:grid;grid-template-columns:auto 28px 28px minmax(0,1fr) auto;grid-template-areas:"go prev next . speed" "slider slider slider time time"}
+  .p9r-transport [data-rail=play]{grid-area:go;min-width:0}.p9r-transport [data-rail=prev]{grid-area:prev;padding-inline:0}.p9r-transport [data-rail=next]{grid-area:next;padding-inline:0}
+  .p9r-transport [data-rail=seek]{grid-area:slider;width:100%;margin:0}.p9r-transport [data-rail=clock]{grid-area:time;justify-self:end}.p9r-transport [data-rail=speed]{grid-area:speed;min-width:0;justify-self:end}
+}
+@media print{.p9r-scene,#arcade-entry.p9r-entry,.p9r-dialog{display:none!important}}
+
+:is(.p9r-scene,.p9r-dialog,#arcade-entry.p9r-entry) :is(h2,h3,h4){text-transform:none;letter-spacing:normal;text-shadow:none}
+
+@container(max-width:410px){
+  .p9r-transport{display:grid;grid-template-columns:minmax(0,1fr) 28px 28px 60px;grid-template-areas:"go prev next speed" "slider slider time time";gap:5px}
+  .p9r-transport [data-rail=play]{grid-area:go;min-width:0;padding-inline:.3rem}
+  .p9r-transport [data-rail=prev]{grid-area:prev;min-width:0;padding-inline:0}
+  .p9r-transport [data-rail=next]{grid-area:next;min-width:0;padding-inline:0}
+  .p9r-transport [data-rail=speed]{grid-area:speed;min-width:0;width:100%;max-width:100%;padding-inline:.25rem}
+  .p9r-transport [data-rail=seek]{grid-area:slider;width:100%;margin:0}
+  .p9r-transport [data-rail=clock]{grid-area:time;justify-self:end}
+}
+@container(max-width:280px){
+  .p9r-transport{grid-template-columns:minmax(0,1fr) 32px 32px;grid-template-areas:"go prev next" "slider slider slider" "time speed speed"}
+  .p9r-transport [data-rail=clock]{justify-self:start}
+
+  .p9r-callout{display:grid;gap:.28rem}.p9r-tag{justify-self:start;max-width:100%}
+}
