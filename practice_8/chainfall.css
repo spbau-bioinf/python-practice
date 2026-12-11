@@ -1,0 +1,63 @@
+/* Поля из четырёхклеточных фигур · только игровой профиль практики 8. */
+:root:not([data-profile="game"]) :is(.cf-scene,.cf-entry,.cf-dialog),
+.cf-scene [hidden], .cf-dialog [hidden] { display: none !important; }
+.cf-scene { margin: 1.15rem 0 .4rem; }
+.cf-console, .cf-dialog { --cf-ink:#edf2e8; --cf-mute:#c6d6d3; --cf-line:#385158; --cf-mono:"JetBrains Mono",Consolas,monospace; }
+.cf-console { color:var(--cf-ink); background:#152a33; border:1px solid #2e4650; border-radius:12px; overflow:hidden; }
+.cf-console *, .cf-dialog * { box-sizing:border-box; }
+.cf-head, .cf-dialog-head, .cf-session { display:flex; align-items:center; justify-content:space-between; gap:9px; }
+.cf-head { padding:9px 14px; min-height:40px; background:#1a3039; border-bottom:1px solid var(--cf-line); }
+.cf-head strong { font:700 14px/1.3 var(--font-sans,system-ui,sans-serif); color:var(--cf-ink); }
+.cf-head strong::before { content:""; display:inline-block; width:8px; height:8px; margin-right:8px; border-radius:2px; background:#d9edae; }
+.cf-head span, .cf-transport output { color:var(--cf-mute); font:11px/1.4 var(--cf-mono); }
+.cf-layout { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(190px,.92fr); align-items:stretch; }
+.cf-well { min-width:0; display:grid; align-items:center; background:#182d37; }
+.cf-console .cf-board { display:block; width:100%; min-width:0; height:clamp(298px,44vh,425px); padding:0; margin:0; border:0; background:#192c36; }
+.cf-instruments { display:flex; flex-direction:column; justify-content:center; min-width:0; gap:13px; padding:clamp(13px,1.8vw,22px); border-left:1px solid var(--cf-line); background:linear-gradient(130deg,#20363d,#172f35); }
+.cf-label { font:700 10px/1.4 var(--cf-mono); letter-spacing:.06em; text-transform:uppercase; color:#b5cbc7; }
+.cf-instruments .cf-motif { display:block; margin:3px 0 7px; color:#e4edaf; background:transparent; padding:0; border:0; font:700 clamp(20px,2.4vw,31px)/1.25 var(--cf-mono); overflow-wrap:anywhere; }
+.cf-instruments h3 { margin:0 0 4px; background:transparent; padding:0; color:var(--cf-ink); font-size:15px; line-height:1.3; border:0; }
+[data-profile="game"] :is(.cf-dialog-head h2, .cf-instruments h3) { text-shadow:none; text-transform:none; letter-spacing:normal; }
+.cf-instruments p, .cf-instruments b { margin:0; color:var(--cf-mute); font-size:13px; line-height:1.42; }
+.cf-reading { border-top:1px solid var(--cf-line); padding-top:11px; }
+.cf-reading p { font-size:11px; }
+.cf-strand { display:flex; gap:3px; margin:6px 0; width:100%; max-width:295px; }
+.cf-strand span { flex:1; min-width:0; max-width:32px; display:grid; place-items:center; aspect-ratio:1/1; font:700 clamp(12px,1.15vw,17px) var(--cf-mono); color:#e2eee3; border:1px solid #60787a; border-radius:4px; background:#263e43; }
+.cf-strand .space { color:#b3c2b9; border-style:dashed; }
+.cf-strand .matched { color:#19382b; background:#c6e5ad; border-color:#def1ca; }
+.cf-strand .fault { color:#ffddd0; background:#623e39; border-color:#efab96; }
+.cf-next { display:flex; align-items:center; gap:10px; }
+.cf-next canvas { width:82px; height:48px; display:block; flex:none; border:1px solid #466166; border-radius:5px; background:#172d34; }
+.cf-scene button, .cf-dialog button, .cf-entry button { touch-action:manipulation; cursor:pointer; font:700 13px/1.3 var(--font-sans,system-ui,sans-serif); }
+.cf-scene button:disabled, .cf-dialog button:disabled, .cf-entry button:disabled { opacity:.5; cursor:default; }
+.cf-console button, .cf-dialog-head button, .cf-session button { color:#eff6ed; background:#25424a; border:1px solid #536c70; border-radius:6px; padding:7px 10px; min-height:34px; }
+.cf-console .cf-primary { color:#1b3529; background:#d6e8a3; border-color:#d6e8a3; align-self:start; }
+.cf-console .cf-primary:hover:not(:disabled) { background:#e9f4be; }
+.cf-scene :is(button,input):focus-visible, .cf-dialog :is(button,canvas):focus-visible { outline:3px solid #ecb65c; outline-offset:2px; }
+.cf-transport, .cf-moves { display:flex; align-items:center; gap:7px; padding:8px 12px; border-top:1px solid var(--cf-line); background:#1b323a; }
+.cf-transport input { flex:1; min-width:36px; accent-color:#d8e9a1; }
+.cf-transport output { white-space:nowrap; }
+.cf-caption { margin:8px 1px 0; font:400 14px/1.5 var(--font-sans,system-ui,sans-serif); color:var(--c-text,currentColor); }
+.cf-entry h2 { margin:0 0 .45rem; }
+.cf-entry p { margin:.4rem 0 .75rem; }
+.cf-dialog { box-sizing:border-box; width:min(820px,calc(100vw - 24px)); max-width:calc(100vw - 16px); max-height:calc(100vh - 24px); max-height:calc(100dvh - 24px); overflow:auto; overscroll-behavior:contain; padding:clamp(12px,2vw,22px); margin:auto; border:1px solid #4f696b; border-radius:13px; background:#142a32; color:var(--cf-ink); }
+.cf-dialog::backdrop { background:#0b1528b8; }
+.cf-dialog-head h2 { margin:0; padding:0; border:0; font:700 clamp(21px,3vw,30px)/1.15 var(--font-sans,system-ui,sans-serif); color:var(--cf-ink); }
+.cf-dialog p.cf-instruction, .cf-dialog p.cf-keys { margin:9px 0 13px; color:var(--cf-mute); font-size:13px; line-height:1.45; }
+.cf-moves { justify-content:center; flex-wrap:wrap; }.cf-moves button { min-width:42px; min-height:40px; }
+.cf-session { margin-top:10px; justify-content:flex-start; flex-wrap:wrap; }
+.cf-dialog .cf-keys { margin-bottom:0; }
+@media(max-width:620px) {
+  .cf-layout { grid-template-columns:1fr; }
+  .cf-console .cf-board { height:clamp(268px,76vw,355px); }
+  .cf-instruments { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.95fr); align-items:start; gap:9px 12px; border:0; border-top:1px solid var(--cf-line); padding:11px 12px; }
+  .cf-instruments h3 { font-size:13px; }.cf-instruments p,.cf-instruments b { font-size:11px; }
+  .cf-reading { border:0; padding:0; }.cf-label { font-size:8px; }.cf-motif { font-size:20px; }
+  .cf-strand { gap:2px; }.cf-strand span { font-size:11px; border-radius:3px; }
+  .cf-next { align-self:center; gap:5px; }.cf-next canvas { width:53px; height:35px; }
+  .cf-instruments .cf-primary { justify-self:start; align-self:center; font-size:11px; }
+  .cf-dialog .cf-game-note { grid-column:1/-1; }.cf-dialog [data-cf="gameAction"] { grid-row:2; grid-column:2; }
+  .cf-transport { gap:4px; padding:7px; }.cf-transport button { font-size:11px; padding:5px 7px; }.cf-transport output { font-size:9px; }
+  .cf-moves { gap:4px; padding:7px 4px; }.cf-moves button { font-size:12px; min-width:34px; min-height:42px; padding:5px 7px; }
+}
+@media print { .cf-scene,.cf-entry,.cf-dialog { display:none !important; } }
