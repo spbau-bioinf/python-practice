@@ -220,13 +220,13 @@
   const flightKey = "practice-html-game:flight7";
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const skins = [
-    { name: "Рыжая мышь", cave: "Янтарный грот", color: "#4ecfe3", code: "flap()", lesson: "Скобки вызывают функцию. Мышь делает один взмах." },
-    { name: "Полосатый летун", cave: "Аметистовый проход", color: "#c89bf7", code: "flap(strength)", lesson: "Сравните высоту двух взмахов при одинаковой силе тяжести." },
-    { name: "Сборщик нектара", cave: "Цветущая ниша", color: "#73d58b", code: "return nectar", lesson: "Мышь выносит каплю. Так функция возвращает значение туда, откуда её вызвали." },
-    { name: "Ночной фонарщик", cave: "Зал фонарей", color: "#ffd077", code: "def light(room):", lesson: "Параметр room — локальное имя. Внутри функции оно указывает на выбранную комнату." },
-    { name: "Мышь-механик", cave: "Медная мастерская", color: "#e9ab65", code: "flap() → move() → draw()", lesson: "Взмах меняет скорость, движение — координаты, отрисовка показывает новый кадр." },
-    { name: "Летописец", cave: "Подземный архив", color: "#caa7ff", code: "def flap(force: int) -> int:", lesson: "Аннотации описывают тип параметра и возвращаемого значения." },
-    { name: "Картограф", cave: "Развилка картографа", color: "#76dbc9", code: "sorted(routes, key=len)", lesson: "Для каждого маршрута len возвращает длину. По этим значениям Python упорядочивает маршруты." }
+    { name: "Рыжая мышь", cave: "Янтарный грот", color: "#4ecfe3" },
+    { name: "Полосатый летун", cave: "Аметистовый проход", color: "#c89bf7" },
+    { name: "Сборщик нектара", cave: "Цветущая ниша", color: "#73d58b" },
+    { name: "Ночной фонарщик", cave: "Зал фонарей", color: "#ffd077" },
+    { name: "Мышь-механик", cave: "Медная мастерская", color: "#e9ab65" },
+    { name: "Летописец", cave: "Подземный архив", color: "#caa7ff" },
+    { name: "Картограф", cave: "Развилка картографа", color: "#76dbc9" }
   ];
   const imagePath = (type, index) => "flight/" + type + "-" + index + ".webp";
   const settings = () => progressCodec.get(flightKey, {}) || {};
@@ -265,100 +265,46 @@
     if (scenes.has(block)) return scenes.get(block);
     const skin = skins[section - 1];
     const box = element("section", "nf-scene");
-    box.setAttribute("aria-label", "Ночной полёт · " + skin.name);
+    const header = element("div", "nf-scene-head");
     const view = element("div", "nf-view");
-    paintRoom(view, section);
-    const heading = element("span", "nf-tag", skin.name + " · " + skin.cave);
-    const bat = picture("bat", section);
-    const cue = element("span", "nf-cue", skin.code);
+    const field = element("canvas", "nf-canvas");
     const caption = element("p", "nf-caption");
+    const player = window.Practice7Flight?.attach(field, block.dataset.file);
+    const title = player?.title || skin.cave;
+    box.setAttribute("aria-label", "Ночной полёт · " + title);
+    field.setAttribute("role", "img");
+    field.style.visibility = "hidden";
+    view.style.backgroundImage = 'url("flight/room-' + section + '.webp")';
     caption.setAttribute("role", "status");
-    view.append(heading, bat, cue);
-    const lesson = element("p", "nf-lesson", skin.lesson);
-    box.append(view, caption, lesson);
-    let drawing = null;
-    let strength = 7;
-    // The preview uses the same constant downward acceleration for both launch speeds.
-    function arcY(u, power) { return 64 - power * 21 * u + 123 * u * u; }
-    if (section === 2) {
-      drawing = element("canvas", "nf-trace");
-      drawing.width = 480; drawing.height = 100;
-      drawing.setAttribute("aria-hidden", "true");
-      view.insertBefore(drawing, bat);
-      const controls = element("div", "nf-strength");
-      const comparison = element("span", "nf-comparison");
-      comparison.setAttribute("role", "status");
-      function choose(value) {
-        strength = value;
-        controls.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", String(value === [4,7][i])));
-        const ctx = drawing.getContext("2d");
-        ctx.clearRect(0,0,480,100);
-        // The lower path meets the tip near x=300; the stronger flap clears it.
-        ctx.globalAlpha = 1; ctx.fillStyle = "#56618f"; ctx.strokeStyle = "#dbc1ff";
-        ctx.lineWidth = 1.5; ctx.setLineDash([]); ctx.beginPath();
-        ctx.moveTo(274,100); ctx.lineTo(299,47); ctx.lineTo(320,100);
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-        for (const power of [4,7]) {
-          ctx.beginPath(); ctx.strokeStyle = power === 4 ? "#d1b3ff" : "#ffd46e";
-          ctx.globalAlpha = power === value ? 1 : .55;
-          ctx.lineWidth = power === value ? 2 : 1.5; ctx.setLineDash([5,4]);
-          for (let i=0; i<=80; i++) {
-            const u=i/80;
-            if (power === 4 && u > .67) break;
-            if (i===0) ctx.moveTo(54,arcY(u,power)); else ctx.lineTo(54+350*u,arcY(u,power));
-          }
-          ctx.stroke();
-        }
-        ctx.globalAlpha = 1;
-      }
-      for (const value of [4,7]) {
-        controls.append(button("flap(" + value + ")", () => {
-          choose(value);
-          comparison.textContent = value === 4 ? "Мышь задела выступ." : "Мышь пролетела над выступом.";
-          fly("demo");
-        }));
-      }
-      controls.append(comparison);
-      lesson.after(controls);
-      choose(strength);
-    }
+    header.append(element("strong", "", title), element("span", "", skin.name));
+    view.append(field);
+    box.append(header, view, caption);
     block.append(box);
-    let animation;
-    function fly(outcome) {
-      animation?.cancel();
-      if (outcome === "ready") return;
-      const width = view.clientWidth;
-      if (!width) return;
-      const demo = section === 2 && outcome === "demo";
-      const stopAt = demo && strength === 4 ? .67 : 1;
-      const finish = outcome === "retry" ? .37 : .73;
-      const frames = Array.from({length: 25}, (_, i) => {
-        const u = i/24*stopAt;
-        const x = width * finish * u;
-        const y = section === 2 ? (arcY(u, demo ? strength : 7)-64)*view.clientHeight/100 :
-          -Math.sin(Math.PI * u) * (outcome === "pass" ? 29 : 14);
-        return { transform: "translate(" + x + "px," + y + "px) rotate(" + (Math.cos(u*Math.PI)*-6) + "deg)" };
-      });
-      animation = bat.animate(frames, {duration:motion.matches ? 0 : 1050, easing:"linear", fill:"forwards"});
-    }
+
     function update(outcome, detail = {}) {
-      animation?.cancel();
-      view.dataset.outcome = outcome;
-      caption.textContent = ({
+      const status = {
         ready: "Проверьте решение, чтобы отправиться в полёт.",
         saved: "Участок пройден.",
         checking: "Идёт проверка решения…",
-        pass: "Участок пройден. Успешная посадка!",
-        retry: detail.warn ? "Вывод верный. Уточните приём по подсказке проверки." :
-          "Попробуйте ещё раз. Пройдено тестов: " + (detail.passed || 0) + " из " + (detail.total || 0) + ".",
+        pass: player?.success || "Участок пройден.",
+        retry: player?.error || "Попробуйте ещё раз.",
         error: "Полёт отложен. Повторите проверку, когда интерпретатор будет готов."
-      })[outcome];
-      if (outcome === "pass" || outcome === "retry") fly(outcome);
+      };
+      let text = status[outcome];
+      if (outcome === "retry") {
+        text += detail.warn ? " Вывод верный. Уточните приём по подсказке проверки." :
+          " Пройдено тестов: " + (detail.passed || 0) + " из " + (detail.total || 0) + ".";
+      }
+      view.dataset.outcome = outcome;
+      caption.textContent = text;
+      field.setAttribute("aria-label", skin.name + ". " + title + ". " + text);
+      player?.show(outcome);
     }
     function restore() { update(solvedTasks()[block.dataset.file] ? "saved" : "ready"); }
-    const scene = {update, restore, stop: () => animation?.cancel()};
+    const scene = {update, restore, stop: () => player?.stop(), resume: () => player?.resume()};
     scenes.set(block, scene);
     restore();
+    scene.resume();
     return scene;
   }
 
@@ -603,7 +549,7 @@
     }
     refreshHud();
     if (!section) { if (!activeDialog) showGallery(); return; }
-    document.querySelectorAll(".checker[data-file]").forEach(makeScene);
+    document.querySelectorAll(".checker[data-file]").forEach(block => makeScene(block).resume());
   }
   document.addEventListener("checker:start", e => {
     if (section && inGame()) makeScene(e.target).update("checking");

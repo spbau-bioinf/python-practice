@@ -4108,24 +4108,21 @@ details.task-spoiler details.hint-plan .hint-plan-lock::before { content: "· ";
   border-radius:12px; font-family:var(--font-body,system-ui,sans-serif);
 }
 [data-profile="game"] .nf-scene { display:block; overflow:hidden; margin:1rem 0 .25rem; }
-.nf-view { height:clamp(112px,17vw,160px); position:relative; isolation:isolate; overflow:hidden;
-  background:#101a31 var(--nf-room) center 52% / 100% 160% no-repeat; }
+.nf-scene { container: flight-scene / inline-size; }
+.nf-scene-head { display:flex; flex-wrap:wrap; gap:.3rem 1rem; align-items:baseline;
+  justify-content:space-between; padding:.45rem .8rem; }
+.nf-scene-head span { color:var(--nf-muted); font-size:.83rem; }
+.nf-view { position:relative; width:100%; aspect-ratio:3.05; overflow:hidden;
+  background:#101b28 center / cover no-repeat; }
+.nf-canvas { position:absolute; inset:0; display:block; width:100%; height:100%; }
+@container flight-scene (max-width:780px) { .nf-view { aspect-ratio:2.55; } }
+@container flight-scene (max-width:540px) { .nf-view { aspect-ratio:1.8; } }
 .nf-bat { object-fit:contain; image-rendering:pixelated; }
-.nf-view > .nf-bat { position:absolute; z-index:2; left:5%; top:49%; height:33%; width:12%; }
-.nf-view[data-outcome="saved"] > .nf-bat { left:80%; }
-.nf-tag,.nf-cue,.nf-state { position:absolute; z-index:3; border-radius:4px;
+.nf-state { position:absolute; z-index:3; border-radius:4px;
   background:#0a1328e8; color:#f2f6ff; font:600 12px/1.35 var(--font-mono,monospace); padding:3px 7px; }
-.nf-tag { left:8px; top:7px; }
-.nf-cue { right:7px; bottom:6px; color:#ffdb97; }
-.nf-trace { position:absolute; inset:0; width:100%; height:100%; }
-.nf-scene .nf-caption,.nf-scene .nf-lesson { margin:0; padding:7px 12px; line-height:1.45; }
-.nf-scene .nf-caption { font-weight:650; color:var(--nf-ink); }
-.nf-scene .nf-lesson { color:var(--nf-muted); padding-top:0; font-size:.86rem; }
-.nf-strength { display:flex; flex-wrap:wrap; gap:7px; padding:0 12px 10px; }
-.nf-comparison { align-self:center; font-size:.8rem; color:var(--nf-muted); }
-.nf-strength button,.nf-secondary { border:1px solid var(--nf-line); border-radius:6px;
+.nf-scene .nf-caption { margin:0; padding:.5rem .8rem; line-height:1.45; color:var(--nf-ink); }
+.nf-secondary { border:1px solid var(--nf-line); border-radius:6px;
   color:var(--nf-ink); background:#203149; padding:.38em .75em; font:inherit; cursor:pointer; }
-.nf-strength button[aria-pressed="true"] { border-color:var(--nf-gold); color:var(--nf-gold); }
 [data-profile="game"] .nf-gallery { display:block; margin:1.1rem 0; padding:clamp(12px,2.4vw,24px); }
 .nf-head,.nf-controls { display:flex; gap:12px; align-items:center; justify-content:space-between; }
 .nf-gallery .nf-head h2 { margin:0; padding:0; border:0; color:var(--nf-ink); }
@@ -4163,5 +4160,5 @@ details.task-spoiler details.hint-plan .hint-plan-lock::before { content: "· ";
 .nf-dialog .nf-message { color:var(--nf-muted); margin:8px 0; font-size:.9rem; }
 .nf-controls { justify-content:flex-start; }
 @media(max-width:760px) { .nf-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media(max-width:420px) { .nf-tag {font-size:10px;} .nf-cue {font-size:10px;} .nf-record {display:block;margin:7px 0 0;} }
+@media(max-width:420px) { .nf-record {display:block;margin:7px 0 0;} }
 @media print { .nf-gallery,.nf-scene,.nf-dialog { display:none !important; } }
